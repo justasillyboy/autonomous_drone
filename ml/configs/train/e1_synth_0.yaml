@@ -1,0 +1,5 @@
+# E1 template: requires hash-checked source manifests; not a measured result.
+inherit: base.yaml
+train_fraction: 0
+extra_domains:
+  synthetic: ../../../data/synthetic-e1

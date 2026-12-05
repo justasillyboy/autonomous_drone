@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Autonomous fire-fighting UAV (Pi 5 + Hailo-8L, ArduCopter via MAVROS, ROS 2 Jazzy). The
+Autonomous fire-fighting UAV (Pi 5 + AI HAT+ 2 (Hailo-10H), ArduCopter via MAVROS, ROS 2 Jazzy). The
 README has the overview; `docs/architecture.md` the structure; `docs/decisions/` the ADRs.
 
 ## Commands
@@ -48,3 +48,20 @@ uv run python -m uav_core.config_doc       # after any change to uav_core/config
   produced them (`ml/experiments/`, `edge/benchmarks/`, `config/README.md`).
 - Binary assets live in the GitHub Release; `scripts/fetch_assets.sh` downloads them into
   `assets/` (gitignored).
+
+## Progress tracking and owner constraints
+
+- Read `docs/progress.md` when resuming work. It is the canonical current-status tracker;
+  detailed experiment JSON, implementation ledgers and raw logs provide its evidence.
+- After every meaningful work batch or correction, and before a handoff, update that
+  tracker: completed/in-progress/open acceptance work, source/config/input provenance,
+  commands and observed results, artifact paths, failures, unresolved issues and next step.
+  Append a dated history entry and remove contradictory stale current-status claims.
+  Preserve failed/incomplete attempts and never omit them from batch accounting.
+- All actual model training runs on **Kaggle**, never on the laptop or Pi. Local data
+  preparation, software builds/tests, simulation, export checks and inference are allowed.
+- Camera troubleshooting is deferred. Recorded-video deployment and live Gazebo-to-Pi
+  HIL can proceed without a physical camera. Distinguish open-loop replay from a measured
+  complete simulation/Pi control loop; do not claim HIL from video display alone.
+- Use the supplied AI HAT+ 2 / Hailo-10H target. Leave the unrelated Pi traffic-flow
+  workload unchanged. Do not store credentials in documentation or artifacts.

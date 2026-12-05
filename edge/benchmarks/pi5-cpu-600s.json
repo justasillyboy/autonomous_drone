@@ -1,0 +1,407 @@
+{
+  "weights": "yolo11s-seg_synth_export-2026-04-24.onnx",
+  "frames": 997,
+  "staged": true,
+  "latency_ms": {
+    "preprocess": {
+      "p50": 3.692,
+      "p95": 9.907,
+      "p99": 13.153,
+      "mean": 4.731
+    },
+    "inference": {
+      "p50": 585.817,
+      "p95": 677.763,
+      "p99": 729.812,
+      "mean": 589.724
+    },
+    "postprocess": {
+      "p50": 0.171,
+      "p95": 0.377,
+      "p99": 4.309,
+      "mean": 0.316
+    },
+    "detect": {
+      "p50": 0.005,
+      "p95": 0.011,
+      "p99": 0.018,
+      "mean": 0.01
+    },
+    "mission_step": {
+      "p50": 0.113,
+      "p95": 0.26,
+      "p99": 4.15,
+      "mean": 0.211
+    },
+    "total": {
+      "p50": 590.91,
+      "p95": 684.492,
+      "p99": 735.934,
+      "mean": 594.991
+    }
+  },
+  "fps": 1.68,
+  "cpu_percent": 229.1,
+  "soc": [
+    {
+      "t_s": 0.8,
+      "temp_c": 69.95,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 10.6,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 20.4,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 30.2,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 40.6,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 50.2,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 60.5,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 70.2,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 80.1,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 90.4,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 100.5,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 110.1,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 120.6,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 130.1,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 140.2,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 150.2,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 160.0,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 170.0,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 180.3,
+      "temp_c": 74.9,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 190.0,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 200.5,
+      "temp_c": 74.35,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 210.3,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 220.3,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 230.5,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 240.2,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 250.1,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 260.2,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 270.4,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 280.4,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 290.3,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 300.6,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 310.2,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 320.2,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 330.3,
+      "temp_c": 73.8,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 340.3,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 350.1,
+      "temp_c": 71.05,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 360.6,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 370.2,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 380.3,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 390.4,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 400.3,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 410.5,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 420.4,
+      "temp_c": 69.95,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 430.3,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 440.1,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 450.6,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 460.5,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 470.4,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 480.7,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 490.0,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 500.0,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 510.1,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 520.2,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 530.3,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 540.1,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 550.5,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 560.2,
+      "temp_c": 72.7,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 570.2,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 580.5,
+      "temp_c": 74.35,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 590.4,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 600.1,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    }
+  ],
+  "host": {
+    "machine": "aarch64",
+    "system": "Linux",
+    "python": "3.13.5"
+  },
+  "provenance": {
+    "started_utc": "2026-10-26T02:13:30.612036+00:00",
+    "command": [
+      "timeout",
+      "660",
+      "/home/pi/uav-validation/2026-10-25/venv/bin/python",
+      "-m",
+      "uav_edge.bench",
+      "--weights",
+      "/home/pi/uav-validation/2026-10-25/yolo11s-seg_synth_export-2026-04-24.onnx",
+      "--source",
+      "/home/pi/uav-validation/2026-10-25/cpu-frames",
+      "--duration",
+      "600",
+      "--warmup",
+      "10",
+      "--out",
+      "/home/pi/uav-validation/2026-10-26/pi5-cpu-thermal-600s.json"
+    ],
+    "versions": {
+      "python": "3.13.5",
+      "onnxruntime": "1.31.0",
+      "numpy": "2.2.4",
+      "opencv": "4.14.0"
+    },
+    "model_sha256": "efd7d33a22611f3dd979245d2ed28de753ca27fb974e84f05756efd17af4c875",
+    "scope": "Repeated frozen training frames; excludes camera capture, undistortion, ROS transport and physical control.",
+    "source_frames_sha256": {
+      "real_frame_0000_jpg.rf.J6SztXohHAsdrLCPlP0a.jpg": "505a8ffbd2dafaa5bb725cd9535cda4711bca0ef6c37e78d4539e2482eb7e47e",
+      "real_frame_0015_jpg.rf.yrHmzyDoBuMXUk9Ink3m.jpg": "1cf576aba531dbb5a241ff53e41d656c617cbf11efbe309a9c2c323e0a903389",
+      "real_frame_0016_jpg.rf.3KWrrPiK83Ct0YfiOSnC.jpg": "cb2183794ac4f6288cf5bc856468ec91838308e1590db7ac1b7b1f2fa9abc601",
+      "real_frame_0017_jpg.rf.lGxkWM3ROmLByxbMuQSK.jpg": "40724c1651eb7e0baa7a9c96f3de7460cbde5f13700aedb76440ee479d500e02",
+      "real_frame_0018_jpg.rf.IXW8oK6xccRBmFqb2ZVW.jpg": "36329ade465a3cde7db54a3e2abbd45ebace7e24c3d080f1a47c95dd200fa39e",
+      "real_frame_0019_jpg.rf.fOy5kAZR0n9NSdxgV1mm.jpg": "dcae794c474a3d766157b95e13c916823510da3742ebe1443d3b46ebea60581d",
+      "real_frame_0020_jpg.rf.oZXbqpDPpMWvZekCwRDz.jpg": "ca244ee525069ebc349d75ee9687abf78fde1af5286956d7a2489b93a8e32113",
+      "real_frame_0021_jpg.rf.4K3ybl8miIHjsSNE8WaQ.jpg": "704b8843fd8b044105f6b8798af7713944429d411c60add07cdf589d8a7d08ce",
+      "real_frame_0022_jpg.rf.smzZhYway5ZYQBv3wjnu.jpg": "8d0ff06780ae3d8dc19a5500e1dcc5e509e3a163a1f98c2ae36ff5053750f24a",
+      "real_frame_0023_jpg.rf.O5kiFL8j9g7g4xdxRKx5.jpg": "66d895d606c8617a0dda8232b242a2d61da09ac818c15ae138f98c3e9333e055"
+    },
+    "duration_budget_s": 600,
+    "warmup_frames": 10,
+    "all_source_frames_verified_frozen_train": true
+  },
+  "scope": [
+    "Stages: preprocessing, CPU inference, postprocessing, geometry/colour and internal mission step.",
+    "Ten repeated frozen training images; limited scene mix and small postprocessing workload.",
+    "Excludes capture, undistortion, ROS/DDS transport and physical flight control.",
+    "Thermal telemetry sampled about every ten seconds; warmup is inside the 600-second run budget.",
+    "No NPU speedup or accuracy comparison is established by this CPU measurement."
+  ]
+}

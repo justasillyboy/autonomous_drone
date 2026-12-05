@@ -1,4 +1,7 @@
 import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -216,6 +219,59 @@ def test_subsample_spans_the_recording():
         build_dataset.subsample(pairs, 0.0)
 
 
+def test_rebuilding_a_smaller_label_budget_removes_old_training_frames(tmp_path):
+    ds = _dataset(tmp_path / "ds", [0, 2, 4, 6, 36, 45])
+    split = tmp_path / "split.json"
+    splits.main(["--dataset", str(ds), "--out", str(split)])
+    out = tmp_path / "yolo"
+    build_dataset.build(ds, split, out)
+    counts = build_dataset.build(ds, split, out, train_fraction=0.25)
+    assert counts == {"train": 1, "val": 1, "test": 1}
+    for category, suffix in (("images", ".png"), ("labels", ".txt")):
+        assert len(list((out / category / "train").glob(f"*{suffix}"))) == 1
+    assert len(list((ds / "train/images").glob("*.png"))) == 6
+
+
+@pytest.mark.parametrize("kind", ["image", "label"])
+def test_build_rejects_changed_frozen_inputs_before_touching_outputs(tmp_path, kind):
+    ds = _dataset(tmp_path / "ds", [0, 2, 36, 45])
+    split = tmp_path / "split.json"
+    splits.main(["--dataset", str(ds), "--out", str(split)])
+    out = tmp_path / "yolo"
+    build_dataset.build(ds, split, out)
+    data_before = (out / "data.yaml").read_bytes()
+    folder, suffix = ("images", ".png") if kind == "image" else ("labels", ".txt")
+    source = next((ds / "train" / folder).glob(f"*0045*{suffix}"))
+    source.write_bytes(source.read_bytes() + b"changed")
+    with pytest.raises(ValueError, match="changed"):
+        build_dataset.build(ds, split, out, train_fraction=0.5)
+    assert (out / "data.yaml").read_bytes() == data_before
+    assert len(list((out / "images/train").glob("*.png"))) == 2
+
+
+def test_build_rejects_missing_inputs_before_creating_a_partial_output(tmp_path):
+    ds = _dataset(tmp_path / "ds", [0, 36, 45])
+    split = tmp_path / "split.json"
+    splits.main(["--dataset", str(ds), "--out", str(split)])
+    next((ds / "train/images").glob("*0045*")).unlink()
+    out = tmp_path / "yolo"
+    with pytest.raises(ValueError, match="missing"):
+        build_dataset.build(ds, split, out)
+    assert not out.exists()
+
+
+def test_build_cannot_synchronize_an_output_symlink_pointing_at_source_images(tmp_path):
+    ds = _dataset(tmp_path / "ds", [0, 2, 4, 6, 36, 45])
+    split = tmp_path / "split.json"
+    splits.main(["--dataset", str(ds), "--out", str(split)])
+    out = tmp_path / "yolo"
+    (out / "images").mkdir(parents=True)
+    (out / "images/train").symlink_to(ds / "train/images", target_is_directory=True)
+    with pytest.raises(ValueError, match="source"):
+        build_dataset.build(ds, split, out, train_fraction=0.25)
+    assert len(list((ds / "train/images").glob("*.png"))) == 6
+
+
 def test_experiment_configs_inherit_and_map_to_ultralytics(tmp_path):
     cfg = train.load_config(train.SPLIT.parents[1] / "train" / "e1_real_25.yaml")
     assert cfg["train_fraction"] == 0.25 and cfg["model"] == "yolo11n-seg.pt"
@@ -232,3 +288,100 @@ def test_experiment_configs_inherit_and_map_to_ultralytics(tmp_path):
 def test_every_shipped_config_loads():
     for path in sorted((train.SPLIT.parents[1] / "train").glob("*.yaml")):
         assert "model" in train.load_config(path)
+
+
+def test_training_arguments_anchor_relative_output_paths_to_the_repository(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    args = train.ultralytics_args(
+        {"model": "m.pt"}, Path("data/data.yaml"), Path("runs/e1/seed0"), 0
+    )
+    assert args["project"] == str(tmp_path / "runs/e1")
+    assert args["data"] == str(tmp_path / "data/data.yaml")
+
+
+def test_build_omits_box_rows_from_derived_segmentation_labels_without_changing_source(tmp_path):
+    ds = _dataset(tmp_path / "ds", [0, 36, 45])
+    label = next((ds / "train/labels").glob("*0036*"))
+    label.write_text(label.read_text() + "\n0 0.5 0.5 0.01 0.01\n")
+    original = label.read_bytes()
+    split = tmp_path / "split.json"
+    splits.main(["--dataset", str(ds), "--out", str(split)])
+    out = tmp_path / "yolo"
+    for _ in range(2):
+        build_dataset.build(ds, split, out)
+        derived = out / "labels/val" / label.name
+        assert len(derived.read_text().splitlines()) == 1
+        assert label.read_bytes() == original
+    policy = json.loads((out / "label_policy.json").read_text())
+    assert policy["omitted_non_polygon_rows"] == {"val": {label.name: 1}}
+
+
+def test_training_evaluates_the_exported_deployment_artifact(tmp_path, monkeypatch):
+    ds = _dataset(tmp_path / "ds", [0, 36, 45])
+    split = tmp_path / "split.json"
+    splits.main(["--dataset", str(ds), "--out", str(split)])
+    config = tmp_path / "experiment.yaml"
+    config.write_text("model: m.pt\nseeds: [0]\nimgsz: 64\n")
+
+    class YOLO:
+        def __init__(self, weights):
+            self.weights = Path(weights)
+
+        def train(self, **kwargs):
+            folder = Path(kwargs["project"]) / kwargs["name"] / "weights"
+            folder.mkdir(parents=True)
+            (folder / "best.pt").write_bytes(b"checkpoint")
+
+        def export(self, **kwargs):
+            out = self.weights.with_suffix(".onnx")
+            out.write_bytes(b"deployment artifact")
+            return str(out)
+
+    def backend(weights, conf):
+        assert weights.suffix == ".onnx" and weights.read_bytes() == b"deployment artifact"
+        return _Backend()
+
+    monkeypatch.setitem(sys.modules, "ultralytics", SimpleNamespace(YOLO=YOLO))
+    monkeypatch.setattr(evaluate, "load_backend", backend)
+    runs = tmp_path / "runs"
+    rows = train.run(config, ds, runs, split)
+    report = json.loads((runs / "experiment/seed0/eval_test.json").read_text())
+    assert report["weights"] == "best.onnx" and rows[0]["mask_ap50"] == 1.0
+    assert (runs / "experiment/summary.csv").exists()
+
+
+@pytest.mark.parametrize(
+    "auxiliary",
+    [
+        {"boundary": -0.1},
+        {"dice": float("nan")},
+        {"boundary": float("inf")},
+        {"dice": True},
+        {"boundary": "0.04"},
+        {"unknown": 0.1},
+        [0.04, 0.03],
+    ],
+)
+def test_auxiliary_loss_config_rejects_invalid_weights_before_training(tmp_path, auxiliary):
+    path = tmp_path / "config.yaml"
+    path.write_text(yaml.safe_dump({"model": "m.pt", "auxiliary_loss": auxiliary}))
+    with pytest.raises(ValueError, match="auxiliary_loss"):
+        train.load_config(path)
+
+
+def test_e2_configs_keep_native_training_arguments_comparable(tmp_path):
+    folder = train.SPLIT.parents[1] / "train"
+    expected = {
+        "e2_baseline": {"boundary": 0.0, "dice": 0.0},
+        "e2_boundary": {"boundary": 0.04, "dice": 0.0},
+        "e2_dice": {"boundary": 0.0, "dice": 0.03},
+        "e2_both": {"boundary": 0.04, "dice": 0.03},
+    }
+    native = []
+    for name, weights in expected.items():
+        cfg = train.load_config(folder / f"{name}.yaml")
+        assert cfg["auxiliary_loss"] == weights and cfg["seeds"] == [0, 1, 2]
+        args = train.ultralytics_args(cfg, tmp_path / "data.yaml", tmp_path / "seed0", 0)
+        assert "auxiliary_loss" not in args
+        native.append(args)
+    assert native[1:] == [native[0]] * 3

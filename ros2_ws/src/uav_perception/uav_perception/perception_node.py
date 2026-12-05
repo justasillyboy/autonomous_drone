@@ -22,6 +22,7 @@ from uav_core.messages import fill_detection_msg
 from uav_core.perception.camera import Calibration, Undistorter
 from uav_core.perception.color import load_hsv_calibration
 from uav_core.viz import draw_detections
+from uav_edge.remote.client import RemoteError
 from uav_edge.runtime import load_backend
 from uav_interfaces.msg import Detection, Detections
 
@@ -45,6 +46,8 @@ class PerceptionNode(Node):
         hsv_calib = p("hsv_calib", "").value
         calib = p("calibration", "").value
         source = p("input", "topic").value
+        threads = int(p("onnx_threads", 0).value)
+        spinning = bool(p("onnx_allow_spinning", True).value)
         self.debug_period_s = 1.0 / max(float(p("debug_rate_hz", 5.0).value), 0.1)
         if not weights:
             raise ValueError("parameter 'weights' (.onnx or .pt) is required")
@@ -53,7 +56,8 @@ class PerceptionNode(Node):
         if hsv_calib:
             cfg = with_hsv_ranges(cfg, load_hsv_calibration(hsv_calib))
         undistort = Undistorter(Calibration.load(calib)) if calib else None
-        self.pipeline = PerceptionPipeline(load_backend(weights, conf), cfg.perception, undistort)
+        backend = load_backend(weights, conf, onnx_threads=threads, onnx_allow_spinning=spinning)
+        self.pipeline = PerceptionPipeline(backend, cfg.perception, undistort)
         self.pub = self.create_publisher(Detections, "/perception/detections", RELIABLE)
         self.pub_debug = self.create_publisher(Image, "/perception/debug_image", 1)
         self._last_debug_s = 0.0
@@ -81,10 +85,10 @@ class PerceptionNode(Node):
         self.get_logger().info(f"perception_node ready ({source}, {weights})")
 
     def on_image(self, msg: Image) -> None:
-        self.handle(image_to_bgr(msg), msg.header)
+        self.process_frame(image_to_bgr(msg), msg.header)
 
     def on_compressed(self, msg: CompressedImage) -> None:
-        self.handle(compressed_to_bgr(msg), msg.header)
+        self.process_frame(compressed_to_bgr(msg), msg.header)
 
     def on_grab(self) -> None:
         stamp = self.get_clock().now()
@@ -95,10 +99,17 @@ class PerceptionNode(Node):
         header = Image().header
         header.stamp = stamp.to_msg()
         header.frame_id = "camera"
-        self.handle(frame, header)
+        self.process_frame(frame, header)
 
-    def handle(self, frame, header) -> None:
-        used, dets = self.pipeline.process(frame)
+    def process_frame(self, frame, header) -> None:
+        try:
+            used, dets = self.pipeline.process(frame)
+        except RemoteError as exc:
+            self.get_logger().warn(
+                f"remote inference unavailable; dropping frame: {exc}",
+                throttle_duration_sec=2.0,
+            )
+            return
         out = Detections()
         out.header = header
         out.height, out.width = used.shape[:2]

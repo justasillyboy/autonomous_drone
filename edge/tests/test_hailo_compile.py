@@ -43,3 +43,78 @@ def test_end_nodes_need_the_yolo_head():
     graph = helper.make_graph([helper.make_node("Identity", ["x"], ["y"])], "g", [x], [x])
     with pytest.raises(ValueError, match="9 head"):
         end_nodes(helper.make_model(graph))
+
+
+@pytest.fixture
+def compilation_boundary(tmp_path, monkeypatch):
+    """Keep ONNX loading/head selection real; replace the unavailable licensed DFC."""
+    import sys
+    from types import SimpleNamespace
+
+    onnx = pytest.importorskip("onnx")
+    from onnx import TensorProto, helper
+
+    x = helper.make_tensor_value_info("images", TensorProto.FLOAT, [1, 3, 64, 64])
+    pred = helper.make_tensor_value_info("head0_2", TensorProto.FLOAT, [1, 3, 64, 64])
+    proto = helper.make_tensor_value_info("proto", TensorProto.FLOAT, [1, 3, 64, 64])
+    nodes = [
+        helper.make_node(
+            "Identity",
+            ["images"],
+            [f"head{stride}_{kind}"],
+            name=f"/model.23/cv{kind}.{stride}/cv{kind}.{stride}.2/Conv",
+        )
+        for stride in range(3)
+        for kind in (2, 3, 4)
+    ]
+    nodes.append(helper.make_node("Identity", ["images"], ["proto"], name="proto"))
+    path = tmp_path / "model.onnx"
+    onnx.save(helper.make_model(helper.make_graph(nodes, "heads", [x], [pred, proto])), path)
+
+    class Compiler:
+        def __init__(self, hw_arch):
+            self.arch = hw_arch
+
+        def translate_onnx_model(self, path, name, **kwargs):
+            pass
+
+        def load_model_script(self, script):
+            pass
+
+        def optimize(self, calib):
+            pass
+
+        def compile(self):
+            return f"compiled for {self.arch}".encode()
+
+    monkeypatch.setitem(sys.modules, "hailo_sdk_client", SimpleNamespace(ClientRunner=Compiler))
+    return path, np.zeros((1, 64, 64, 3), np.uint8), tmp_path / "model.hef"
+
+
+def test_compiler_defaults_to_the_supplied_ai_hat_2(compilation_boundary):
+    from uav_edge.hailo_compile import compile_hef
+
+    source, calib, out = compilation_boundary
+    assert compile_hef(source, calib, out) == out
+    assert out.read_bytes() == b"compiled for hailo10h"
+
+
+@pytest.mark.parametrize("arch", ["hailo8l", "hailo8"])
+def test_compiler_can_explicitly_target_earlier_hardware(compilation_boundary, arch):
+    from uav_edge.hailo_compile import compile_hef
+
+    source, calib, out = compilation_boundary
+    compile_hef(source, calib, out, hw_arch=arch)
+    assert out.read_bytes() == f"compiled for {arch}".encode()
+
+
+def test_unknown_architecture_fails_before_optional_compiler_import(tmp_path, monkeypatch):
+    import sys
+
+    from uav_edge.hailo_compile import compile_hef
+
+    monkeypatch.setitem(sys.modules, "hailo_sdk_client", None)
+    with pytest.raises(ValueError, match="architecture"):
+        compile_hef(
+            tmp_path / "absent.onnx", np.zeros((1,)), tmp_path / "out.hef", hw_arch="unknown"
+        )

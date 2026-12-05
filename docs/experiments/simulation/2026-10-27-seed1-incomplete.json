@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-27",
+  "attempt": {
+    "scenario": "qualifier-00001",
+    "attempt": 2,
+    "source_commit": "002c2b9",
+    "image_sha256": "96e4f219de12c2b96e1290d13c97a37e7ab280b973d087c677878b504dca9edf",
+    "mission_source_commit": "1d2e194",
+    "fixed_layout": true,
+    "wall_time_limit_s": 2400,
+    "returncode": 124,
+    "previous_attempt": "results/qualifier-seed1-20261027/attempt.json",
+    "image_scope": "Derived from exact200-point image; only installed world.py replaced. ML-only commits do not affect simulation."
+  },
+  "complete_result": false,
+  "final_referee_json_present": false,
+  "classification": "wall_time_cap_before_complete_result",
+  "observed_hits_in_log": [
+    "F1",
+    "F2"
+  ],
+  "last_explicit_probe": {
+    "simulation_clock_s": 243.178,
+    "mission_elapsed_s": 219.13999938964844,
+    "phase": "SEARCHING",
+    "target_index": 2,
+    "balls_dropped": 2,
+    "self_reported_score": 60
+  },
+  "log_sha256": "9208e30cb7f9f908c6741b3229a52ab41cbe56c50c07524f8a564050cbcc7f87",
+  "scope": "This is not a completed referee score or success-rate sample. Retained failed/incomplete attempt, not discarded. Shutdown exception in action_node occurred after timeout SIGINT and is not evidence of an in-flight exception. Same-seed follow-up needs larger wall budget and telemetry."
+}

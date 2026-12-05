@@ -1,0 +1,349 @@
+{
+  "date": "2026-11-07",
+  "status": "Main seed200 infrastructure-failed and incomplete;59other declared attempts pending",
+  "original_protocol_sha256": "7083404d5f3b4059c7206a2caeb0cc87963fb4fae7686c0932301d3fc5412cd4",
+  "source_commit": "de0e3a0",
+  "failure": "SSH supervisor exits255:Timeout,server raspberrypi.local not responding. Clock mid011 also fails before handshake. Coordinator stops simulator and remaining cohort as predeclared.",
+  "partial_referee": {
+    "scenario": "qualifier-00200",
+    "round": "qualifier",
+    "score": 90,
+    "elapsed_s": 244.56,
+    "finished": false,
+    "takeoff": true,
+    "targets_hit": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "targets_missed": [
+      "F4",
+      "F5"
+    ],
+    "balls_dropped": 3,
+    "landed_on_helipad": false,
+    "penalties": 0,
+    "failures": [
+      "targets_missed",
+      "timeout"
+    ],
+    "events": [
+      {
+        "t_s": 6.083,
+        "kind": "takeoff",
+        "points": 20,
+        "detail": ""
+      },
+      {
+        "t_s": 40.484,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F1"
+      },
+      {
+        "t_s": 54.872,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F2"
+      },
+      {
+        "t_s": 71.174,
+        "kind": "ball_hit",
+        "points": 30,
+        "detail": "F3"
+      }
+    ],
+    "self_reported_score": 90
+  },
+  "partial_score_warning": "Raw90 is interrupted partial score, not final90/200; finishedfalse at244.56matchs. Aggregate score unavailable/result_incomplete.",
+  "wall_s": 1395.378203124972,
+  "cleanup": {
+    "pi_rc": 0,
+    "clock_reference_rc": 0,
+    "pi_owned_namespace_remaining": [],
+    "pi_stack_after_scoped_shutdown_rc": 0,
+    "docker_owned_containers_remaining": []
+  },
+  "clock": "Pre+10mid successful,mid011 failed,no post. No bracketed complete-run timing acceptance. Partial diagnostic audit retained.",
+  "partial_audit": {
+    "source_commit": "de0e3a0",
+    "seed": 200,
+    "state": {
+      "state": "failed",
+      "started_utc": "2026-11-07T12:23:19.148760+00:00",
+      "command": [
+        "docker",
+        "run",
+        "--pull=never",
+        "--rm",
+        "--init",
+        "--name",
+        "uav-release-hold-pi-main-200-attempt1",
+        "--network",
+        "bridge",
+        "-p",
+        "192.168.1.5:29410-29475:29410-29475/udp",
+        "-p",
+        "192.168.1.5:5760:5760",
+        "-e",
+        "ROS_DOMAIN_ID=88",
+        "-e",
+        "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+        "-e",
+        "CYCLONEDDS_URI=file:///cyclonedds.xml",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac-mtu1400.xml:/cyclonedds.xml:ro",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stage2-record.py:/record.py:ro",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stability-gz-observer.py:/gz-observer.py:ro",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/main-pi-release-hold-20261107-seed200-attempt1:/results",
+        "sha256:34c8832048960a83d80333bd123358d22a39855e2c477129eac317b8f507c56f",
+        "bash",
+        "/results/run.sh"
+      ],
+      "clock_calibrations": [
+        {
+          "label": "pre",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-pre.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-001",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-001.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-002",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-002.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-003",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-003.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-004",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-004.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-005",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-005.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-006",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-006.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-007",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-007.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-008",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-008.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-009",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-009.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-010",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-010.json",
+          "returncode": 0
+        },
+        {
+          "label": "mid-011",
+          "file": "results/main-pi-release-hold-20261107-seed200-attempt1/clock-mid-011.json",
+          "returncode": 1
+        }
+      ],
+      "clock_reference_id": "a19b406bd591e5e9ef58d05ddfb47e8332415954937c28a08298648db343f710",
+      "sitl_listen_confirmed_utc": "2026-11-07T12:23:23.753580+00:00",
+      "error": "RuntimeError: Pi stack exited before simulator result:255",
+      "pi_cleanup_returncode": 0,
+      "clock_reference_cleanup_returncode": 0,
+      "referee": {
+        "scenario": "qualifier-00200",
+        "round": "qualifier",
+        "score": 90,
+        "elapsed_s": 244.56,
+        "finished": false,
+        "takeoff": true,
+        "targets_hit": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "targets_missed": [
+          "F4",
+          "F5"
+        ],
+        "balls_dropped": 3,
+        "landed_on_helipad": false,
+        "penalties": 0,
+        "failures": [
+          "targets_missed",
+          "timeout"
+        ],
+        "events": [
+          {
+            "t_s": 6.083,
+            "kind": "takeoff",
+            "points": 20,
+            "detail": ""
+          },
+          {
+            "t_s": 40.484,
+            "kind": "ball_hit",
+            "points": 20,
+            "detail": "F1"
+          },
+          {
+            "t_s": 54.872,
+            "kind": "ball_hit",
+            "points": 20,
+            "detail": "F2"
+          },
+          {
+            "t_s": 71.174,
+            "kind": "ball_hit",
+            "points": 30,
+            "detail": "F3"
+          }
+        ],
+        "self_reported_score": 90
+      },
+      "finished_utc": "2026-11-07T12:46:34.549784+00:00",
+      "wall_s": 1395.378203124972
+    },
+    "inference": {
+      "calls": 7385,
+      "errors": 0,
+      "wall_call_ms": {
+        "samples": 7385,
+        "negative": 0,
+        "min": 29.899399989517406,
+        "p50": 34.43916200194508,
+        "p95": 40.337258414365344,
+        "p99": 43.82752466597594,
+        "max": 55.33318698871881
+      }
+    },
+    "timing": {
+      "scope": "Direct Gazebo image-observed to PositionTarget publish-call return in the instrumented Pi action process. Clock-echo-conditioned estimate,not physical sensor capture or FC actuation.",
+      "clock_scope": "Native Mac bridge samples offset intervals to LinuxVM and Pi; sampled envelope across pre/mid/post calibrations. Envelope is not a guarantee of unobserved clock behavior between probes.",
+      "clock_calibrations": 11,
+      "pre_post_bracketed": false,
+      "pi_minus_linux_vm_sampled_envelope_ns": [
+        214152936776395,
+        214152949197856
+      ],
+      "clock_envelope_width_ms": 12.421461,
+      "estimated_clock_half_width_ms": 6.2107305,
+      "gz_image_callbacks": 8140,
+      "unique_capture_stamps": 8140,
+      "duplicate_image_stamps": 0,
+      "position_publications": 6410,
+      "header_timestamp_matches": 6409,
+      "match_fraction_of_publications": 0.9998439937597504,
+      "all_header_matched_latency_ms": {
+        "samples": 6409,
+        "negative": 0,
+        "min": 57.0094485,
+        "p50": 82.0691645,
+        "p95": 225.03891129999988,
+        "p99": 896.523672780001,
+        "max": 13175.1023065
+      },
+      "non_watchdog_command_matched_count": 6393,
+      "unclassified_or_watchdog_matches": 16,
+      "non_watchdog_command_matched_latency_ms": {
+        "samples": 6393,
+        "negative": 0,
+        "min": 57.0094485,
+        "p50": 82.0161555,
+        "p95": 224.51755989999992,
+        "p99": 800.0773691799981,
+        "max": 13175.1023065
+      },
+      "simulation_stamp_age_ms": {
+        "samples": 6410,
+        "negative": 0,
+        "min": 4.0,
+        "p50": 66.0,
+        "p95": 96.54999999999927,
+        "p99": 160.8199999999997,
+        "max": 1035.0
+      },
+      "watchdog_commands_observed": 20,
+      "local_trace_overhead": "Local publication and development targeting CSV tracing present; no diagnostic DDS return publisher."
+    },
+    "software_release_commands": 3,
+    "actual_spawn_count": 3,
+    "observed_release_holds": [
+      {
+        "capture_s": 63.064,
+        "observed_commands_during_1s": 30,
+        "observed_nonzero_or_repeat_drop": 0
+      },
+      {
+        "capture_s": 77.452,
+        "observed_commands_during_1s": 30,
+        "observed_nonzero_or_repeat_drop": 0
+      },
+      {
+        "capture_s": 93.721,
+        "observed_commands_during_1s": 30,
+        "observed_nonzero_or_repeat_drop": 0
+      }
+    ],
+    "referee_count_semantics": "balls_dropped counts production rest events; spawn/release counts reported separately",
+    "videos": {
+      "raw": {
+        "decoded": 27,
+        "csv_frames": 27,
+        "bytes": 30631,
+        "sha256": "7f84d2e57c09a0d2df21bfcdf813a52c2e337283356ca2aaac9efef70f7bf738"
+      },
+      "debug": {
+        "decoded": 526,
+        "csv_frames": 526,
+        "bytes": 4001397,
+        "sha256": "9d3d512c649067c94ff28ad19c9db2e936d47fe438507816255d4a8d94646843"
+      },
+      "gz-raw": {
+        "decoded": 1163,
+        "csv_frames": 1163,
+        "bytes": 2657617,
+        "sha256": "8662103014f4bd2b54517762a864d818a713c802745a5674cb452e34842fd9d6"
+      }
+    },
+    "artifacts": "results/main-pi-release-hold-20261107-seed200-attempt1"
+  },
+  "diagnosis": {
+    "pi_reboot_or_throttle": "No reboot; uptime2days11h54m; flags0x0,current56C",
+    "mac_sleep": "No Sleep/Wake/DarkWake events found in19:43\u201319:47local window",
+    "pi_kernel": "One brcmf_p2p_send_action_frame Unknown Frame at12:44:25UTC; no disconnect/OOM evidence in captured kernel window. Not established as cause.",
+    "wifi_snapshot": "signal\u221263dBm,rx/tx325Mbit/s; counters noRX/TXerrors/drops at snapshot. These snapshots do not establish transient/loaded reliability.",
+    "root_cause": "SSH/network liveness interruption observed; underlying cause unconfirmed",
+    "quiet_probe": "Read-only90echo/180s probe in progress, separate from loaded-HIL evidence"
+  },
+  "all_attempt_accounting": {
+    "declared": 60,
+    "attempted": 1,
+    "completed_missions": 0,
+    "infrastructure_failed": 1,
+    "pending": 59,
+    "hil_pending": 9,
+    "mc_pending": 50
+  },
+  "no_retry_or_retuning": true
+}

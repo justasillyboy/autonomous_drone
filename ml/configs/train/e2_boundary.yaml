@@ -1,0 +1,2 @@
+inherit: e2_baseline.yaml
+auxiliary_loss: {boundary: 0.04, dice: 0.0}

@@ -1,0 +1,25 @@
+# Keep the build context independent of local data, environments and iCloud artifacts.
+.git
+.venv*
+*.nosync
+.wip
+.superpowers
+.vscode
+assets
+data
+runs
+results
+legacy
+docs/private
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/build
+**/install
+**/log
+*.pt
+*.onnx
+*.hef
+*.mp4
+*.zip

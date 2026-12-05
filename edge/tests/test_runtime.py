@@ -174,6 +174,16 @@ def test_onnx_model_without_names_is_rejected(tmp_path):
         OnnxBackend(path)
 
 
+def test_onnx_thread_budget_and_spinning_are_explicit_without_changing_predictions(tmp_path):
+    path = _tiny_model(tmp_path / "budget.onnx", _pred([]), _disc_proto(0, 0, 1))
+    backend = load_backend(path, onnx_threads=2, onnx_allow_spinning=False)
+    options = backend._session.get_session_options()
+    assert options.intra_op_num_threads == 2
+    assert options.get_session_config_entry("session.intra_op.allow_spinning") == "0"
+    assert options.get_session_config_entry("session.inter_op.allow_spinning") == "0"
+    assert backend.infer(np.zeros((480, 640, 3), np.uint8)) == []
+
+
 def test_to_blob_is_rgb_chw_unit_range():
     img = np.zeros((2, 3, 3), np.uint8)
     img[..., 2] = 255  # red in BGR

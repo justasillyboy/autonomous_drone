@@ -3,6 +3,7 @@
 import json
 import math
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 import pytest
 from uav_core.perception.camera import Calibration
@@ -21,6 +22,15 @@ from uav_sim.field import (
 from uav_sim.referee import Referee
 from uav_sim.scenario import make_scenario, sitl_param_file
 from uav_sim.world import build_world, helipad_texture, main, write_scenario
+
+
+@pytest.mark.parametrize("intensity", [0.6, 1.0, 1.2])
+def test_sun_power_uses_intensity_instead_of_out_of_range_colour(intensity):
+    scenario = replace(make_scenario(1), sun_intensity=intensity)
+    sun = build_world(scenario).getroot().find("world/light[@name='sun']")
+    assert sun.find("diffuse").text == "1 1 1 1"
+    assert float(sun.find("intensity").text) == pytest.approx(intensity)
+
 
 # -- field ----------------------------------------------------------------------------------
 
@@ -136,6 +146,14 @@ def test_landing_outside_ends_the_match_without_bonus():
     assert res["score"] == 20 and "landed_outside_helipad" in res["failures"]
 
 
+def test_finished_duration_is_the_touchdown_time_not_the_later_report_time():
+    ref = Referee(qualifier_layout())
+    ref.start(10.0)
+    ref.drone(20.0, 22.25, 6.0, 3.3)
+    ref.drone(309.5, 22.25, 6.0, 0.1)
+    assert ref.result(311.0)["elapsed_s"] == 299.5
+
+
 def test_a_gap_in_the_pose_stream_is_not_time_held():
     ref = Referee(qualifier_layout())
     ref.start(0.0)
@@ -175,6 +193,15 @@ def test_scenarios_are_reproducible_and_carry_sitl_noise():
     text = sitl_param_file(a)
     assert f"SIM_WIND_SPD {a.wind_speed_ms}\n" in text and "SIM_BARO_RND" in text
     assert "SR0_POSITION 20\n" in text  # MAVROS gets no telemetry without stream rates
+
+
+def test_scenario_does_not_enable_a_rangefinder_absent_from_the_iris_model(tmp_path):
+    write_scenario(make_scenario(0), tmp_path)
+    model = ET.parse(tmp_path / "models/iris_downcam/model.sdf")
+    assert not model.findall(".//sensor[@type='gpu_lidar']")
+    params = dict(line.split() for line in (tmp_path / "sitl.parm").read_text().splitlines())
+    assert params["RNGFND1_TYPE"] == "0"
+    assert "ARMING_CHECK" not in params  # preserve the FC's normal pre-arm checks
 
 
 def test_world_has_every_object_and_spawns_the_drone_on_the_pad():
@@ -251,6 +278,30 @@ def test_ball_sdf_is_valid_xml_with_the_given_name():
     assert float(root.find(".//sphere/radius").text) == pytest.approx(0.0335)
 
 
+def test_released_ball_inherits_velocity_from_the_named_drone():
+    root = ET.fromstring(ball_sdf("ball_2", source_model="release_drone"))
+    release = root.find("model/plugin[@name='uav_sim::BallRelease']")
+    assert release is not None
+    assert release.get("filename") == "uav-ball-release-system"
+    assert release.findtext("source_model") == "release_drone"
+    # This is an initial condition; no constant-velocity system may counteract gravity.
+    assert root.find(".//plugin[@name='gz::sim::systems::VelocityControl']") is None
+
+
+def test_drone_and_balls_publish_named_stamped_model_poses_for_the_tf_bridge(tmp_path):
+    write_scenario(make_scenario(0), tmp_path)
+    drone = ET.parse(tmp_path / "models/iris_downcam/model.sdf").getroot()
+    ball = ET.fromstring(ball_sdf("ball_0"))
+    for root in (drone, ball):
+        plugin = root.find(".//plugin[@name='gz::sim::systems::PosePublisher']")
+        assert plugin is not None
+        assert plugin.findtext("topic") == "/sim/ground_truth"
+        assert plugin.findtext("publish_model_pose") == "true"
+        assert plugin.findtext("publish_link_pose") == "false"
+        assert plugin.findtext("publish_nested_model_pose") == "false"
+        assert plugin.findtext("use_pose_vector_msg") == "true"
+
+
 # -- direction check (ADR-0003) ------------------------------------------------------------
 
 
@@ -304,7 +355,77 @@ def test_motion_helpers():
 
 def _result(score, missed=(), landed=True, failures=(), self_score=None):
     return {"score": score, "targets_missed": list(missed), "landed_on_helipad": landed,
+            "targets_hit": [t for t in ("F1", "F2", "F3", "F4", "F5") if t not in missed],
+            "finished": True, "takeoff": True, "elapsed_s": 120, "balls_dropped": 5,
             "failures": list(failures), "self_reported_score": self_score}  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"elapsed_s": 301},
+        {"elapsed_s": float("nan")},
+        {"takeoff": False},
+        {"finished": False},
+        {"balls_dropped": 6},
+        {"targets_hit": ["F1"] * 5},
+        {"failures": ["process_failure"]},
+    ],
+)
+def test_report_requires_a_complete_mission_within_the_time_limit(override):
+    from uav_sim.report import is_success
+
+    assert not is_success(_result(200) | override)
+
+
+def test_report_includes_missing_and_corrupt_attempts_in_the_denominator(tmp_path):
+    from uav_sim import report
+
+    (tmp_path / "qualifier-00000.json").write_text(json.dumps(_result(200)))
+    (tmp_path / "qualifier-00002.json").write_text("{broken")
+    # This old result is outside the batch and must not be included.
+    (tmp_path / "qualifier-00099.json").write_text(json.dumps(_result(200)))
+    attempts = [
+        {"scenario": f"qualifier-{k:05d}", "returncode": rc} for k, rc in enumerate((124, 1, 124))
+    ]
+    (tmp_path / "attempts.json").write_text(json.dumps(attempts))
+    s = report.summarise(report.load_results(tmp_path))
+    assert s["runs"] == 3 and s["success_rate"] == pytest.approx(1 / 3)
+    assert s["referee_results"] == 1 and s["score_mean"] == 200
+    assert s["failures"] == {"result_missing": 1, "process_failure": 1, "result_invalid": 1}
+
+
+def test_report_does_not_invent_a_referee_score_for_missing_results(tmp_path):
+    from uav_sim import report
+
+    (tmp_path / "attempts.json").write_text('[{"scenario":"qualifier-00000","returncode":1}]')
+    s = report.summarise(report.load_results(tmp_path))
+    assert s["score_mean"] is None and s["score_histogram"] == {}
+    assert "unavailable" in report.markdown(s)
+
+
+def test_report_does_not_treat_an_interrupted_partial_match_as_final_score_evidence(tmp_path):
+    from uav_sim import report
+
+    partial = _result(50, missed=["F1"], landed=False, failures=["timeout"])
+    partial.update(finished=False, elapsed_s=75.0)
+    (tmp_path / "qualifier-00000.json").write_text(json.dumps(partial))
+    (tmp_path / "attempts.json").write_text('[{"scenario":"qualifier-00000","returncode":124}]')
+    s = report.summarise(report.load_results(tmp_path))
+    assert s["runs"] == 1 and s["referee_results"] == 0 and s["score_mean"] is None
+    assert s["failures"]["result_incomplete"] == 1
+    assert report.main([str(tmp_path), "--require-complete"]) == 1
+
+
+@pytest.mark.parametrize("value", ["200", float("inf"), True])
+def test_report_classifies_invalid_optional_scores_without_losing_the_batch(tmp_path, value):
+    from uav_sim import report
+
+    (tmp_path / "qualifier-00000.json").write_text(json.dumps(_result(200, self_score=value)))
+    (tmp_path / "qualifier-00001.json").write_text(json.dumps(_result(200, self_score=200)))
+    s = report.summarise(report.load_results(tmp_path))
+    assert s["runs"] == 2 and s["success_rate"] == 0.5
+    assert s["failures"] == {"result_invalid": 1} and s["self_report_gap_mean"] == 0
 
 
 def test_report_success_rate_failures_and_self_report_gap(tmp_path):
@@ -337,3 +458,13 @@ def test_wilson_interval_edges():
     assert wilson(0, 0) == (0.0, 0.0)
     lo, hi = wilson(50, 50)
     assert hi == 1.0 and lo > 0.9
+
+
+def test_touchdown_accounts_for_iris_landing_legs_and_pad_height():
+    ref = Referee(qualifier_layout())
+    ref.start(0)
+    ref.drone(1, 22.25, 6.0, 3.3)
+    ref.drone(2, 22.25, 6.0, 0.25)
+    assert not ref.finished  # feet still above the pad
+    ref.drone(3, 22.25, 6.0, 0.205)
+    assert ref.finished and ref.landed_on_helipad

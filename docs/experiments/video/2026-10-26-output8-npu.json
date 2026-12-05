@@ -1,0 +1,215 @@
+{
+  "date": "2026-10-26",
+  "source": "output_8.mp4",
+  "source_sha256": "326806ac690ca00901b069b466e9e63d9898f4328e5304201d8357c5e348bd3c",
+  "hardware": "Raspberry Pi 5 + AI HAT+ 2 / Hailo-10H",
+  "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+  "runtime": "5.1.1",
+  "confidence": 0.25,
+  "hsv_calibration_sha256": "78d33ebef253273db5e6fa922804b340c370034148c853c5e23e14b406a2c2ae",
+  "worker_status": {
+    "returncode": 0,
+    "started_utc": "2026-10-26T14:15:46.772473+00:00",
+    "finished_utc": "2026-10-26T14:19:31.119807+00:00",
+    "csv_rows": 4344,
+    "video_frames": 4344,
+    "video_fps": 30.019,
+    "first_frame_decodes": true,
+    "validated_complete": true
+  },
+  "phase_frame_counts": {
+    "SEARCHING": 40,
+    "RECOVERY": 377,
+    "TARGETING": 685,
+    "FIND_HELIPAD": 3203,
+    "LANDING": 39
+  },
+  "drop_events": [
+    {
+      "frame": "803",
+      "t_s": "26.75",
+      "phase": "SEARCHING",
+      "action": "DROP",
+      "vx": "0.1009",
+      "vy": "0.1524",
+      "vz": "0.0",
+      "yaw_rate_dps": "0.0",
+      "drop": "1",
+      "score": "30",
+      "penalties": "0",
+      "balls": "1",
+      "target_index": "3",
+      "alt_source": "VIS",
+      "detections": "2",
+      "infer_ms": "37.24"
+    }
+  ],
+  "phase_transitions": [
+    {
+      "frame": "0",
+      "t_s": "0.0",
+      "phase": "SEARCHING",
+      "action": "ZOH_COAST",
+      "target_index": "0"
+    },
+    {
+      "frame": "9",
+      "t_s": "0.2998",
+      "phase": "RECOVERY",
+      "action": "ENTERING_RECOVERY",
+      "target_index": "0"
+    },
+    {
+      "frame": "100",
+      "t_s": "3.3313",
+      "phase": "SEARCHING",
+      "action": "SKIP_TARGET",
+      "target_index": "1"
+    },
+    {
+      "frame": "110",
+      "t_s": "3.6644",
+      "phase": "RECOVERY",
+      "action": "ENTERING_RECOVERY",
+      "target_index": "1"
+    },
+    {
+      "frame": "201",
+      "t_s": "6.6958",
+      "phase": "SEARCHING",
+      "action": "SKIP_TARGET",
+      "target_index": "2"
+    },
+    {
+      "frame": "202",
+      "t_s": "6.7291",
+      "phase": "TARGETING",
+      "action": "ALIGN",
+      "target_index": "2"
+    },
+    {
+      "frame": "803",
+      "t_s": "26.75",
+      "phase": "SEARCHING",
+      "action": "DROP",
+      "target_index": "3"
+    },
+    {
+      "frame": "813",
+      "t_s": "27.0831",
+      "phase": "RECOVERY",
+      "action": "ENTERING_RECOVERY",
+      "target_index": "3"
+    },
+    {
+      "frame": "826",
+      "t_s": "27.5161",
+      "phase": "TARGETING",
+      "action": "TARGET_REACQUIRED",
+      "target_index": "3"
+    },
+    {
+      "frame": "910",
+      "t_s": "30.3144",
+      "phase": "RECOVERY",
+      "action": "ENTERING_RECOVERY",
+      "target_index": "3"
+    },
+    {
+      "frame": "1001",
+      "t_s": "33.3458",
+      "phase": "SEARCHING",
+      "action": "SKIP_TARGET",
+      "target_index": "4"
+    },
+    {
+      "frame": "1011",
+      "t_s": "33.679",
+      "phase": "RECOVERY",
+      "action": "ENTERING_RECOVERY",
+      "target_index": "4"
+    },
+    {
+      "frame": "1102",
+      "t_s": "36.7104",
+      "phase": "FIND_HELIPAD",
+      "action": "SKIP_LAST_TARGET",
+      "target_index": "4"
+    },
+    {
+      "frame": "4118",
+      "t_s": "137.181",
+      "phase": "LANDING",
+      "action": "LAND",
+      "target_index": "4"
+    },
+    {
+      "frame": "4130",
+      "t_s": "137.5807",
+      "phase": "FIND_HELIPAD",
+      "action": "SCAN_STEP_0",
+      "target_index": "4"
+    },
+    {
+      "frame": "4133",
+      "t_s": "137.6807",
+      "phase": "LANDING",
+      "action": "LAND",
+      "target_index": "4"
+    },
+    {
+      "frame": "4149",
+      "t_s": "138.2137",
+      "phase": "FIND_HELIPAD",
+      "action": "SCAN_STEP_0",
+      "target_index": "4"
+    },
+    {
+      "frame": "4167",
+      "t_s": "138.8133",
+      "phase": "LANDING",
+      "action": "LAND",
+      "target_index": "4"
+    },
+    {
+      "frame": "4178",
+      "t_s": "139.1797",
+      "phase": "FIND_HELIPAD",
+      "action": "SCAN_STEP_0",
+      "target_index": "4"
+    }
+  ],
+  "final_row": {
+    "frame": "4343",
+    "t_s": "144.6763",
+    "phase": "FIND_HELIPAD",
+    "action": "SCAN_STEP_3",
+    "vx": "0.0",
+    "vy": "0.0",
+    "vz": "0.0",
+    "yaw_rate_dps": "0.0",
+    "drop": "0",
+    "score": "30",
+    "penalties": "0",
+    "balls": "1",
+    "target_index": "4",
+    "alt_source": "VIS",
+    "detections": "0",
+    "infer_ms": "35.83"
+  },
+  "limitations": [
+    "Open-loop recorded replay: commands cannot change future source frames.",
+    "Score and balls are internal state; balls counts dropped balls, not remaining inventory.",
+    "No flight-controller altitude, calibrated camera or physical actuation.",
+    "Four targets skipped after recovery timeout; one software drop. Landing not completed.",
+    "Initial full replay emitted a HailoRT shutdown communication error despite complete output; investigate explicit backend cleanup.",
+    "Output playback FPS equals source FPS; actual processing was 19.363 FPS including decode/HUD/encode/CSV and process overhead."
+  ],
+  "wall_elapsed_s": 224.347,
+  "wall_fps_including_decode_hud_encode_csv": 19.363,
+  "backend_infer_ms_including_shared_pre_post": {
+    "p50": 37.81,
+    "p95": 42.318,
+    "p99": 44.37
+  }
+}

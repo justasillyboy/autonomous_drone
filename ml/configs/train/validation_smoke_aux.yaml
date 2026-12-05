@@ -1,0 +1,3 @@
+# Same one-epoch pipeline control with both auxiliary terms enabled; not a full E2 study.
+inherit: validation_smoke.yaml
+auxiliary_loss: {boundary: 0.04, dice: 0.03}

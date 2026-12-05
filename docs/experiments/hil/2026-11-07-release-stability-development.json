@@ -1,0 +1,617 @@
+{
+  "status": "sourcea828f47 development pair complete: fixed0=180/200,random101=150/200,both fail mission gate; post-trigger hold correction not yet deployed",
+  "source_commit": "a828f47",
+  "overlay": {
+    "source": "a828f47",
+    "image_id": "sha256:927fa2d9a2696145548b558b0e5554ae210a673387efe7999ab34ec05d19fd1e",
+    "archive_bytes": 878271,
+    "archive_sha256": "99d284c5cb48892d154e62124e6e8a5474cdadf3797144c47d35ed11b826da26",
+    "overlays": [
+      "/opt/ws/install",
+      "/usr/local/lib/python3.12/dist-packages/uav_core"
+    ],
+    "base_rootfs_unchanged": true
+  },
+  "verification": {
+    "python": {
+      "passed": 631,
+      "skipped": 16,
+      "coverage_pct": 95.38
+    },
+    "ros": {
+      "tests": 189,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11
+    },
+    "review": {
+      "important": 2,
+      "fixed_red_green": 2,
+      "minor": 0
+    },
+    "native_contact": "../simulation/2026-11-07-release-stability-contact.json"
+  },
+  "protocols": [
+    {
+      "created_utc": "2026-11-06T17:26:17.038722+00:00",
+      "scope": "Separate DEVELOPMENT full-stack Pi mission; not main HIL/MC cohort",
+      "seed": 0,
+      "random_layout": false,
+      "round": "qualifier",
+      "source_commit": "a828f478b99947e81a8a8077ab2ef67272c1d362",
+      "image": "uav-sim:release-stability-20261107-r2",
+      "overlay": {
+        "source": "a828f47",
+        "image_id": "sha256:927fa2d9a2696145548b558b0e5554ae210a673387efe7999ab34ec05d19fd1e",
+        "archive_bytes": 878271,
+        "archive_sha256": "99d284c5cb48892d154e62124e6e8a5474cdadf3797144c47d35ed11b826da26",
+        "overlays": [
+          "/opt/ws/install",
+          "/usr/local/lib/python3.12/dist-packages/uav_core"
+        ],
+        "base_rootfs_unchanged": true
+      },
+      "config": {
+        "spatial_search": true,
+        "stable_release": true,
+        "stable_speed_ms": 0.01,
+        "stable_vertical_speed_ms": 0.05,
+        "stable_angular_rate_dps": 2,
+        "stable_hold_s": 0.5,
+        "stable_sensor_max_age_s": 0.2
+      },
+      "unchanged": "Plant,ball surfaces,referee,HEF,asymmetric DDS profiles,Pi host services",
+      "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+      "prerequisites": {
+        "python": "631passed16skipped95.38%",
+        "ros": "189tests0failures0errors11skips",
+        "native_contact": "9/9 first production rest within0.2m; lasting confinement not established",
+        "review": "2 Important reproduced RED and fixed GREEN; no minors",
+        "pi": "Overlay imports and local raw inference pass; first command syntax error retained then corrected"
+      },
+      "runtime_split": {
+        "mac": "Gazebo/SITL/bridge/JPEG/operator/referee/diagnostic observers",
+        "pi": "perception/mission/action/MAVROS in isolated Jazzy rootfs; host local raw Hailo server"
+      },
+      "wall_cap_s": 4800,
+      "automatic_retries": 0,
+      "acceptance": "5 distinct target hits and helipad landing, no penalties, clean exits and empty namespace; report failed outcomes unchanged",
+      "timing_scope": "Same Mac CLOCK_MONOTONIC from direct Gazebo image-available observer to PositionTarget-publication notification returned from Pi. Includes diagnostic return transport/scheduling; not physical capture or FC actuation. Retain matched denominator and negative counts. Separate common-simulation-time image-to-PositionTarget stamp age.",
+      "instrumentation_hashes": {
+        "run_pi_stability_0.py": "b59fe8a816b255bff22d78520dea23871b438ec066da783943c9ce6503acdd2c",
+        "stop_pi_stability_0.py": "8cd578187734e1da1570e65f236e5e7741507cfc0b8acdaf1a01d7f6052d2662",
+        "stability-sitecustomize-0.py": "e2686dc5840df3a1500cac0a57b2c5417d8d46ad80efdb2a58845b21d27549eb",
+        "stability-record.py": "aca2a5653815da27ff5df468e6a40400642aaac9d2bc85de9573bfffe665fed0",
+        "stability-gz-observer.py": "e0ca1ac56e211b810cf90fa272cd1dea4afe93606112a04db1f6dff6d1749677",
+        "stability-rootfs-run.sh": "e1d438794eb108fb6e006bd21b71d54bf79b71567ad8d424e087b2fe90792d41",
+        "cyclonedds-mac-mtu1400.xml": "3c726de0df110a1e99a7bc0c7583b43f56f9f65014972c18c138023e020e2f9c"
+      },
+      "artifact_dir": "results/full-stack-pi-stability-20261107-seed0-attempt1"
+    },
+    {
+      "created_utc": "2026-11-06T17:26:18.048565+00:00",
+      "scope": "Separate DEVELOPMENT full-stack Pi mission; not main HIL/MC cohort",
+      "seed": 101,
+      "random_layout": true,
+      "round": "qualifier",
+      "source_commit": "a828f478b99947e81a8a8077ab2ef67272c1d362",
+      "image": "uav-sim:release-stability-20261107-r2",
+      "overlay": {
+        "source": "a828f47",
+        "image_id": "sha256:927fa2d9a2696145548b558b0e5554ae210a673387efe7999ab34ec05d19fd1e",
+        "archive_bytes": 878271,
+        "archive_sha256": "99d284c5cb48892d154e62124e6e8a5474cdadf3797144c47d35ed11b826da26",
+        "overlays": [
+          "/opt/ws/install",
+          "/usr/local/lib/python3.12/dist-packages/uav_core"
+        ],
+        "base_rootfs_unchanged": true
+      },
+      "config": {
+        "spatial_search": true,
+        "stable_release": true,
+        "stable_speed_ms": 0.01,
+        "stable_vertical_speed_ms": 0.05,
+        "stable_angular_rate_dps": 2,
+        "stable_hold_s": 0.5,
+        "stable_sensor_max_age_s": 0.2
+      },
+      "unchanged": "Plant,ball surfaces,referee,HEF,asymmetric DDS profiles,Pi host services",
+      "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+      "prerequisites": {
+        "python": "631passed16skipped95.38%",
+        "ros": "189tests0failures0errors11skips",
+        "native_contact": "9/9 first production rest within0.2m; lasting confinement not established",
+        "review": "2 Important reproduced RED and fixed GREEN; no minors",
+        "pi": "Overlay imports and local raw inference pass; first command syntax error retained then corrected"
+      },
+      "runtime_split": {
+        "mac": "Gazebo/SITL/bridge/JPEG/operator/referee/diagnostic observers",
+        "pi": "perception/mission/action/MAVROS in isolated Jazzy rootfs; host local raw Hailo server"
+      },
+      "wall_cap_s": 4800,
+      "automatic_retries": 0,
+      "acceptance": "5 distinct target hits and helipad landing, no penalties, clean exits and empty namespace; report failed outcomes unchanged",
+      "timing_scope": "Same Mac CLOCK_MONOTONIC from direct Gazebo image-available observer to PositionTarget-publication notification returned from Pi. Includes diagnostic return transport/scheduling; not physical capture or FC actuation. Retain matched denominator and negative counts. Separate common-simulation-time image-to-PositionTarget stamp age.",
+      "instrumentation_hashes": {
+        "run_pi_stability_101.py": "a637d2060a0efd885f34bf56ed5c28cf069397e973683b0ac6d7648a79023f14",
+        "stop_pi_stability_101.py": "a7b88557ce441e647c9bd3cc665f10ce9a5d6acdd5e30e867a6d5c72b172f9c0",
+        "stability-sitecustomize-101.py": "34a4359cb78dc9f53ac470fbec9490ec1a41762cc6fcce6c1a83f723a32a4f87",
+        "stability-record.py": "aca2a5653815da27ff5df468e6a40400642aaac9d2bc85de9573bfffe665fed0",
+        "stability-gz-observer.py": "e0ca1ac56e211b810cf90fa272cd1dea4afe93606112a04db1f6dff6d1749677",
+        "stability-rootfs-run.sh": "e1d438794eb108fb6e006bd21b71d54bf79b71567ad8d424e087b2fe90792d41",
+        "cyclonedds-mac-mtu1400.xml": "3c726de0df110a1e99a7bc0c7583b43f56f9f65014972c18c138023e020e2f9c"
+      },
+      "artifact_dir": "results/full-stack-pi-stability-20261107-seed101-attempt1"
+    }
+  ],
+  "attempts": {
+    "0": {
+      "source_commit": "a828f47",
+      "seed": 0,
+      "state": {
+        "state": "complete",
+        "started_utc": "2026-11-06T17:26:19.063542+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--pull=never",
+          "--rm",
+          "--init",
+          "--name",
+          "uav-stability-pi-dev-0-attempt1",
+          "--network",
+          "bridge",
+          "-p",
+          "192.168.1.5:29410-29475:29410-29475/udp",
+          "-p",
+          "192.168.1.5:5760:5760",
+          "-e",
+          "ROS_DOMAIN_ID=88",
+          "-e",
+          "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+          "-e",
+          "CYCLONEDDS_URI=file:///cyclonedds.xml",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac-mtu1400.xml:/cyclonedds.xml:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stability-record.py:/record.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stability-gz-observer.py:/gz-observer.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/full-stack-pi-stability-20261107-seed0-attempt1:/results",
+          "uav-sim:release-stability-20261107-r2",
+          "bash",
+          "/results/run.sh"
+        ],
+        "sitl_listen_confirmed_utc": "2026-11-06T17:26:22.306332+00:00",
+        "returncode": 0,
+        "wall_s": 830.4462604580913,
+        "pi_cleanup_returncode": 0,
+        "referee": {
+          "scenario": "qualifier-00000",
+          "round": "qualifier",
+          "score": 180,
+          "elapsed_s": 140.86,
+          "finished": true,
+          "takeoff": true,
+          "targets_hit": [
+            "F1",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "targets_missed": [
+            "F2"
+          ],
+          "balls_dropped": 4,
+          "landed_on_helipad": true,
+          "penalties": 0,
+          "failures": [
+            "targets_missed"
+          ],
+          "events": [
+            {
+              "t_s": 6.085,
+              "kind": "takeoff",
+              "points": 20,
+              "detail": ""
+            },
+            {
+              "t_s": 30.343,
+              "kind": "ball_hit",
+              "points": 20,
+              "detail": "F1"
+            },
+            {
+              "t_s": 66.171,
+              "kind": "ball_hit",
+              "points": 30,
+              "detail": "F3"
+            },
+            {
+              "t_s": 86.071,
+              "kind": "ball_hit",
+              "points": 30,
+              "detail": "F4"
+            },
+            {
+              "t_s": 101.095,
+              "kind": "ball_hit",
+              "points": 50,
+              "detail": "F5"
+            },
+            {
+              "t_s": 140.861,
+              "kind": "landing",
+              "points": 30,
+              "detail": ""
+            }
+          ],
+          "self_reported_score": 170
+        },
+        "finished_utc": "2026-11-06T17:40:09.544005+00:00"
+      },
+      "inference": {
+        "calls": 4598,
+        "errors": 0,
+        "wall_call_ms": {
+          "samples": 4598,
+          "negative": 0,
+          "min": 30.08572501130402,
+          "p50": 34.102709498256445,
+          "p95": 40.16945265902905,
+          "p99": 43.83070861658779,
+          "max": 71.23483798932284
+        }
+      },
+      "timing": {
+        "scope": "Direct Gazebo image-availability callback to returned Pi PositionTarget-publication notification; same Mac monotonic clock; includes diagnostic return transport/scheduling, excludes physical sensor/FC actuation. Conditional on published PositionTarget and received notice; no inference-call percentile claim.",
+        "gz_image_callbacks": 5185,
+        "unique_capture_stamps": 5185,
+        "duplicate_gz_stamps": 0,
+        "position_target_notices": 3576,
+        "matched": 3560,
+        "match_fraction_of_notices": 0.9955257270693513,
+        "image_to_returned_publication_notice_ms": {
+          "samples": 3560,
+          "negative": 0,
+          "min": 64.007334,
+          "p50": 135.1451455,
+          "p95": 864.9061568999966,
+          "p99": 7064.223687779977,
+          "max": 35037.965182
+        },
+        "common_simulation_capture_to_position_target_stamp_ms": {
+          "samples": 3576,
+          "negative": 9,
+          "min": -1317.0,
+          "p50": 66.0,
+          "p95": 132.0,
+          "p99": 219.25,
+          "max": 475.0
+        }
+      },
+      "software_release_commands": 5,
+      "actual_spawn_count": 5,
+      "referee_count_semantics": "referee balls_dropped counts production rest events, not spawn commands",
+      "videos": {
+        "raw": {
+          "decoded": 8,
+          "csv_frames": 8,
+          "bytes": 12045,
+          "sha256": "5272f96a135f18528da9beecbf87f1ad2fa99122ce0431515ba9e0634611c2de"
+        },
+        "debug": {
+          "decoded": 131,
+          "csv_frames": 131,
+          "bytes": 614619,
+          "sha256": "58f88f65d1c0ddb507d9a7c7478d74671de1a20a83376ab81675a26d3be4057f"
+        },
+        "gz-raw": {
+          "decoded": 741,
+          "csv_frames": 741,
+          "bytes": 1684495,
+          "sha256": "be2f143e0942896d5192fe2f79a1c09064850b9b10f468667c0fcb1dfe809964"
+        }
+      },
+      "artifacts": "results/full-stack-pi-stability-20261107-seed0-attempt1"
+    },
+    "101": {
+      "source_commit": "a828f47",
+      "seed": 101,
+      "state": {
+        "state": "complete",
+        "started_utc": "2026-11-07T06:29:11.017952+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--pull=never",
+          "--rm",
+          "--init",
+          "--name",
+          "uav-stability-pi-dev-101-attempt1",
+          "--network",
+          "bridge",
+          "-p",
+          "192.168.1.5:29410-29475:29410-29475/udp",
+          "-p",
+          "192.168.1.5:5760:5760",
+          "-e",
+          "ROS_DOMAIN_ID=88",
+          "-e",
+          "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+          "-e",
+          "CYCLONEDDS_URI=file:///cyclonedds.xml",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac-mtu1400.xml:/cyclonedds.xml:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stability-record.py:/record.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stability-gz-observer.py:/gz-observer.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/full-stack-pi-stability-20261107-seed101-attempt1:/results",
+          "uav-sim:release-stability-20261107-r2",
+          "bash",
+          "/results/run.sh"
+        ],
+        "sitl_listen_confirmed_utc": "2026-11-07T06:29:18.533239+00:00",
+        "returncode": 0,
+        "wall_s": 1505.3526712500025,
+        "pi_cleanup_returncode": 0,
+        "referee": {
+          "scenario": "qualifier-00101",
+          "round": "qualifier",
+          "score": 150,
+          "elapsed_s": 298.96,
+          "finished": true,
+          "takeoff": true,
+          "targets_hit": [
+            "F1",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "targets_missed": [
+            "F2"
+          ],
+          "balls_dropped": 4,
+          "landed_on_helipad": false,
+          "penalties": 0,
+          "failures": [
+            "targets_missed",
+            "landed_outside_helipad"
+          ],
+          "events": [
+            {
+              "t_s": 6.087,
+              "kind": "takeoff",
+              "points": 20,
+              "detail": ""
+            },
+            {
+              "t_s": 239.914,
+              "kind": "ball_hit",
+              "points": 20,
+              "detail": "F1"
+            },
+            {
+              "t_s": 255.219,
+              "kind": "ball_hit",
+              "points": 30,
+              "detail": "F3"
+            },
+            {
+              "t_s": 270.327,
+              "kind": "ball_hit",
+              "points": 30,
+              "detail": "F4"
+            },
+            {
+              "t_s": 284.622,
+              "kind": "ball_hit",
+              "points": 50,
+              "detail": "F5"
+            },
+            {
+              "t_s": 298.963,
+              "kind": "landed_outside",
+              "points": 0,
+              "detail": "(14.74, 8.54)"
+            }
+          ],
+          "self_reported_score": 170
+        },
+        "finished_utc": "2026-11-07T06:54:16.370416+00:00"
+      },
+      "inference": {
+        "calls": 9760,
+        "errors": 0,
+        "wall_call_ms": {
+          "samples": 9760,
+          "negative": 0,
+          "min": 29.908194992458448,
+          "p50": 33.75462649273686,
+          "p95": 39.825838354590815,
+          "p99": 43.08786326000699,
+          "max": 50.31366299954243
+        }
+      },
+      "timing": {
+        "scope": "Direct Gazebo image-availability callback to returned Pi PositionTarget-publication notification; same Mac monotonic clock; includes diagnostic return transport/scheduling, excludes physical sensor/FC actuation. Conditional on published PositionTarget and received notice; no inference-call percentile claim.",
+        "gz_image_callbacks": 9824,
+        "unique_capture_stamps": 9824,
+        "duplicate_gz_stamps": 0,
+        "position_target_notices": 8846,
+        "matched": 8846,
+        "match_fraction_of_notices": 1.0,
+        "image_to_returned_publication_notice_ms": {
+          "samples": 8846,
+          "negative": 0,
+          "min": 59.371041,
+          "p50": 133.1057085,
+          "p95": 313.98921874999996,
+          "p99": 459.9122562499999,
+          "max": 750.509584
+        },
+        "common_simulation_capture_to_position_target_stamp_ms": {
+          "samples": 8846,
+          "negative": 0,
+          "min": 39.0,
+          "p50": 66.0,
+          "p95": 99.0,
+          "p99": 150.54999999999927,
+          "max": 225.0
+        }
+      },
+      "software_release_commands": 5,
+      "actual_spawn_count": 5,
+      "referee_count_semantics": "referee balls_dropped counts production rest events, not spawn commands",
+      "videos": {
+        "raw": {
+          "decoded": 21,
+          "csv_frames": 21,
+          "bytes": 21788,
+          "sha256": "a9c37d1e26e7e70074f190f3fbcb672e158cf69a084e77bc845bc69aed807063"
+        },
+        "debug": {
+          "decoded": 808,
+          "csv_frames": 808,
+          "bytes": 4906169,
+          "sha256": "56041ff21fc1f4589204892baf613aa8ebb2b8147877ea55e9587eb86d532a35"
+        },
+        "gz-raw": {
+          "decoded": 1404,
+          "csv_frames": 1404,
+          "bytes": 2770248,
+          "sha256": "dca60a822bd7b0c39b0aceb352e7d9a2845294e952a524252e65388539eaeb5e"
+        }
+      },
+      "artifacts": "results/full-stack-pi-stability-20261107-seed101-attempt1"
+    }
+  },
+  "all_prior_attempts_retained": true,
+  "servo_delay_diagnostic": {
+    "source": "a828f47",
+    "scope": "Post-hoc temporal evidence; first published ball pose follows spawn, so intervals are observation bounds rather than exact mechanical latency.",
+    "hypothesis": "Starting the next manoeuvre before physical release imparts angular point velocity. Parent translation during the original stability hold is near zero; estimator bias alone is not supported.",
+    "releases": [
+      {
+        "ball": 0,
+        "request_capture_s": 58.84,
+        "first_ball_pose_s": 59.04,
+        "capture_to_first_ball_pose_s": 0.19999999999999574,
+        "initial_horizontal_point_speed_ms": 0.014209358567184131,
+        "first_nonzero_next_command": {
+          "capture_s": "58.873",
+          "receive_s": "58.972",
+          "phase": "TARGETING",
+          "action": "EDGE_CLIP_BLOCK",
+          "vx": "0.5",
+          "vy": "0.0007557554054073989",
+          "vz": "0.0",
+          "yaw": "0.0",
+          "drop": "False"
+        },
+        "first_recorded_servo_high": {
+          "stamp_s": "59.038",
+          "pwm9": "1900"
+        }
+      },
+      {
+        "ball": 1,
+        "request_capture_s": 74.02,
+        "first_ball_pose_s": 74.251,
+        "capture_to_first_ball_pose_s": 0.23100000000000875,
+        "initial_horizontal_point_speed_ms": 0.03868490536432645,
+        "first_nonzero_next_command": {
+          "capture_s": "74.053",
+          "receive_s": "74.132",
+          "phase": "TARGETING",
+          "action": "ALIGN",
+          "vx": "0.4683482050895691",
+          "vy": "-0.5",
+          "vz": "0.0",
+          "yaw": "0.0",
+          "drop": "False"
+        },
+        "first_recorded_servo_high": {
+          "stamp_s": "74.242",
+          "pwm9": "1900"
+        }
+      },
+      {
+        "ball": 2,
+        "request_capture_s": 94.744,
+        "first_ball_pose_s": 94.868,
+        "capture_to_first_ball_pose_s": 0.12399999999999523,
+        "initial_horizontal_point_speed_ms": 0.0111637034774804,
+        "first_nonzero_next_command": {
+          "capture_s": "94.777",
+          "receive_s": "94.843",
+          "phase": "SEARCHING",
+          "action": "SIGHTING_REVISIT",
+          "vx": "0.01716178096830845",
+          "vy": "0.6997895836830139",
+          "vz": "0.0",
+          "yaw": "0.0",
+          "drop": "False"
+        },
+        "first_recorded_servo_high": {
+          "stamp_s": "94.847",
+          "pwm9": "1900"
+        }
+      },
+      {
+        "ball": 3,
+        "request_capture_s": 114.61,
+        "first_ball_pose_s": 114.768,
+        "capture_to_first_ball_pose_s": 0.15800000000000125,
+        "initial_horizontal_point_speed_ms": 0.025704288963467072,
+        "first_nonzero_next_command": {
+          "capture_s": "114.643",
+          "receive_s": "114.709",
+          "phase": "TARGETING",
+          "action": "ALIGN",
+          "vx": "0.5",
+          "vy": "-0.5",
+          "vz": "0.0",
+          "yaw": "0.0",
+          "drop": "False"
+        },
+        "first_recorded_servo_high": {
+          "stamp_s": "114.753",
+          "pwm9": "1900"
+        }
+      },
+      {
+        "ball": 4,
+        "request_capture_s": 129.658,
+        "first_ball_pose_s": 129.792,
+        "capture_to_first_ball_pose_s": 0.13400000000001455,
+        "initial_horizontal_point_speed_ms": 0.01214670272548407,
+        "first_nonzero_next_command": {
+          "capture_s": "129.691",
+          "receive_s": "129.757",
+          "phase": "FIND_HELIPAD",
+          "action": "RETURN_HOME",
+          "vx": "-0.49999985098838806",
+          "vy": "-0.0003824452287517488",
+          "vz": "0.0",
+          "yaw": "0.0",
+          "drop": "False"
+        },
+        "first_recorded_servo_high": {
+          "stamp_s": "129.758",
+          "pwm9": "1900"
+        }
+      }
+    ]
+  },
+  "new_correction": {
+    "status": "local implementation/test only; existing randomized flight remains frozen",
+    "stable_release_hold_s": 1.0,
+    "bounds": "engineering servo/telemetry allowance, not physically calibrated",
+    "regressions": "Initial2 servo-hold regressions RED/GREEN; review found long hold suppressing forced descent. Two deadline cases RED,63focused GREEN; full635passed16skipped95.39%,lint/format217 and3contracts pass."
+  }
+}

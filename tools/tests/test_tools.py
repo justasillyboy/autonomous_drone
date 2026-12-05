@@ -247,3 +247,33 @@ def test_build_config_applies_overrides(tmp_path):
     save_hsv_json(DEFAULT_HSV_RANGES, tmp_path / "h.json")
     cfg = run_video.build_config(None, tmp_path / "h.json", 487.5)
     assert cfg.camera.f_px == 487.5 and cfg.perception.hsv_ranges == DEFAULT_HSV_RANGES
+
+
+@pytest.mark.parametrize("fail_inference", [False, True])
+def test_video_cli_closes_backend_resources_on_success_or_error(
+    tmp_path, monkeypatch, fail_inference
+):
+    src = tmp_path / "source.avi"
+    writer = cv2.VideoWriter(str(src), cv2.VideoWriter_fourcc(*"MJPG"), 30, (640, 480))
+    for frame in _red_frames(2):
+        writer.write(frame)
+    writer.release()
+    handle = (tmp_path / "native-resource").open("w")
+
+    class ResourceBackend(_FakeBackend):
+        def infer(self, frame):
+            if fail_inference:
+                raise RuntimeError("inference interrupted")
+            return super().infer(frame)
+
+        def close(self):
+            handle.close()
+
+    monkeypatch.setattr(run_video, "load_backend", lambda weights, conf: ResourceBackend())
+    args = ["--weights", "model.hef", "--source", str(src), "--max-frames", "2"]
+    if fail_inference:
+        with pytest.raises(RuntimeError, match="inference interrupted"):
+            run_video.main(args)
+    else:
+        assert run_video.main(args) == 0
+    assert handle.closed

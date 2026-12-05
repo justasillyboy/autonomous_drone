@@ -1,0 +1,476 @@
+{
+  "date": "2026-11-06",
+  "scope": "Full-stack Pi runtime/transport preflight; first complete development mission is recorded separately and failed mission acceptance",
+  "runtime": {
+    "started_utc": "2026-11-06T00:57:10.806869+00:00",
+    "state": "rootfs_extracted",
+    "boundary_utc": "2026-11-06T00:57:57.959686+00:00",
+    "runtime_image_id": "sha256:e2d95eb970620fa4df06abf42ecaf003c1b38f68afb4a82ec9f03870b045729c",
+    "finished_utc": "2026-11-06T01:00:13.853408+00:00",
+    "compressed_bytes": 1157459649,
+    "compressed_sha256": "4e11c40f9645f282a868c0299ccf4e42053f731712b804c3854ea714098e1917",
+    "export_wall_s": 112.65636929206084,
+    "remote_root": "/home/pi/uav-validation/ros-rootfs-20261106",
+    "export_command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "--rm",
+      "--network",
+      "none",
+      "--name",
+      "uav-stage2-rootfs-export",
+      "--entrypoint",
+      "bash",
+      "uav-sim:stage2-runtime-20261106",
+      "-c",
+      "set -o pipefail; tar -C / --exclude=usr/include --exclude=usr/share/doc --exclude=usr/share/man --exclude=repo/ros2_ws/build -cf - bin sbin lib usr etc opt/ros opt/ws/install repo entrypoint.sh | gzip -1"
+    ]
+  },
+  "preparation_plan": {
+    "created_utc": "2026-11-06T00:55:19.486166+00:00",
+    "basis": "Existing output/robustness-20261104/rootless-stage2-plan.json; rootless bwrap verified again; no host package changes",
+    "status": "Prepared; build/export deferred to natural boundary after current simulation",
+    "architecture": "ARM64 Ubuntu ROS Jazzy/Python3.12 rootfs under isolated Pi home; local TCP host Python3.13 Hailo inference; mission/action/MAVROS/perception in Pi rootfs",
+    "scope": "Software-only Gazebo/SITL; no physical actuation",
+    "runtime_base": "uav-sim:ball-physics-20261106",
+    "rootfs": "/home/pi/uav-validation/ros-rootfs-20261106",
+    "dds_domain": 88,
+    "mac_ip": "192.168.1.5",
+    "pi_ip": "192.168.1.8",
+    "container_ports": "29410-29475/udp and5760/tcp, bound only to192.168.1.5",
+    "readiness_gates": [
+      "rootfs imports and actual local Hailo inference",
+      "bidirectional ROS message transport from Mac container to Pi rootfs",
+      "camera/clock/MAVLink transport",
+      "separate complete development mission; no main batch claim"
+    ],
+    "references": [
+      "https://docs.docker.com/desktop/features/networking/networking-how-tos/",
+      "https://github.com/eclipse-cyclonedds/cyclonedds/blob/master/docs/manual/options.md"
+    ]
+  },
+  "rootfs_import_and_raw_hailo_request": {
+    "passed": true,
+    "python": "3.12.3",
+    "rclpy": "ROS Jazzy",
+    "architecture": "aarch64",
+    "host_hailort": "unchanged5.1.1/Python3.13.5",
+    "method": "Rootless bwrap with local raw TCP to existing host inference server; no native vendor binding in ROS rootfs"
+  },
+  "raw_reference_benchmark": {
+    "weights": "tcp://192.168.1.8:5600?encoding=raw",
+    "frames": 30,
+    "staged": false,
+    "latency_ms": {
+      "inference": {
+        "p50": 31.504,
+        "p95": 31.764,
+        "p99": 31.795,
+        "mean": 31.514
+      },
+      "detect": {
+        "p50": 0.028,
+        "p95": 0.029,
+        "p99": 0.216,
+        "mean": 0.037
+      },
+      "mission_step": {
+        "p50": 0.104,
+        "p95": 0.123,
+        "p99": 0.127,
+        "mean": 0.106
+      },
+      "total": {
+        "p50": 31.721,
+        "p95": 31.893,
+        "p99": 31.936,
+        "mean": 31.657
+      }
+    },
+    "fps": 31.59,
+    "cpu_percent": 7.0,
+    "remote_ms": {
+      "encode": {
+        "p50": 0.34,
+        "p95": 0.398,
+        "p99": 0.428,
+        "mean": 0.335
+      },
+      "round_trip": {
+        "p50": 31.029,
+        "p95": 31.266,
+        "p99": 31.307,
+        "mean": 31.032
+      },
+      "server_decode": {
+        "p50": 0.084,
+        "p95": 0.089,
+        "p99": 0.106,
+        "mean": 0.084
+      },
+      "server_inference": {
+        "p50": 29.648,
+        "p95": 29.813,
+        "p99": 29.836,
+        "mean": 29.652
+      },
+      "server_pack": {
+        "p50": 0.036,
+        "p95": 0.037,
+        "p99": 0.038,
+        "mean": 0.036
+      },
+      "server_total": {
+        "p50": 29.766,
+        "p95": 29.933,
+        "p99": 29.975,
+        "mean": 29.772
+      },
+      "network": {
+        "p50": 1.256,
+        "p95": 1.346,
+        "p99": 1.362,
+        "mean": 1.26
+      },
+      "unpack": {
+        "p50": 0.092,
+        "p95": 0.095,
+        "p99": 0.096,
+        "mean": 0.092
+      }
+    },
+    "remote_request_bytes": {
+      "mean": 1440000.0,
+      "max": 1440000
+    },
+    "soc": [
+      {
+        "t_s": 0.0
+      }
+    ],
+    "host": {
+      "machine": "aarch64",
+      "system": "Linux",
+      "python": "3.12.3"
+    }
+  },
+  "raw_reference_scope": "30 measured+5 warmup, repeated existing reference PNG; local Pi rootfs->host inference, not Wi-Fi/complete control-loop performance",
+  "single_context_dds": {
+    "mac": {
+      "role": "mac",
+      "sent": 4514,
+      "received": 4508,
+      "samples": [
+        {
+          "wall_s": 1793926900.8310118,
+          "data": "stage2-20261106:pi:5"
+        },
+        {
+          "wall_s": 1793926900.8365016,
+          "data": "stage2-20261106:pi:6"
+        },
+        {
+          "wall_s": 1793926900.8424044,
+          "data": "stage2-20261106:pi:7"
+        },
+        {
+          "wall_s": 1793926900.84745,
+          "data": "stage2-20261106:pi:8"
+        },
+        {
+          "wall_s": 1793926900.8532603,
+          "data": "stage2-20261106:pi:9"
+        }
+      ],
+      "wall_s": 40.43174681000005,
+      "passed": true
+    },
+    "pi": {
+      "role": "pi",
+      "sent": 4513,
+      "received": 4508,
+      "samples": [
+        {
+          "wall_s": 1793926900.9700992,
+          "data": "stage2-20261106:mac:1"
+        },
+        {
+          "wall_s": 1793926900.9761665,
+          "data": "stage2-20261106:mac:2"
+        },
+        {
+          "wall_s": 1793926900.9815755,
+          "data": "stage2-20261106:mac:3"
+        },
+        {
+          "wall_s": 1793926900.9868422,
+          "data": "stage2-20261106:mac:4"
+        },
+        {
+          "wall_s": 1793926900.9926457,
+          "data": "stage2-20261106:mac:5"
+        }
+      ],
+      "wall_s": 40.00319656499778,
+      "passed": true
+    }
+  },
+  "development_attempts": [
+    {
+      "attempt": 1,
+      "state": {
+        "state": "complete",
+        "started_utc": "2026-11-06T01:04:33.199116+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--pull=never",
+          "--rm",
+          "--init",
+          "--name",
+          "uav-full-stack-pi-dev-0",
+          "--network",
+          "bridge",
+          "-p",
+          "192.168.1.5:29410-29475:29410-29475/udp",
+          "-p",
+          "192.168.1.5:5760:5760",
+          "-e",
+          "ROS_DOMAIN_ID=88",
+          "-e",
+          "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+          "-e",
+          "CYCLONEDDS_URI=file:///cyclonedds.xml",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac.xml:/cyclonedds.xml:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stage2-record.py:/record.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/full-stack-pi-development-20261106-seed0-attempt1:/results",
+          "uav-sim:stage2-runtime-20261106",
+          "bash",
+          "/results/run.sh"
+        ],
+        "returncode": 0,
+        "wall_s": 62.624364791903645,
+        "finished_utc": "2026-11-06T01:05:35.822798+00:00",
+        "referee": {
+          "scenario": "qualifier-00000",
+          "round": "qualifier",
+          "score": 0,
+          "elapsed_s": 0.0,
+          "finished": false,
+          "takeoff": false,
+          "targets_hit": [],
+          "targets_missed": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "balls_dropped": 0,
+          "landed_on_helipad": false,
+          "penalties": 0,
+          "failures": [
+            "no_takeoff",
+            "targets_missed",
+            "timeout"
+          ],
+          "events": [],
+          "self_reported_score": null
+        }
+      },
+      "scope": "Retained startup/transport development failure; not robustness cohort"
+    },
+    {
+      "attempt": 2,
+      "state": {
+        "state": "complete",
+        "started_utc": "2026-11-06T01:06:17.508673+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--pull=never",
+          "--rm",
+          "--init",
+          "--name",
+          "uav-full-stack-pi-dev-0-attempt2",
+          "--network",
+          "bridge",
+          "-p",
+          "192.168.1.5:29410-29475:29410-29475/udp",
+          "-p",
+          "192.168.1.5:5760:5760",
+          "-e",
+          "ROS_DOMAIN_ID=88",
+          "-e",
+          "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+          "-e",
+          "CYCLONEDDS_URI=file:///cyclonedds.xml",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac.xml:/cyclonedds.xml:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stage2-record.py:/record.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/full-stack-pi-development-20261106-seed0-attempt2:/results",
+          "uav-sim:stage2-runtime-20261106",
+          "bash",
+          "/results/run.sh"
+        ],
+        "returncode": 0,
+        "wall_s": 43.41019720805343,
+        "finished_utc": "2026-11-06T01:07:00.918502+00:00",
+        "referee": {
+          "scenario": "qualifier-00000",
+          "round": "qualifier",
+          "score": 0,
+          "elapsed_s": 0.0,
+          "finished": false,
+          "takeoff": false,
+          "targets_hit": [],
+          "targets_missed": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "balls_dropped": 0,
+          "landed_on_helipad": false,
+          "penalties": 0,
+          "failures": [
+            "no_takeoff",
+            "targets_missed",
+            "timeout"
+          ],
+          "events": [],
+          "self_reported_score": null
+        }
+      },
+      "scope": "Retained startup/transport development failure; not robustness cohort"
+    },
+    {
+      "attempt": 3,
+      "state": {
+        "state": "complete",
+        "started_utc": "2026-11-06T01:08:18.879037+00:00",
+        "command": [
+          "docker",
+          "run",
+          "--pull=never",
+          "--rm",
+          "--init",
+          "--name",
+          "uav-full-stack-pi-dev-0-attempt3",
+          "--network",
+          "bridge",
+          "-p",
+          "192.168.1.5:29410-29475:29410-29475/udp",
+          "-p",
+          "192.168.1.5:5760:5760",
+          "-e",
+          "ROS_DOMAIN_ID=88",
+          "-e",
+          "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+          "-e",
+          "CYCLONEDDS_URI=file:///cyclonedds.xml",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac.xml:/cyclonedds.xml:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stage2-record.py:/record.py:ro",
+          "-v",
+          "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/full-stack-pi-development-20261106-seed0-attempt3:/results",
+          "uav-sim:stage2-runtime-20261106",
+          "bash",
+          "/results/run.sh"
+        ],
+        "sitl_listen_confirmed_utc": "2026-11-06T01:08:21.522656+00:00",
+        "returncode": 0,
+        "wall_s": 541.6391082080081,
+        "pi_cleanup_returncode": 0,
+        "referee": {
+          "scenario": "qualifier-00000",
+          "round": "qualifier",
+          "score": 0,
+          "elapsed_s": 0.0,
+          "finished": false,
+          "takeoff": false,
+          "targets_hit": [],
+          "targets_missed": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "balls_dropped": 0,
+          "landed_on_helipad": false,
+          "penalties": 0,
+          "failures": [
+            "no_takeoff",
+            "targets_missed",
+            "timeout"
+          ],
+          "events": [],
+          "self_reported_score": null
+        },
+        "finished_utc": "2026-11-06T01:17:20.509368+00:00"
+      },
+      "scope": "Retained startup/transport development failure; not robustness cohort"
+    }
+  ],
+  "diagnostics": [
+    "Initial instrumentation replaced ROS PYTHONPATH; import preflight verified prepend correction.",
+    "Attempt2 was stopped prematurely during a transient TCP outage. Later logs prove MAVROS auto-reconnected after30s; permanent reconnect failure hypothesis rejected.",
+    "Outer bwrap process-group shutdown left isolated ROS descendants. Duplicate attempt2 nodes were observed during attempt3, then removed by verified namespace-scoped cleanup.",
+    "Attempt3 still received no compressed images or /clock on Pi. Mac receives Pi MAVROS telemetry, while Pi trace discovers Mac participants but not most endpoints. No arming/takeoff occurred; partial referee0 retained.",
+    "Native Mac UDP echo and Docker single/range UDP mappings on29991-29994 all succeeded. Earlier29450/29452 probe failed under live graph and is retained; no generic Docker UDP failure established.",
+    "Four-context large-message DDS and namespace lifecycle regressions in progress. First test scripts had invalid numeric ROS topic tokens / incomplete lifecycle reproduction; retain errors and do not count as network or lifecycle acceptance."
+  ],
+  "open": [
+    "Corrected release acceptance on stationary targets, without choosing a floor material",
+    "Representative wall capture-to-PositionTarget latency; current same-recorder image/command match is sparse31 samples",
+    "Main fixed HIL/MC cohorts and remaining ML studies"
+  ],
+  "host_packages_or_services_changed": false,
+  "training": false,
+  "physical_actuation": false,
+  "artifacts": "output/resume-20261106",
+  "artifact_sha256": {
+    "stage2-preparation-state.json": "890a4b5a7a0a7327356d4713af18e1b972cc582df38b038d53933c01b796dea4",
+    "pi-rootfs-import-inference.log": "50a63963b8522e9f082bc5163fe92351579ee95a3fbde7c357bf66d8a8e7c3d9",
+    "rootfs-raw-bench.json": "5d1d4df08d151d0f39d493c52f7111d611d190c7d15c35b9536f4c243849a7a0",
+    "dds-probe-mac.json": "43d9bfaaec000bc5b460b158de6bc4e865ea2e81b141151960282ff012916671",
+    "dds-probe-pi.json": "48b575695a0fec7ae49a17a5a6e0277a2176b45fd0687c3cc54173d8ba04ca88",
+    "pi-stage2-clock-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dds-clock-trace.log": "af5a7dd40b67e66039776833a898f83146a2460630cc7e20af93a60964fe021c",
+    "udp-mapping-pi.log": "1954755d8d42c7deea4c9699a7223e1727f06e749cdecfe76a5a939246894496",
+    "stage2-orphan-cleanup.log": "c456718c63160cd1a7ed8a58baa0563f1a3a76ff81f5eedf575e30029985d149",
+    "stage2-attempt3-namespace-cleanup.log": "62cc2ab2ff9087b2bd53128e70b3713cc6758456fc26062447a768a41a79edd9"
+  },
+  "resolved": {
+    "sender_datagram_bound": "Only Mac1400B changes4-context32KiB probe from Pi0/context to183/context; all8 receivers pass.",
+    "namespace_lifecycle": "Exact timeout/new-session regression: original wrapper leaves4 descendants; --die-with-parent leaves0. Full attempt4 graceful stop also confirms no namespace descendants.",
+    "full_stack_development": "Attempt4 completes all5 releases and helipad landing,Mac/Pi exit0,50/200;see2026-11-06-full-stack-pi-development.json"
+  },
+  "configuration_choice": "Ship asymmetric measured profiles: Mac Docker NAT1400B, Pi/native host65500B. Both1400 exploratory probe gives93-100/200 arrivals; it proves reachability only and is not the selected full-mission profile.",
+  "review": {
+    "critical": 0,
+    "important": 0,
+    "minor_deferred": "Both1400 best-effort probe is not a lossless-throughput or latency guarantee; retain exact counts and use the actual asymmetric full-mission profile."
+  },
+  "regression_artifacts": {
+    "rootfs-lifecycle-regression.log": "f867ff090c622e60ef1be92da002ac488e95e419a24c59f93e71e808a6461678",
+    "rootfs-lifecycle-regression-valid.log": "9952896ef086a3cbdb12cbfcd348a01bb48885c512f67d47a00b4d106ecb218f",
+    "dds-multi-old-mac.log": "cf5a155e38d14dd1058d88b240b86782f7f221a893c45c379bf51c096958fd2f",
+    "dds-multi-old-pi.log": "740055816652a54db3787ff86b9a9286b57df1e19c078ab50bdc727eb23f4cec",
+    "dds-multi-old-valid-mac.log": "77a306ca4356c1f71257ae586d53ea049f91d0f4889faefb0c63c0ff4bd79c7b",
+    "dds-multi-old-valid-pi.log": "9a93f07eccf18562836ae3ba2556c15e3ed39dbacf18615bb13ec8871775d6c7",
+    "dds-multi-mtu1400-mac.log": "e28b298acd2cd89e55e26b7a6d2a162609fc598cc8c905a5a0f1d01fe4f83109",
+    "dds-multi-mtu1400-pi.log": "15e3994c9c50ada0e0258340cf43956f0806101d393d907fb43f02f804a3cc95",
+    "dds-multi-both1400-mac.log": "a011618fbe4595b88b567444f2bc4c42854c109ab5e2c3d214ebefe034ae6923",
+    "dds-multi-both1400-pi.log": "96f92cd25e740eb7833c05e6a00588b995a460d92f4cd817d44358656644a82b"
+  }
+}

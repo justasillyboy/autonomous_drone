@@ -27,7 +27,10 @@ from uav_sim.field import Layout, in_field
 
 CONTACT_MERGE_S = 1.0
 MAX_DT_S = 0.5  # a gap in the pose stream is not counted as time held
-TOUCHDOWN_Z_M = 0.15
+# Pinned iris_with_standoffs: leg centre -0.11 m, cylinder length 0.17 m.
+# Its model origin rests at 0.195 m on the floor, or 0.205 m on the 0.01 m pad.
+# Allow 0.01 m numerical/contact tolerance; this is a model-origin threshold.
+TOUCHDOWN_Z_M = 0.215
 
 
 @dataclass
@@ -66,6 +69,7 @@ class Referee:
     events: list[Event] = field(default_factory=list)
     scored: set[str] = field(default_factory=set)
     start_s: float | None = None
+    finish_s: float | None = None
     finished: bool = False
     reached_takeoff: bool = False
     landed_on_helipad: bool = False
@@ -132,7 +136,8 @@ class Referee:
         return sum(e.points for e in self.events)
 
     def elapsed(self, t_s: float) -> float:
-        return 0.0 if self.start_s is None else t_s - self.start_s
+        end = self.finish_s if self.finish_s is not None else t_s
+        return 0.0 if self.start_s is None else end - self.start_s
 
     def result(self, t_s: float) -> dict:
         targets = [t.label for t in self.layout.targets]
@@ -182,6 +187,7 @@ class Referee:
         return self.elapsed(t_s) <= self.rules.match_time_s
 
     def _touchdown(self, t_s: float, x: float, y: float) -> None:
+        self.finish_s = t_s
         self.finished = True
         if self.layout.on_helipad(x, y, self.drone_half_size_m):
             self.landed_on_helipad = True

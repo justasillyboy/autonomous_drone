@@ -47,4 +47,6 @@ __MACOSX/
 
 # simulation outputs (referee JSON, generated worlds)
 /results/
+/output/
+/tmp/
 /docker/wheels/*.whl

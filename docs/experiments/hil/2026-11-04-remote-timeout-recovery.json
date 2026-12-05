@@ -1,0 +1,217 @@
+{
+  "date": "2026-11-04",
+  "status": "Verified regression and actual Pi fault-injection mission",
+  "trigger": {
+    "declared_batch": "results/robustness-20261104/predeclared.json",
+    "attempt": {
+      "scenario": "qualifier-00100",
+      "seed": 100,
+      "returncode": 137,
+      "state": "complete",
+      "directory": "results/robustness-20261104/hil/qualifier-00100",
+      "started_utc": "2026-11-03T18:31:47.113280+00:00",
+      "command": [
+        "docker",
+        "run",
+        "--pull=never",
+        "--rm",
+        "--name",
+        "uav-robustness-hil-100",
+        "--network",
+        "bridge",
+        "-e",
+        "ROS_DOMAIN_ID=85",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/robustness-20261104/hil/qualifier-00100:/results",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/assets:/assets:ro",
+        "-e",
+        "PYTHONPATH=/instrumentation",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/record.py:/record.py:ro",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/sitecustomize.py:/instrumentation/sitecustomize.py:ro",
+        "uav-sim:pi-offload-20261104",
+        "bash",
+        "/results/run.sh"
+      ],
+      "finished_utc": "2026-11-03T18:40:12.400312+00:00",
+      "classification": [
+        "remote_request_timeout",
+        "perception_process_exit_1",
+        "result_missing",
+        "terminated_after_fatal_perception"
+      ],
+      "termination_reason": "Stopped after the perception node died; remaining batch held for corrective work; raw attempt retained.",
+      "raw_sha256": {
+        "fc-altitude.csv": "7df3f5b86365d2fb245d2870c60a08eb578c5ba60ee4d61d0f46fb67b86be2e4",
+        "detections.csv": "ade6e39e52dc6820e4e8b39d63bb628b7ed487e9f86271b9c2051124e13c121f",
+        "launch.log": "29b12b3926ce0545137174291d34b0ca98675bdaba0dc37ed7a2161bac292260",
+        "status.csv": "14cd3e2b050d32a240320bf094e1b0072451d95fe4242e175ec1df8999c96753",
+        "commands.csv": "4dc28caa16ee70883f205ac544f2145ddfc48c8935fe57b72b857a2df637edd5",
+        "frames.csv": "01c67dd831c45d48778273b5e3ed2527de6aadd053ea1bee165e723ba6d6d241",
+        "servo.csv": "0a85eb6ed4efc968ca7fef766bcd0c81ff27acae7ce9fa7cdf7090ca30f05372",
+        "run.sh": "81c2a5c4a089b436029705853fc929bf5b71bb8a5f234c0e0c17bd5f687878e4",
+        "imu.csv": "964f661c57e3aa8981b6d769ee3dbc264b9cd7c56ccd28f9d067099bfb2b7836",
+        "raw.mp4": "b4aa8ae0101f412c0170958698e4b5f1e348ff3d34ef4ed7d879ac7c450f64fb",
+        "fc-pose.csv": "9982437e93246aca2fb2cd9c611140a7da573216cdb9377f5ec6986fa13026c4",
+        "body-velocity.csv": "8c83b19fd91004e544c9870caa791ecea1e7a3aad716b594df823b9b9d5d6463",
+        "debug.mp4": "0147aebe02db8512a94262e00869230d0766b993a9b0cd682ac0f004d8fe22a9",
+        "recorder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "remote-timing-40.csv": "8185c9082f4e0778d94cdbabd31ca5488a9221c6a32e9517dbfce1b6b24aa272"
+      }
+    },
+    "remote_requests": 928,
+    "request_failures": 1,
+    "scope": "Natural Wi-Fi timeout on randomized seed100; original attempt retained, not retried in place"
+  },
+  "root_cause": "RemoteError escaped the ROS frame callback and killed perception. RemoteBackend already closes failed sockets and reconnects on later calls. Cause of the individual Wi-Fi stall is not established.",
+  "change": "Catch only RemoteError, warn with a 2 s logging throttle, return without publishing that failed frame. Next fresh frame invokes existing reconnect. Unexpected exceptions still propagate.",
+  "verification": {
+    "red": "1 failed, 2 passed; failure is uncaught RemoteError",
+    "focused_green": "3 passed",
+    "python": "543 passed, 4 skipped; 95.38% coverage",
+    "ros_shell": "3 passed against real rclpy in corrected image",
+    "lint_format_import_contracts": "passed; 3 contracts kept",
+    "independent_review": "No Critical or Important findings"
+  },
+  "corrected_image": "uav-sim:remote-recovery-20261104",
+  "corrected_image_id": "sha256:8a4c547c9b899bbf8de7097ed61984dfc6f9c87a7a674a5f8711e3b617198966",
+  "raw_directory": "output/remote-recovery-20261104",
+  "sha256": {
+    "output/remote-recovery-20261104/red.log": "f60b13a169af23fe712e40308d547de05f8cf9b00f0c9cd52ebacbefc170f938",
+    "output/remote-recovery-20261104/green.log": "d41f1b2f43568ae582743ad24e21d38598ab64883e1813307e27cae058c15b57",
+    "output/remote-recovery-20261104/python-suite.log": "e30c7daad2ed773fec472f0c6752b555c1629d850b8a2d617abcddb780ad1999",
+    "output/remote-recovery-20261104/ros-shell-tests.log": "786b493e290582ff456045dc5a4eaa819162ba5164f9a2306d01c86f4d15f3fc",
+    "output/remote-recovery-20261104/docker-build.log": "f9f298cdb2062e09e9eb944a7919c88781297d5fe49ea5fd8d902d2f9cae4ff0",
+    "ros2_ws/src/uav_perception/uav_perception/perception_node.py": "99ba7d5f8adb7714ed1323c4f62b928383bbf85e5d8809257c1de7aec2eeb0bb",
+    "ros2_ws/src/uav_perception/test/test_perception_node.py": "8b5ff926cc18e7dbc14a67f3726902aabf87c4357f3028c3c665f9dbdd8be548"
+  },
+  "live_validation": {
+    "attempt": {
+      "source_commit": "8ffd9064bc5f335b63930a6eae07a1f16ef1ef34",
+      "kind": "Separate development validation with deliberate server stall; not a replacement for the failed declared seed100 attempt",
+      "seed": 100,
+      "random_layout": true,
+      "command": [
+        "docker",
+        "run",
+        "--pull=never",
+        "--rm",
+        "--name",
+        "uav-remote-recovery-validation",
+        "--network",
+        "bridge",
+        "-e",
+        "ROS_DOMAIN_ID=88",
+        "-e",
+        "PYTHONPATH=/instrumentation",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/remote-recovery-seed100-20261104:/results",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/record.py:/record.py:ro",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/sitecustomize.py:/instrumentation/sitecustomize.py:ro",
+        "uav-sim:remote-recovery-20261104",
+        "bash",
+        "/results/run.sh"
+      ],
+      "started_utc": "2026-11-03T18:43:59.519403+00:00",
+      "fault": "Pause only our inference-server process for 10 s after takeoff; restore with SIGCONT in finally",
+      "returncode": 0,
+      "wall_s": 761.7137367919786,
+      "finished_utc": "2026-11-03T18:56:41.250315+00:00"
+    },
+    "injection": {
+      "trigger_pose": {
+        "stamp_s": "30.636",
+        "east": "22.237483978271484",
+        "north": "5.988954067230225",
+        "up": "3.359999895095825"
+      },
+      "returncode": 0,
+      "stdout": "{\"pid\": 5192, \"stop_utc\": \"2026-11-03T18:46:27.435804+00:00\", \"pause_s\": 10, \"resume_utc\": \"2026-11-03T18:46:37.435989+00:00\"}\n",
+      "stderr": "",
+      "finished_utc": "2026-11-03T18:46:37.411146+00:00"
+    },
+    "remote_requests": 4150,
+    "injected_request_failures": 4,
+    "successful_after_fault": true,
+    "watchdog_zero_velocity_holds": 22,
+    "referee": {
+      "scenario": "qualifier-00100",
+      "round": "qualifier",
+      "score": 200,
+      "elapsed_s": 146.75,
+      "finished": true,
+      "takeoff": true,
+      "targets_hit": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "targets_missed": [],
+      "balls_dropped": 5,
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [],
+      "events": [
+        {
+          "t_s": 6.055,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 28.969,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F2"
+        },
+        {
+          "t_s": 56.275,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F1"
+        },
+        {
+          "t_s": 67.578,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F4"
+        },
+        {
+          "t_s": 89.185,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F3"
+        },
+        {
+          "t_s": 110.689,
+          "kind": "ball_hit",
+          "points": 50,
+          "detail": "F5"
+        },
+        {
+          "t_s": 146.747,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170
+    },
+    "mission_gate_exit_code": 0,
+    "artifacts_directory": "results/remote-recovery-seed100-20261104",
+    "sha256": {
+      "results/remote-recovery-seed100-20261104/launch.log": "53fc10da24a42b0402110b6206f82ce81d2f2430aaa0946e5b60a2833fc3b878",
+      "results/remote-recovery-seed100-20261104/commands.csv": "e571660bfdd6f453f0543b741b5853cadf02e1471aec3ca27c24b48a7c9b5048",
+      "results/remote-recovery-seed100-20261104/qualifier-00100.json": "c73493a1c6a6146fedd4a9e326aa15815b27249c5277e063fa1b2b7becbc3ac5",
+      "results/remote-recovery-seed100-20261104/remote-timing-41.csv": "9103a5d38619e603226fa3fd190f04cde2537a97facd5d007c16261a12993f24",
+      "output/remote-recovery-20261104/injection.json": "041a03a362bb70e99f0dee5e860b2b95ed64d9785580f3946f9be3bb559784cd",
+      "output/remote-recovery-20261104/live-result.json": "a391145917b8e2158300014ff29ea86fcda251e1384e3ae97aa8561ff74d602e"
+    }
+  }
+}

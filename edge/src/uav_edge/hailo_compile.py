@@ -1,4 +1,4 @@
-"""uav-edge-compile: ONNX -> Hailo-8L .hef with an INT8 calibration set of REAL frames.
+"""uav-edge-compile: ONNX -> Hailo .hef with an INT8 calibration set of REAL frames.
 
     uv run uav-ml-build --dataset <real frames> --split ml/configs/splits/real-286.json \
         --out data/real
@@ -61,15 +61,18 @@ def calibration_set(images: Sequence[Path], in_hw: tuple[int, int], n: int = 256
 
 
 MODEL_SCRIPT = "normalization1 = normalization([0.0, 0.0, 0.0], [255.0, 255.0, 255.0])\n"
+HW_ARCHITECTURES = ("hailo10h", "hailo8l", "hailo8")
 
 
-def compile_hef(onnx_path: Path, calib: np.ndarray, out: Path) -> Path:  # pragma: no cover
+def compile_hef(onnx_path: Path, calib: np.ndarray, out: Path, hw_arch: str = "hailo10h") -> Path:
+    if hw_arch not in HW_ARCHITECTURES:
+        raise ValueError(f"unsupported Hailo architecture {hw_arch!r}; use {HW_ARCHITECTURES}")
     import onnx
     from hailo_sdk_client import ClientRunner  # Hailo DFC, x86-64 only
 
     model = onnx.load(str(onnx_path))
     _, c, h, w = (d.dim_value for d in model.graph.input[0].type.tensor_type.shape.dim)
-    runner = ClientRunner(hw_arch="hailo8l")
+    runner = ClientRunner(hw_arch=hw_arch)
     runner.translate_onnx_model(
         str(onnx_path),
         onnx_path.stem,
@@ -91,13 +94,14 @@ def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover
     parser.add_argument("--calib-dir", type=Path, required=True, help="real training frames")
     parser.add_argument("--calib-frames", type=int, default=256)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--hw-arch", choices=HW_ARCHITECTURES, default="hailo10h")
     args = parser.parse_args(argv)
     model = onnx.load(str(args.onnx))
     _, _, h, w = (d.dim_value for d in model.graph.input[0].type.tensor_type.shape.dim)
     images = sorted(p for p in args.calib_dir.iterdir() if p.suffix.lower() in (".jpg", ".png"))
     calib = calibration_set(images, (h, w), args.calib_frames)
     print(f"end nodes: {end_nodes(model)}\ncalibration: {calib.shape}")
-    print(compile_hef(args.onnx, calib, args.out))
+    print(compile_hef(args.onnx, calib, args.out, hw_arch=args.hw_arch))
     return 0
 
 

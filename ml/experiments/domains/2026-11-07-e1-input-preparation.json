@@ -1,0 +1,472 @@
+{
+  "status": "prepared and locally audited, not uploaded or trained",
+  "input_files": 1519,
+  "zip_bytes": 104383253,
+  "zip_sha256": "e412ea2f716c8031d88f2088b073ac5c678bc9e9fa55034d014450fe653fffda",
+  "input_manifest_sha256": "98fca4374cc755d8f176327104d9c6e655f88e122998351419b003cef2f395aa",
+  "runner_sha256": "96951073ef98970543f4fb69ec9302ced9a7da14642c41175d7408712a2fc2af",
+  "notebook_sha256": "89bfae926b4b8cc4ad23afc026eceb12c40d4a31de0f3a7039620ad99e85137e",
+  "declared_runs": 54,
+  "config_stages": 24,
+  "GPU_wall_cap_h": 10.5,
+  "data_audit": {
+    "created_utc": "2026-11-06T17:30:51.917445+00:00",
+    "status": "local data preparation only; no training",
+    "synthetic": {
+      "samples": 128,
+      "exact_polygon_masks": 640,
+      "class_instances": {
+        "0": 384,
+        "1": 128,
+        "2": 128
+      },
+      "manifest_sha256": "2ab943fa20f582033ba607a34fea6ca992a2d37d765e4f6ff04af51512e7b48c"
+    },
+    "assemblies": [
+      {
+        "experiment": "e1_synth_0",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 128,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 0,
+            "synthetic": 128,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": "8724629e1b25f79e44f3b6f0312e53fe773e74cdb4e7eeb9d46aa42371d34d76"
+      },
+      {
+        "experiment": "e1_synth_25",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 172,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 128,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": "256da2b86015cbfd6f2fea9346115c1c55b5e3debd91368858751f5fd71de7b7"
+      },
+      {
+        "experiment": "e1_synth_50",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 217,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 128,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": "38a811967e7cf6fd0bd14fcbbdef44c337153a8f47bf64a66259a06a9f509a4b"
+      },
+      {
+        "experiment": "e1_synth_100",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 306,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 128,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": "aaed8ce17f37d0edcda0c301d61bf1362cac5407b2411366a1254e85a9d7129a"
+      },
+      {
+        "experiment": "e1_gazebo_0",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 128,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 0,
+            "synthetic": 0,
+            "gazebo": 128
+          }
+        },
+        "domain_manifest_sha256": "b953f68f665570e1c2c9bef35b9927b53591f809fa3a13ca62fd3cd1a9808984"
+      },
+      {
+        "experiment": "e1_gazebo_25",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 172,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 0,
+            "gazebo": 128
+          }
+        },
+        "domain_manifest_sha256": "47e7f3dedcff64c98d35202b1566843099be4d2d49c2723515ceba3c821cf650"
+      },
+      {
+        "experiment": "e1_gazebo_50",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 217,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 0,
+            "gazebo": 128
+          }
+        },
+        "domain_manifest_sha256": "816748026bba4b8dfeb4e08ba9b5f40fbc1fb1260627aac0ba17b356b2375b68"
+      },
+      {
+        "experiment": "e1_gazebo_100",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 306,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 0,
+            "gazebo": 128
+          }
+        },
+        "domain_manifest_sha256": "baf00c1f9b36667a4adae6e4ca6f508d0df3efb467496c66a9b7c64566c1029a"
+      },
+      {
+        "experiment": "e1_synth_gazebo_0",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 128,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 0,
+            "synthetic": 64,
+            "gazebo": 64
+          }
+        },
+        "domain_manifest_sha256": "41bc87d5f7d8bb53a18d442ffde1aa0c23b30a4f7331d441c9ef901ac7f09e64"
+      },
+      {
+        "experiment": "e1_synth_gazebo_25",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 172,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 64,
+            "gazebo": 64
+          }
+        },
+        "domain_manifest_sha256": "991cdbe4d58b07474551136b55ef7929e8a7f07d8739d3524452357240b14246"
+      },
+      {
+        "experiment": "e1_synth_gazebo_50",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 217,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 64,
+            "gazebo": 64
+          }
+        },
+        "domain_manifest_sha256": "25c7de8225d135d8ae73d740915b405089271cec050275308a41d4f806e07f55"
+      },
+      {
+        "experiment": "e1_synth_gazebo_100",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 306,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 64,
+            "gazebo": 64
+          }
+        },
+        "domain_manifest_sha256": "9738bf3fc0cfdcacc5153c2dde422bb9933c0219538c61ba14a1d37430ab8a36"
+      },
+      {
+        "experiment": "e1_real_25",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 44,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_real_50",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 89,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_real_100",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "counts": {
+          "train": 178,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_25_s0",
+        "seeds": [
+          0
+        ],
+        "counts": {
+          "train": 44,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_25_s1",
+        "seeds": [
+          1
+        ],
+        "counts": {
+          "train": 44,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_25_s2",
+        "seeds": [
+          2
+        ],
+        "counts": {
+          "train": 44,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 44,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_50_s0",
+        "seeds": [
+          0
+        ],
+        "counts": {
+          "train": 89,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_50_s1",
+        "seeds": [
+          1
+        ],
+        "counts": {
+          "train": 89,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_50_s2",
+        "seeds": [
+          2
+        ],
+        "counts": {
+          "train": 89,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 89,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_100_s0",
+        "seeds": [
+          0
+        ],
+        "counts": {
+          "train": 178,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_100_s1",
+        "seeds": [
+          1
+        ],
+        "counts": {
+          "train": 178,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      },
+      {
+        "experiment": "e1_synth_pretrain_real_100_s2",
+        "seeds": [
+          2
+        ],
+        "counts": {
+          "train": 178,
+          "val": 30,
+          "test": 54,
+          "train_by_domain": {
+            "real": 178,
+            "synthetic": 0,
+            "gazebo": 0
+          }
+        },
+        "domain_manifest_sha256": null
+      }
+    ],
+    "configs": 24,
+    "runs_declared": 54,
+    "frozen_split_sha256": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395"
+  },
+  "owner_authorization": "Owner explicitly approved uploading the104.4MB bundle/notebook to private Kaggle accountminhhiendo and54 GPU runs capped10.5h on7November.",
+  "upload_status": "not uploaded/trained; owner granted stable Chrome time, but native Open remains disabled for ZIP,ipynb,JSON even with correct window focus and keyboard selection. Folder/temp copies also fail. Browser host unavailable; no Kaggle API credentials configured. Picker cancelled safely; Kaggle Upload Data tab left open. Existing upload/private-run authorization persists.",
+  "artifacts": "output/e1-study-20261107/; identical-hash copies under/tmp/uav-e1-upload-20261107"
+}

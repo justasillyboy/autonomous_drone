@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-26",
+  "hardware": "Raspberry Pi 5",
+  "backend": "HailoRT 5.1.1 / Hailo-10H",
+  "model_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+  "split_sha256": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395",
+  "dataset_archive_sha256": "cb14f99f59fe12b02b4167174de208a5e1f5fd54c849afde7a50e38e8ed14a4a",
+  "verified_all_frozen_image_label_hashes": true,
+  "subset": "val",
+  "accepted_ground_truth_instances_per_class": {
+    "circle": 69,
+    "H_landing": 34,
+    "semicircle": 3
+  },
+  "confidence": 0.25,
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 0,
+  "command": [
+    "timeout",
+    "--signal=INT",
+    "--kill-after=30",
+    "600",
+    "/home/pi/uav-validation/2026-10-25/venv/bin/python",
+    "-m",
+    "uav_ml.evaluate",
+    "--weights",
+    "/home/pi/uav-validation/2026-10-26/uav-yolo11s-hailo10h-dfc5.4.hef",
+    "--dataset",
+    "/home/pi/uav-validation/2026-10-26/frozen-real/dataset",
+    "--split",
+    "/home/pi/uav-validation/2026-10-26/frozen-real/split.json",
+    "--subset",
+    "val",
+    "--conf",
+    "0.25",
+    "--bootstrap",
+    "1000",
+    "--out",
+    "/home/pi/uav-validation/2026-10-26/hef-val.json"
+  ],
+  "limitations": [
+    "30 validation images; three accepted semicircle ground-truth instances.",
+    "Wide overlapping confidence intervals; do not claim quantization improves model quality.",
+    "No camera or flight-control claim; legacy synthetic-only weights retain weak helipad detection."
+  ]
+}

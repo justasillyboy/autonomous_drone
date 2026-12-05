@@ -1,0 +1,15 @@
+# A cheap end-to-end pipeline check, not an E1-E4 accuracy experiment.
+# Fetch the legacy n-seg asset first. Run from the repository root.
+inherit: base.yaml
+model: assets/yolo11n-seg_synth_2026-04-14.pt
+train_fraction: 0.25
+seeds: [0]
+epochs: 1
+imgsz: 320
+batch: 2
+workers: 0
+device: cpu
+close_mosaic: 0
+amp: false
+plots: false
+mosaic: 0.0

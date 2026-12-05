@@ -1,0 +1,42 @@
+{
+  "source_model": "yolo11n-seg_synth_2026-04-14.pt",
+  "source_sha256": "902d9beffae0b5b804f13eda40f2610e3d4df21075a7fd12a0b8dfc406c62585",
+  "exported": "yolo11n-seg_synth_2026-04-14.onnx",
+  "onnx_sha256": "2f3c557ee1f2fb2a39e9f86bde7a0d9a9eebfb8e254334ed1e5addc2803b61ab",
+  "classes": {
+    "0": "circle",
+    "1": "semicircle",
+    "2": "H_landing"
+  },
+  "imgsz": 416,
+  "opset": 17,
+  "dynamic": false,
+  "simplify": true,
+  "versions": {
+    "ultralytics": "8.4.187",
+    "torch": "2.14.1",
+    "onnx": "1.23.2"
+  },
+  "inputs": {
+    "images": [
+      1,
+      3,
+      416,
+      416
+    ]
+  },
+  "outputs": {
+    "output0": [
+      1,
+      39,
+      3549
+    ],
+    "output1": [
+      1,
+      32,
+      104,
+      104
+    ]
+  },
+  "scope": "Export of existing legacy synthetic-trained Nano; no retraining or accuracy claim."
+}

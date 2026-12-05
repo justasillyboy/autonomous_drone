@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-26",
+  "hardware": "Raspberry Pi 5",
+  "backend": "ONNX Runtime CPU",
+  "model_sha256": "efd7d33a22611f3dd979245d2ed28de753ca27fb974e84f05756efd17af4c875",
+  "split_sha256": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395",
+  "dataset_archive_sha256": "cb14f99f59fe12b02b4167174de208a5e1f5fd54c849afde7a50e38e8ed14a4a",
+  "verified_all_frozen_image_label_hashes": true,
+  "subset": "val",
+  "accepted_ground_truth_instances_per_class": {
+    "circle": 69,
+    "H_landing": 34,
+    "semicircle": 3
+  },
+  "confidence": 0.25,
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 0,
+  "command": "~/uav-validation/2026-10-25/venv/bin/python -m uav_ml.evaluate --weights ~/uav-validation/2026-10-25/yolo11s-seg_synth_export-2026-04-24.onnx --dataset ~/uav-validation/2026-10-26/frozen-real/dataset --split ~/uav-validation/2026-10-26/frozen-real/split.json --subset val --conf 0.25 --bootstrap 1000 --out ~/uav-validation/2026-10-26/onnx-val.json",
+  "limitations": [
+    "Legacy synthetic-only model; not a completed real-domain or multi-seed training study.",
+    "30 validation frames from one recording; three accepted semicircle instances.",
+    "No NPU accuracy, inference latency, camera or flight-control claim.",
+    "Macro AP includes three present classes here; earlier test-split reports include two. Do not interpret cross-split score differences as a hardware effect."
+  ]
+}

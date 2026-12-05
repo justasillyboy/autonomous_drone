@@ -68,6 +68,8 @@ class ActionGate:
       manually lands anywhere). An unknown mode (no /mavros/state yet) blocks too.
     - Takeoff: ArduCopter ignores velocity setpoints while landed, so the first TAKEOFF
       command while armed on the ground also requests MAV_CMD_NAV_TAKEOFF to takeoff_alt_m.
+      Climb commands do not stream velocity until the mission leaves TAKEOFF, since those
+      setpoints cancel the FC's navigation takeoff. Zero-velocity overrides remain active.
       An unknown landed state (no EXTENDED_SYS_STATE yet) counts as on the ground: arming
       happens on the ground, and ArduCopter refuses NAV_TAKEOFF once it is flying.
     - Landing: once the mission is over the helipad and says LAND, the FC is switched to LAND
@@ -87,6 +89,7 @@ class ActionGate:
     on_ground: bool | None = None
     _release_at_s: float | None = None
     _takeoff_sent: bool = False
+    _takeoff_interrupted: bool = False
     _land_sent: bool = False
 
     def accepts_commands(self) -> bool:
@@ -95,22 +98,34 @@ class ActionGate:
     def on_command(self, cmd: FlightCommand, now_s: float) -> Actions:
         if not self.accepts_commands():
             return Actions()
+        if cmd.phase is Phase.TAKEOFF and cmd.vz < 0:
+            if self._takeoff_interrupted:
+                if self.on_ground is False:
+                    # Hover already switched the FC to velocity control. Resume the
+                    # mission's ascent with velocity until its height threshold is met.
+                    return Actions(setpoint=to_setpoint(cmd))
+                self._takeoff_sent = self._takeoff_interrupted = False
+            takeoff = None
+            if self.armed and self.on_ground is not False and not self._takeoff_sent:
+                takeoff, self._takeoff_sent = self.takeoff_alt_m, True
+            # Any velocity setpoint switches ArduCopter from TakeOff to VelAccel,
+            # cancelling NAV_TAKEOFF before it can lift. Let the FC finish the climb.
+            # A zero-velocity WATCHDOG/E_STOP still passes through below to stop it.
+            return Actions(takeoff_alt_m=takeoff)
+        if cmd.phase is Phase.TAKEOFF and self._takeoff_sent:
+            self._takeoff_interrupted = True
         pwm = None
         if cmd.drop_ball and self._release_at_s is None:
             pwm = self.drop_pwm
             self._release_at_s = now_s + self.pulse_s
-        takeoff = None
-        airborne = self.on_ground is False
-        if cmd.phase is Phase.TAKEOFF and self.armed and not airborne and not self._takeoff_sent:
-            takeoff, self._takeoff_sent = self.takeoff_alt_m, True
         mode = None
         if cmd.phase is Phase.LANDING and cmd.action == "LAND" and not self._land_sent:
             mode, self._land_sent = "LAND", True
-        return Actions(to_setpoint(cmd), pwm, takeoff, mode)
+        return Actions(setpoint=to_setpoint(cmd), servo_pwm=pwm, set_mode=mode)
 
     def on_disarmed(self) -> None:
         """A new flight (retry) may take off and land again."""
-        self._takeoff_sent = self._land_sent = False
+        self._takeoff_sent = self._takeoff_interrupted = self._land_sent = False
 
     def on_tick(self, now_s: float) -> int | None:
         """Servo PWM to send when the pulse ends, else None."""

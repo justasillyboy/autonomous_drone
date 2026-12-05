@@ -129,6 +129,15 @@ class DropConfig(_Section):
     align_pixel_thresh_px: int = _field(
         25, "px", "Max offset of the predicted impact point from the frame centre", gt=0
     )
+    impact_radius_fraction: float | None = _field(
+        None,
+        "ratio",
+        "Optional radial impact limit as fraction of detected circle radius, "
+        "capped by align_pixel_thresh_px",
+        "circle geometry strategy",
+        gt=0.0,
+        le=1.0,
+    )
     max_fire_diameter_ratio: float = _field(
         0.55,
         "ratio",
@@ -152,6 +161,60 @@ class DropConfig(_Section):
     )
     tilt_relax_after_s: float = _field(1.5, "s", "Tilt-blocked time before relaxing", gt=0.0)
     cooldown_s: float = _field(2.0, "s", "Minimum time between two releases", ge=0.0)
+    stable_release: bool = _field(
+        False,
+        "bool",
+        "Require measured stability for stationary targets",
+        "release stability strategy",
+    )
+    stable_speed_ms: float = _field(
+        0.01,
+        "m/s",
+        "Maximum horizontal speed before release",
+        "engineering assumption",
+        gt=0,
+        allow_inf_nan=False,
+    )
+    stable_vertical_speed_ms: float = _field(
+        0.05,
+        "m/s",
+        "Maximum absolute vertical speed before release",
+        "engineering assumption",
+        gt=0,
+        allow_inf_nan=False,
+    )
+    stable_angular_rate_dps: float = _field(
+        2.0,
+        "deg/s",
+        "Maximum angular-rate norm before release",
+        "engineering assumption",
+        gt=0,
+        allow_inf_nan=False,
+    )
+    stable_hold_s: float = _field(
+        0.5,
+        "s",
+        "Continuously observed stability before release",
+        "engineering assumption",
+        gt=0,
+        allow_inf_nan=False,
+    )
+    stable_release_hold_s: float = _field(
+        1.0,
+        "s",
+        "Zero-motion command hold after stationary release for servo/telemetry delay",
+        "engineering assumption; physical servo timing requires calibration",
+        gt=0,
+        allow_inf_nan=False,
+    )
+    stable_sensor_max_age_s: float = _field(
+        0.2,
+        "s",
+        "Maximum sensor age and stability sampling gap",
+        "engineering assumption",
+        gt=0,
+        allow_inf_nan=False,
+    )
 
     @model_validator(mode="after")
     def _check(self) -> Self:
@@ -172,6 +235,12 @@ class DropConfig(_Section):
 class ControlConfig(_Section):
     """Velocity commands and PID gains."""
 
+    target_association: bool = _field(
+        False,
+        "bool",
+        "Keep one same-colour instance before smoothing; enabled in spatial mission mode",
+        "target association strategy",
+    )
     takeoff_alt_m: float = _field(
         3.3, "m", "Altitude that ends TAKEOFF", source="rulebook §VI (>= 3.0 m) + margin", ge=3.0
     )
@@ -311,6 +380,63 @@ class GeofenceConfig(_Section):
     max_speed_ms: float = _field(0.5, "m/s", "Return speed cap", gt=0.0)
 
 
+class SearchConfig(_Section):
+    """Opt-in FC-pose coverage in the home-relative mission frame."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+    enabled: bool = _field(False, "bool", "Enable spatial target search", "simulation strategy")
+    x_min_m: float = _field(
+        3.5, "m", "Near end of search lanes from ARM home", "search strategy", ge=0.0
+    )
+    x_max_m: float = _field(
+        19.0, "m", "Far end of search lanes from ARM home", "search strategy", gt=0.0
+    )
+    half_width_m: float = _field(
+        4.0, "m", "Search extent either side of initial nose", "search strategy", gt=0.0
+    )
+    lane_spacing_m: float = _field(
+        2.0, "m", "Maximum distance between coverage lanes", "search strategy", gt=0.0
+    )
+    max_speed_ms: float = _field(
+        0.7, "m/s", "Horizontal coverage speed cap", "search strategy", gt=0.0
+    )
+    gain: float = _field(
+        0.6, "1/s", "Waypoint proportional velocity gain", "search strategy", gt=0.0
+    )
+    tolerance_m: float = _field(
+        0.35, "m", "Distance that completes a waypoint", "search strategy", gt=0.0
+    )
+    pose_max_age_s: float = _field(
+        0.5, "s", "Maximum FC pose age relative to capture", "search strategy", gt=0.0
+    )
+    revisit_sightings: bool = _field(
+        True,
+        "bool",
+        "Fly to remembered circles of the target colour before coverage",
+        "search strategy",
+    )
+    sighting_merge_m: float = _field(
+        1.0,
+        "m",
+        "Sightings closer than this are one circle; also the scored radius",
+        "search strategy",
+        gt=0.0,
+    )
+    sighting_min_count: int = _field(
+        3, "frames", "Sightings before a remembered circle is trusted", "search strategy", ge=1
+    )
+
+    @model_validator(mode="after")
+    def ordered(self) -> Self:
+        if self.x_max_m <= self.x_min_m:
+            raise ValueError("search requires x_min_m < x_max_m")
+        if self.tolerance_m >= min(self.x_max_m - self.x_min_m, self.lane_spacing_m):
+            raise ValueError("search tolerance must be smaller than lane spacing and length")
+        if self.half_width_m / self.lane_spacing_m > 100:
+            raise ValueError("search route exceeds 201 lanes")
+        return self
+
+
 class MissionConfig(_Section):
     """Everything the mission can tune; YAML top-level keys are these sections."""
 
@@ -323,6 +449,7 @@ class MissionConfig(_Section):
     estimation: EstimationConfig = Field(default_factory=EstimationConfig)
     helipad: HelipadConfig = Field(default_factory=HelipadConfig)
     geofence: GeofenceConfig = Field(default_factory=GeofenceConfig)
+    search: SearchConfig = Field(default_factory=SearchConfig)
 
 
 class FireTarget(_Section):

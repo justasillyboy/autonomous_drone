@@ -49,6 +49,7 @@ tilt_max_relaxed_deg >= max_pitch_deg.
 | `drop.altitude_target_m` | 3.25 | m | – | Preferred drop altitude; also the fallback vision altitude before any estimate exists | legacy tuning |
 | `drop.altitude_max_m` | 4.5 | m | – | Highest drop altitude; above it the drone descends | legacy tuning |
 | `drop.align_pixel_thresh_px` | 25 | px | > 0 | Max offset of the predicted impact point from the frame centre | legacy tuning |
+| `drop.impact_radius_fraction` | None | ratio | > 0, ≤ 1 | Optional radial impact limit as fraction of detected circle radius, capped by align_pixel_thresh_px | circle geometry strategy |
 | `drop.max_fire_diameter_ratio` | 0.55 | ratio | > 0, ≤ 1 | Largest circle diameter / frame width accepted as a fire target | legacy tuning |
 | `drop.scored_world_radius_m` | 0.6 | m | > 0 | Exclusion radius around circles already hit | legacy tuning |
 | `drop.max_pitch_deg` | 8 | deg | > 0 | Max \|pitch\| and \|roll\| at release | legacy tuning |
@@ -56,6 +57,13 @@ tilt_max_relaxed_deg >= max_pitch_deg.
 | `drop.tilt_max_relaxed_deg` | 15 | deg | – | Relaxed tilt limit after tilt_relax_after_s of tilt-blocked hovering | legacy tuning |
 | `drop.tilt_relax_after_s` | 1.5 | s | > 0 | Tilt-blocked time before relaxing | legacy tuning |
 | `drop.cooldown_s` | 2 | s | ≥ 0 | Minimum time between two releases | legacy tuning |
+| `drop.stable_release` | False | bool | – | Require measured stability for stationary targets | release stability strategy |
+| `drop.stable_speed_ms` | 0.01 | m/s | > 0 | Maximum horizontal speed before release | engineering assumption |
+| `drop.stable_vertical_speed_ms` | 0.05 | m/s | > 0 | Maximum absolute vertical speed before release | engineering assumption |
+| `drop.stable_angular_rate_dps` | 2 | deg/s | > 0 | Maximum angular-rate norm before release | engineering assumption |
+| `drop.stable_hold_s` | 0.5 | s | > 0 | Continuously observed stability before release | engineering assumption |
+| `drop.stable_release_hold_s` | 1 | s | > 0 | Zero-motion command hold after stationary release for servo/telemetry delay | engineering assumption; physical servo timing requires calibration |
+| `drop.stable_sensor_max_age_s` | 0.2 | s | > 0 | Maximum sensor age and stability sampling gap | engineering assumption |
 
 ## `control`
 
@@ -63,6 +71,7 @@ Velocity commands and PID gains.
 
 | Key | Default | Unit | Constraints | Description | Source |
 |---|---|---|---|---|---|
+| `control.target_association` | False | bool | – | Keep one same-colour instance before smoothing; enabled in spatial mission mode | target association strategy |
 | `control.takeoff_alt_m` | 3.3 | m | ≥ 3 | Altitude that ends TAKEOFF | rulebook §VI (>= 3.0 m) + margin |
 | `control.takeoff_ascent_ms` | 0.8 | m/s | > 0 | Climb rate requested during TAKEOFF | legacy tuning |
 | `control.descend_ms` | 0.6 | m/s | > 0 | Descent rate when above the drop window | legacy tuning |
@@ -146,6 +155,25 @@ Soft fence kept inside the field nets.
 | `geofence.margin_m` | 1 | m | ≥ 0 | Soft fence distance inside the far and side nets | legacy tuning |
 | `geofence.return_gain` | 0.3 | 1/s | > 0 | Proportional return gain | legacy tuning |
 | `geofence.max_speed_ms` | 0.5 | m/s | > 0 | Return speed cap | legacy tuning |
+
+## `search`
+
+Opt-in FC-pose coverage in the home-relative mission frame.
+
+| Key | Default | Unit | Constraints | Description | Source |
+|---|---|---|---|---|---|
+| `search.enabled` | False | bool | – | Enable spatial target search | simulation strategy |
+| `search.x_min_m` | 3.5 | m | ≥ 0 | Near end of search lanes from ARM home | search strategy |
+| `search.x_max_m` | 19 | m | > 0 | Far end of search lanes from ARM home | search strategy |
+| `search.half_width_m` | 4 | m | > 0 | Search extent either side of initial nose | search strategy |
+| `search.lane_spacing_m` | 2 | m | > 0 | Maximum distance between coverage lanes | search strategy |
+| `search.max_speed_ms` | 0.7 | m/s | > 0 | Horizontal coverage speed cap | search strategy |
+| `search.gain` | 0.6 | 1/s | > 0 | Waypoint proportional velocity gain | search strategy |
+| `search.tolerance_m` | 0.35 | m | > 0 | Distance that completes a waypoint | search strategy |
+| `search.pose_max_age_s` | 0.5 | s | > 0 | Maximum FC pose age relative to capture | search strategy |
+| `search.revisit_sightings` | True | bool | – | Fly to remembered circles of the target colour before coverage | search strategy |
+| `search.sighting_merge_m` | 1 | m | > 0 | Sightings closer than this are one circle; also the scored radius | search strategy |
+| `search.sighting_min_count` | 3 | frames | ≥ 1 | Sightings before a remembered circle is trusted | search strategy |
 
 ## Rulebook constants (read-only)
 

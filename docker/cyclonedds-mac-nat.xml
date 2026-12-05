@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Docker Desktop HIL: IFACE=eth0, PEER_IP=Pi address, ADVERTISED_IP=Mac LAN address.
+     Forward the domain's unicast UDP port range without changing port numbers.
+     For ROS_DOMAIN_ID=88 and participant indices 0-32: ports 29410-29475. -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="${IFACE}" multicast="false"/>
+      </Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+      <MaxMessageSize>1400B</MaxMessageSize>
+      <ExternalNetworkAddress>${ADVERTISED_IP}</ExternalNetworkAddress>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>32</MaxAutoParticipantIndex>
+      <Peers>
+        <Peer address="${PEER_IP}"/>
+        <Peer address="127.0.0.1"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

@@ -1,0 +1,991 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "kind": "Verified stage-1 perception-offload HIL development gate plus actual Pi/Wi-Fi transport measurements; not full flight-stack HIL or a robustness study",
+  "source_commit": "b047e6b917643c0a38449daa3d0e0b6b01b794b9",
+  "weights_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+  "image": "uav-sim:pi-offload-20261104",
+  "image_id": "sha256:b7747419014566e7eb4ec7013dd876aa99f70a5ab682101e8a5ce2c0d654c943",
+  "deployment": {
+    "created_utc": "2026-11-03T17:10:46.702075+00:00",
+    "dependency_base": "/home/pi/uav-validation/2026-10-25/venv",
+    "scope": "Inference-only isolated overlay; no host package/service changes",
+    "wheels": {
+      "uav_core-0.1.0-py3-none-any.whl": "021e3e4c70f2e9e0a218bf46b1afc3de0d48a4047f514899858dbc2111880d58",
+      "uav_edge-0.1.0-py3-none-any.whl": "d16026605170db3d03c51bf84ac9fc391b264e80b8b8490aa49b8d22339ab4ba"
+    },
+    "imports": [
+      "/home/pi/uav-validation/2026-11-04/venv/lib/python3.13/site-packages/uav_core/__init__.py",
+      "/home/pi/uav-validation/2026-11-04/venv/lib/python3.13/site-packages/uav_edge/__init__.py",
+      "5.1.1",
+      "4.14.0",
+      "2.2.4"
+    ]
+  },
+  "network": {
+    "pi_interface": "wlan0",
+    "ethernet": "down",
+    "transport": "direct TCP over existing LAN Wi-Fi, no SSH tunnel",
+    "note": "Observed link, not the planned dedicated Ethernet link."
+  },
+  "equivalence": {
+    "raw": {
+      "identical_frames": 59,
+      "frames_detection_count_differs": 0,
+      "paired_label_differs": 0,
+      "local_detections": 81
+    },
+    "png": {
+      "identical_frames": 59,
+      "frames_detection_count_differs": 0,
+      "paired_label_differs": 0,
+      "local_detections": 81
+    },
+    "jpeg_q90": {
+      "identical_frames": 11,
+      "frames_detection_count_differs": 19,
+      "paired_label_differs": 3,
+      "local_detections": 81
+    },
+    "jpeg_q95": {
+      "identical_frames": 15,
+      "frames_detection_count_differs": 13,
+      "paired_label_differs": 4,
+      "local_detections": 81
+    },
+    "frames": 60,
+    "pixel_hashes_match": true
+  },
+  "benchmarks": {
+    "local-bench": {
+      "weights": "uav-yolo11s-hailo10h-dfc5.4.hef",
+      "frames": 300,
+      "staged": true,
+      "latency_ms": {
+        "preprocess": {
+          "p50": 2.702,
+          "p95": 2.829,
+          "p99": 2.886,
+          "mean": 2.683
+        },
+        "inference": {
+          "p50": 22.359,
+          "p95": 22.546,
+          "p99": 22.62,
+          "mean": 22.368
+        },
+        "postprocess": {
+          "p50": 6.622,
+          "p95": 7.825,
+          "p99": 8.161,
+          "mean": 6.673
+        },
+        "detect": {
+          "p50": 0.301,
+          "p95": 0.985,
+          "p99": 2.961,
+          "mean": 0.401
+        },
+        "mission_step": {
+          "p50": 0.111,
+          "p95": 0.199,
+          "p99": 0.201,
+          "mean": 0.125
+        },
+        "total": {
+          "p50": 32.267,
+          "p95": 34.026,
+          "p99": 35.066,
+          "mean": 32.251
+        }
+      },
+      "fps": 31.01,
+      "cpu_percent": 53.7,
+      "soc": [
+        {
+          "t_s": 0.0,
+          "temp_c": 36.4,
+          "throttled": "0x0"
+        },
+        {
+          "t_s": 10.0,
+          "temp_c": 36.95,
+          "throttled": "0x0"
+        }
+      ],
+      "host": {
+        "machine": "aarch64",
+        "system": "Linux",
+        "python": "3.13.5"
+      }
+    },
+    "png-local-bench": {
+      "frames": 300,
+      "staged": true,
+      "latency_ms": {
+        "preprocess": {
+          "p50": 2.588,
+          "p95": 2.653,
+          "p99": 2.793,
+          "mean": 2.379
+        },
+        "inference": {
+          "p50": 22.573,
+          "p95": 22.76,
+          "p99": 22.834,
+          "mean": 22.544
+        },
+        "postprocess": {
+          "p50": 6.467,
+          "p95": 7.741,
+          "p99": 8.189,
+          "mean": 6.284
+        },
+        "detect": {
+          "p50": 0.456,
+          "p95": 0.954,
+          "p99": 2.333,
+          "mean": 0.43
+        },
+        "mission_step": {
+          "p50": 0.101,
+          "p95": 0.196,
+          "p99": 0.213,
+          "mean": 0.122
+        },
+        "total": {
+          "p50": 31.599,
+          "p95": 34.087,
+          "p99": 34.968,
+          "mean": 31.759
+        }
+      },
+      "fps": 31.49,
+      "cpu_percent": 44.2,
+      "soc": [
+        {
+          "t_s": 0.5,
+          "temp_c": 46.85,
+          "throttled": "0x0"
+        },
+        {
+          "t_s": 10.0,
+          "temp_c": 46.3,
+          "throttled": "0x0"
+        }
+      ],
+      "host": {
+        "machine": "aarch64",
+        "system": "Linux",
+        "python": "3.13.5"
+      },
+      "explicit_backend_close": true
+    },
+    "remote-jpeg": {
+      "weights": "tcp://192.168.1.8:5600?encoding=jpeg",
+      "frames": 300,
+      "staged": false,
+      "latency_ms": {
+        "inference": {
+          "p50": 66.864,
+          "p95": 294.534,
+          "p99": 528.53,
+          "mean": 102.467
+        },
+        "detect": {
+          "p50": 0.244,
+          "p95": 0.485,
+          "p99": 0.847,
+          "mean": 0.213
+        },
+        "mission_step": {
+          "p50": 0.057,
+          "p95": 0.104,
+          "p99": 0.139,
+          "mean": 0.069
+        },
+        "total": {
+          "p50": 67.136,
+          "p95": 294.596,
+          "p99": 528.598,
+          "mean": 102.749
+        }
+      },
+      "fps": 9.73,
+      "cpu_percent": 2.7,
+      "remote_ms": {
+        "encode": {
+          "p50": 1.134,
+          "p95": 1.552,
+          "p99": 3.755,
+          "mean": 1.258
+        },
+        "round_trip": {
+          "p50": 65.495,
+          "p95": 293.212,
+          "p99": 527.295,
+          "mean": 101.139
+        },
+        "server_decode": {
+          "p50": 3.502,
+          "p95": 3.877,
+          "p99": 4.065,
+          "mean": 3.524
+        },
+        "server_inference": {
+          "p50": 32.578,
+          "p95": 33.98,
+          "p99": 34.515,
+          "mean": 32.561
+        },
+        "server_pack": {
+          "p50": 0.047,
+          "p95": 0.065,
+          "p99": 0.075,
+          "mean": 0.04
+        },
+        "server_total": {
+          "p50": 36.148,
+          "p95": 37.863,
+          "p99": 38.334,
+          "mean": 36.124
+        },
+        "network": {
+          "p50": 29.409,
+          "p95": 257.928,
+          "p99": 491.218,
+          "mean": 65.015
+        },
+        "unpack": {
+          "p50": 0.056,
+          "p95": 0.097,
+          "p99": 0.123,
+          "mean": 0.055
+        }
+      },
+      "remote_request_bytes": {
+        "mean": 50887.4,
+        "max": 59272
+      },
+      "soc": [
+        {
+          "t_s": 0.7
+        },
+        {
+          "t_s": 10.1
+        },
+        {
+          "t_s": 20.0
+        },
+        {
+          "t_s": 30.0
+        }
+      ],
+      "host": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "python": "3.12.15"
+      }
+    },
+    "remote-png": {
+      "weights": "tcp://192.168.1.8:5600?encoding=png",
+      "frames": 300,
+      "staged": false,
+      "latency_ms": {
+        "inference": {
+          "p50": 162.307,
+          "p95": 340.294,
+          "p99": 581.317,
+          "mean": 188.018
+        },
+        "detect": {
+          "p50": 0.256,
+          "p95": 0.593,
+          "p99": 1.316,
+          "mean": 0.254
+        },
+        "mission_step": {
+          "p50": 0.063,
+          "p95": 0.11,
+          "p99": 0.224,
+          "mean": 0.066
+        },
+        "total": {
+          "p50": 162.695,
+          "p95": 340.356,
+          "p99": 581.685,
+          "mean": 188.337
+        }
+      },
+      "fps": 5.31,
+      "cpu_percent": 5.3,
+      "remote_ms": {
+        "encode": {
+          "p50": 7.871,
+          "p95": 9.596,
+          "p99": 13.212,
+          "mean": 8.068
+        },
+        "round_trip": {
+          "p50": 154.432,
+          "p95": 332.715,
+          "p99": 572.854,
+          "mean": 179.879
+        },
+        "server_decode": {
+          "p50": 12.364,
+          "p95": 13.651,
+          "p99": 14.044,
+          "mean": 12.38
+        },
+        "server_inference": {
+          "p50": 33.014,
+          "p95": 34.396,
+          "p99": 34.896,
+          "mean": 33.007
+        },
+        "server_pack": {
+          "p50": 0.035,
+          "p95": 0.068,
+          "p99": 0.079,
+          "mean": 0.038
+        },
+        "server_total": {
+          "p50": 45.296,
+          "p95": 47.918,
+          "p99": 48.548,
+          "mean": 45.425
+        },
+        "network": {
+          "p50": 108.71,
+          "p95": 286.687,
+          "p99": 525.472,
+          "mean": 134.454
+        },
+        "unpack": {
+          "p50": 0.055,
+          "p95": 0.11,
+          "p99": 0.145,
+          "mean": 0.057
+        }
+      },
+      "remote_request_bytes": {
+        "mean": 382677.7,
+        "max": 444368
+      },
+      "soc": [
+        {
+          "t_s": 0.7
+        },
+        {
+          "t_s": 10.1
+        },
+        {
+          "t_s": 20.2
+        },
+        {
+          "t_s": 30.0
+        },
+        {
+          "t_s": 40.1
+        },
+        {
+          "t_s": 50.1
+        }
+      ],
+      "host": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "python": "3.12.15"
+      }
+    },
+    "remote-raw": {
+      "weights": "tcp://192.168.1.8:5600?encoding=raw",
+      "frames": 300,
+      "staged": false,
+      "latency_ms": {
+        "inference": {
+          "p50": 324.369,
+          "p95": 596.484,
+          "p99": 785.482,
+          "mean": 359.338
+        },
+        "detect": {
+          "p50": 0.263,
+          "p95": 0.963,
+          "p99": 12.58,
+          "mean": 0.747
+        },
+        "mission_step": {
+          "p50": 0.065,
+          "p95": 0.192,
+          "p99": 9.098,
+          "mean": 0.439
+        },
+        "total": {
+          "p50": 324.894,
+          "p95": 596.91,
+          "p99": 795.602,
+          "mean": 360.525
+        }
+      },
+      "fps": 2.77,
+      "cpu_percent": 1.0,
+      "remote_ms": {
+        "encode": {
+          "p50": 0.377,
+          "p95": 6.352,
+          "p99": 111.216,
+          "mean": 7.428
+        },
+        "round_trip": {
+          "p50": 320.382,
+          "p95": 588.716,
+          "p99": 782.901,
+          "mean": 351.761
+        },
+        "server_decode": {
+          "p50": 0.089,
+          "p95": 0.099,
+          "p99": 0.101,
+          "mean": 0.09
+        },
+        "server_inference": {
+          "p50": 33.575,
+          "p95": 34.918,
+          "p99": 35.357,
+          "mean": 33.546
+        },
+        "server_pack": {
+          "p50": 0.037,
+          "p95": 0.069,
+          "p99": 0.082,
+          "mean": 0.04
+        },
+        "server_total": {
+          "p50": 33.704,
+          "p95": 35.076,
+          "p99": 35.528,
+          "mean": 33.676
+        },
+        "network": {
+          "p50": 287.014,
+          "p95": 556.186,
+          "p99": 750.357,
+          "mean": 318.086
+        },
+        "unpack": {
+          "p50": 0.06,
+          "p95": 0.213,
+          "p99": 0.922,
+          "mean": 0.126
+        }
+      },
+      "remote_request_bytes": {
+        "mean": 1440000.0,
+        "max": 1440000
+      },
+      "soc": [
+        {
+          "t_s": 2.2
+        },
+        {
+          "t_s": 10.0
+        },
+        {
+          "t_s": 20.2
+        },
+        {
+          "t_s": 30.0
+        },
+        {
+          "t_s": 40.3
+        },
+        {
+          "t_s": 51.5
+        },
+        {
+          "t_s": 60.3
+        },
+        {
+          "t_s": 70.2
+        },
+        {
+          "t_s": 80.3
+        },
+        {
+          "t_s": 90.1
+        },
+        {
+          "t_s": 100.1
+        },
+        {
+          "t_s": 110.1
+        }
+      ],
+      "host": {
+        "machine": "arm64",
+        "system": "Darwin",
+        "python": "3.12.15"
+      }
+    }
+  },
+  "notes": [
+    "All training remains on Kaggle; no camera, physical FC or physical actuation used.",
+    "Raw/PNG 59/60 exact detection lists; one red circle cy differs by 1 pixel between Mac and Pi postprocessing with the same serialized instances. No count or label differences.",
+    "Initial MP4 comparison aborted because decoded frame pixel hashes differed across hosts; lossless PNG inputs were then exported and all hashes verified.",
+    "network is a residual (round trip minus server stages), including transport, scheduling and protocol overhead; it is not a direct packet-only measurement.",
+    "Initial local bench completed with exit 0 and valid JSON but emitted a shutdown-only HailoRT warning. Explicit-close retest recorded separately."
+  ],
+  "tests": {
+    "command": "uv run pytest edge/tests/test_remote.py -q",
+    "passed": 28,
+    "seconds": 3.7
+  },
+  "raw_artifacts_directory": "output/hil-20261104",
+  "mission": {
+    "state": "complete",
+    "scope": "Perception on Pi/Hailo; mission/action/MAVROS, SITL and Gazebo on Mac. Fixed development layout seed 0, one attempt.",
+    "attempt": {
+      "seed": 0,
+      "random_layout": false,
+      "results_dir": "results/pi-offload-seed0-20261104-attempt1",
+      "returncode": 0,
+      "wall_cap_s": 4800,
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "uav-pi-offload-20261104-attempt1",
+        "--network",
+        "bridge",
+        "-e",
+        "ROS_DOMAIN_ID=84",
+        "-e",
+        "PYTHONPATH=/instrumentation",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/pi-offload-seed0-20261104-attempt1:/results",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/record.py:/record.py:ro",
+        "-v",
+        "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/sitecustomize.py:/instrumentation/sitecustomize.py:ro",
+        "uav-sim:pi-offload-20261104",
+        "bash",
+        "/results/run.sh"
+      ],
+      "started_utc": "2026-11-03T17:18:17.289450+00:00",
+      "wall_s": 800.6382372920052,
+      "finished_utc": "2026-11-03T17:31:37.921028+00:00"
+    },
+    "referee": {
+      "scenario": "qualifier-00000",
+      "round": "qualifier",
+      "score": 200,
+      "elapsed_s": 132.94,
+      "finished": true,
+      "takeoff": true,
+      "targets_hit": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "targets_missed": [],
+      "balls_dropped": 5,
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [],
+      "events": [
+        {
+          "t_s": 6.088,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 29.17,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F1"
+        },
+        {
+          "t_s": 40.367,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F2"
+        },
+        {
+          "t_s": 61.274,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F3"
+        },
+        {
+          "t_s": 83.781,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F4"
+        },
+        {
+          "t_s": 96.485,
+          "kind": "ball_hit",
+          "points": 50,
+          "detail": "F5"
+        },
+        {
+          "t_s": 132.942,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170
+    },
+    "remote_requests": 3757,
+    "remote_failures": 0,
+    "client_call_ms": {
+      "p50": 63.477,
+      "p95": 144.406,
+      "p99": 162.876,
+      "mean": 79.941
+    },
+    "remote_ms": {
+      "encode": {
+        "p50": 2.905,
+        "p95": 6.618,
+        "p99": 8.951,
+        "mean": 3.449
+      },
+      "round_trip": {
+        "p50": 59.725,
+        "p95": 140.808,
+        "p99": 158.489,
+        "mean": 76.361
+      },
+      "server_decode": {
+        "p50": 5.285,
+        "p95": 6.204,
+        "p99": 6.232,
+        "mean": 5.275
+      },
+      "server_inference": {
+        "p50": 33.713,
+        "p95": 35.452,
+        "p99": 35.97,
+        "mean": 33.648
+      },
+      "server_pack": {
+        "p50": 0.075,
+        "p95": 0.097,
+        "p99": 0.11,
+        "mean": 0.063
+      },
+      "server_total": {
+        "p50": 39.051,
+        "p95": 40.868,
+        "p99": 41.387,
+        "mean": 38.986
+      },
+      "network": {
+        "p50": 20.713,
+        "p95": 101.479,
+        "p99": 118.743,
+        "mean": 37.375
+      },
+      "unpack": {
+        "p50": 0.083,
+        "p95": 0.227,
+        "p99": 0.676,
+        "mean": 0.115
+      }
+    },
+    "request_bytes": {
+      "p50": 24272.0,
+      "p95": 67720.0,
+      "p99": 72790.44,
+      "mean": 32526.113
+    },
+    "command_capture_to_recorder_sim_ms": {
+      "p50": 66.0,
+      "p95": 69.0,
+      "p99": 132.0,
+      "mean": 66.876
+    },
+    "latency_scope": "Remote call uses client monotonic wall time; command age uses ROS simulation time and is not wall-clock capture-to-actuation latency. network is a residual, not a direct packet-only measurement.",
+    "pi_soc": {
+      "samples": 82,
+      "min_c": 45.75,
+      "max_c": 50.15,
+      "throttled_values": [
+        "throttled=0x0"
+      ]
+    },
+    "raw_sha256": {
+      "results/pi-offload-seed0-20261104-attempt1/body-velocity.csv": "776c36995c62c3bb47a8e534155de023208fb8ca8745200192dadfde4cdd3adb",
+      "results/pi-offload-seed0-20261104-attempt1/commands.csv": "f9683538454c70a19b80adf7d43998047548f3d33464e17b4451c43da833ca6d",
+      "results/pi-offload-seed0-20261104-attempt1/debug.mp4": "12897d5f766d65a827a94c01dfda8ecd287bba7451d2b92c66742b4051e692c3",
+      "results/pi-offload-seed0-20261104-attempt1/detections.csv": "9866119b319b4fc4e690f8566fbbef031854611a0ac6c742e2e4722ffd725a54",
+      "results/pi-offload-seed0-20261104-attempt1/fc-altitude.csv": "d17b9fdd668f52696106a805923b071bbd1463d29344c4132b322112579f2989",
+      "results/pi-offload-seed0-20261104-attempt1/fc-pose.csv": "cd350fb36f65a2f7bdbac186adc948ab5612484234aba94ecb8336d9c4cdd05a",
+      "results/pi-offload-seed0-20261104-attempt1/frames.csv": "9e54b4879fea47b08f501820a5ff59816a8a6fc436d99a0eb481fcd8895e8690",
+      "results/pi-offload-seed0-20261104-attempt1/imu.csv": "7de18026c01be035c86b12532b85b6bf6014e9a0a387b99c8284ad55c77a38ca",
+      "results/pi-offload-seed0-20261104-attempt1/launch.log": "234e4bfe8940d9a2c23425b62be1c616e3428ab7cfe7edbbffa0e3f28bd746b1",
+      "results/pi-offload-seed0-20261104-attempt1/qualifier-00000.json": "c1b6d0b082c9ebc8265ae82853c4b7670735121e14ea15ae777368418c85ceb4",
+      "results/pi-offload-seed0-20261104-attempt1/raw.mp4": "d5f981ffc61d9ab3acf8299cdad37bd846778d9482c64886c2a8cb26f67b503c",
+      "results/pi-offload-seed0-20261104-attempt1/recorder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results/pi-offload-seed0-20261104-attempt1/remote-timing-40.csv": "ab28d505ee2e9e3e123dcf1114faf56c0caa5fa5713cc38e55d015e32e3c62e1",
+      "results/pi-offload-seed0-20261104-attempt1/run.sh": "4d340c673f68d83c90addff2b8a4bc2111e4d16e4468d6326e69b3ab06b036de",
+      "results/pi-offload-seed0-20261104-attempt1/servo.csv": "a4fb30378f73f42f06601d0f7ff6bf0dd29f840a521fe0f95fc71c9cea2dd107",
+      "results/pi-offload-seed0-20261104-attempt1/status.csv": "f3e6955fca426d171c1572f6d56b26abf128b25a8b6b94243c79fda90ad13f36"
+    },
+    "support_sha256": {
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/sitecustomize.py": "f0e217e955ab2b9bc9207785054bb0cc8abe1c97e27e717328e80a0b721e65ba",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/record.py": "50cfb1507d5262abc6964f046686a04f45a74465eb47bd71ad21db8cdcf82442",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/telemetry.jsonl": "a04d68bc1a1f25db5e05f1fe38b06a326508fc27ca8b104849bc651301d19fc0",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/serve-mission.log": "887a58cd13d60e6bc1e654183c6ca157a6f7d6bd88bc2cb74265a75eb620206f",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/batch-result.json": "e93b556d1f89f1e1d9f528e5aef890bb5ace0766b2a44396816cdd4bb5dd72f0"
+    },
+    "mission_gate": {
+      "command": "uv run python ros2_ws/src/uav_sim/uav_sim/report.py results/pi-offload-seed0-20261104-attempt1/qualifier-00000.json --check mission",
+      "exit_code": 0
+    },
+    "video_validation": {
+      "raw": {
+        "declared_frames": 661,
+        "decoded_frames": 661,
+        "nominal_fps": 5.0,
+        "shape": [
+          480,
+          640,
+          3
+        ]
+      },
+      "debug": {
+        "declared_frames": 402,
+        "decoded_frames": 402,
+        "nominal_fps": 5.0,
+        "shape": [
+          480,
+          640,
+          3
+        ]
+      }
+    },
+    "replay": {
+      "scenario": "qualifier-00000",
+      "match_start_sim_s": 24.049,
+      "releases": 5,
+      "hits": [
+        {
+          "target": "F1",
+          "hit_match_s": 29.17,
+          "release_match_s": 27.792,
+          "fall_s": 1.378,
+          "release_to_target_m": 0.12
+        },
+        {
+          "target": "F2",
+          "hit_match_s": 40.367,
+          "release_match_s": 38.987,
+          "fall_s": 1.38,
+          "release_to_target_m": 0.161
+        },
+        {
+          "target": "F3",
+          "hit_match_s": 61.274,
+          "release_match_s": 59.897,
+          "fall_s": 1.377,
+          "release_to_target_m": 0.126
+        },
+        {
+          "target": "F4",
+          "hit_match_s": 83.781,
+          "release_match_s": 82.404,
+          "fall_s": 1.377,
+          "release_to_target_m": 0.266
+        },
+        {
+          "target": "F5",
+          "hit_match_s": 96.485,
+          "release_match_s": 95.109,
+          "fall_s": 1.376,
+          "release_to_target_m": 0.036
+        }
+      ],
+      "max_release_to_target_m": 0.266,
+      "random_layout": false,
+      "video_frames": 334,
+      "all_video_frames_decoded": 334
+    },
+    "csv_rows_finite": {
+      "fc-altitude.csv": 3093,
+      "detections.csv": 10159,
+      "status.csv": 3737,
+      "commands.csv": 3737,
+      "frames.csv": 1063,
+      "servo.csv": 1546,
+      "imu.csv": 3093,
+      "fc-pose.csv": 3093,
+      "body-velocity.csv": 3093,
+      "remote-timing-40.csv": 3757
+    }
+  },
+  "failures_and_corrections": [
+    {
+      "attempt": "initial video equivalence",
+      "outcome": "aborted before comparison because decoded frame pixel hashes differ across hosts",
+      "correction": "exported 60 PNGs on Pi and verified identical pixel hashes on Mac"
+    },
+    {
+      "attempt": "lossless detection equivalence",
+      "outcome": "raw/PNG detection lists identical on 59/60, counts and labels identical on all 60",
+      "diagnostic": "frame 14 red circle cy 339 on Pi vs 340 on Mac. Same serialized masks/metadata produce original reference on Pi, different centre on Mac; host geometry difference reproduced independently of model inference."
+    },
+    {
+      "attempt": "initial local video benchmark",
+      "outcome": "300 measured frames, exit 0, valid timing JSON, shutdown-only HailoRT communication warning",
+      "correction": "matched-PNG 300-frame retest explicitly closes HailoBackend: clean exit with no warning. No production code changed."
+    },
+    {
+      "attempt": "final evidence audit",
+      "outcome": "First audit asserted two reset warnings; full log has three, including one startup warning omitted from the initial count.",
+      "correction": "Recorded three total (one startup, two active-mission), retained failed audit log; no runtime code or data changed."
+    }
+  ],
+  "workloads": {
+    "training": false,
+    "physical_camera": false,
+    "physical_fc_or_actuation": false,
+    "host_packages_or_services_changed": false,
+    "older_pi_overlays_changed": false
+  },
+  "source_file_sha256": {
+    "edge/src/uav_edge/remote/client.py": "98c7e1e1e7e93285a7e4936336176fcb8152328cd929f7ddf3e706c961a000ba",
+    "edge/src/uav_edge/remote/server.py": "18a9e0d33893653aae05c95884cb3ac78d692e0a7f69ccc3d15cde089144a497",
+    "edge/src/uav_edge/remote/protocol.py": "7c35309ba3b20374d8836ea29fc63328e0780f4282e97878d3ab948d5c5f5bdb",
+    "edge/src/uav_edge/bench.py": "2ff37635e9496e6b1eec3e20a81721aa57896c726e9f2f7564a94e294dc8077a",
+    "edge/src/uav_edge/runtime/hailo.py": "202b5a8b56faa335c56fcfb01714a1a636168c1245f4bd82bc9e708412ebc787",
+    "uav_core/src/uav_core/perception/geometry.py": "1b2e575a5f3ccfa901863d5cb542f2c6a75cca07f15b8ae15ff345bf5f190265"
+  },
+  "runtime_observations": {
+    "gazebo_controller_reset_warnings": 3,
+    "arm_match_start_events": 1,
+    "remote_request_errors": 0,
+    "server_warning": "One RuntimeWarning: overflow encountered in exp in runtime/heads.py class sigmoid. No request failed; all numerical CSV values checked finite. Warning retained; stable sigmoid improvement not implemented in this batch.",
+    "cleanup": "Server and telemetry stopped with Ctrl-C, both exit 0; no listener on TCP 5600, no benchmark/mission/telemetry process left. Older Pi overlays and host services unchanged.",
+    "gazebo_reset_scope": "One during startup, two during the active mission. One mission ARM start; final referee success and request-error accounting unchanged.",
+    "shutdown_logs": "After referee finished, launch SIGINT stops SITL (exit -2) and MAVROS logs TCP/context teardown errors; parent launch/container exit 0. Raw shutdown messages retained."
+  },
+  "remaining": [
+    "50 randomized pure-simulation attempts",
+    "Predeclared 10-attempt perception-offload robustness batch; the one fixed-layout gate is not a success-rate study",
+    "Stage 2: complete flight stack on Pi, with ROS/container/Hailo ABI compatibility still unresolved",
+    "Controlled Kaggle E1-E4 studies and final report update"
+  ],
+  "commands": [
+    "uv build --package uav-core --wheel --out-dir output/hil-20261104/wheels",
+    "uv build --package uav-edge --wheel --out-dir output/hil-20261104/wheels",
+    "python3 ~/uav-validation/2026-11-04/deploy.py # Pi, creates isolated venv with --no-deps own-wheel installation",
+    "uav-edge-serve --weights ../2026-10-26/uav-yolo11s-hailo10h-dfc5.4.hef --host 192.168.1.8 --port 5600",
+    "uv run uav-edge-bench --weights tcp://192.168.1.8:5600?encoding=CODEC --source output/hil-20261104/reference-frames --frames 300 --warmup 10 --out remote-CODEC.json",
+    "python3 output/hil-20261104/run_mission.py",
+    "PYTHONPATH=ros2_ws/src/uav_sim uv run python -m uav_sim.replay results/pi-offload-seed0-20261104-attempt1 --out output/hil-20261104/replay"
+  ],
+  "evidence_sha256": {
+    "output/hil-20261104/local-reference.json": "e6b2d46c38af4d30dc149c38481b3d627895be142d6bd885291097dd685155c0",
+    "output/hil-20261104/equivalence.json": "50b78a181747f9fcb9f14d6456a663a9684cddf11091c581c30636f1c678e257",
+    "output/hil-20261104/lossless-mismatches.json": "7c1926689480d558ddfcf4aa71ec292e7667422a70bd912b7feac10ca0a784d4",
+    "output/hil-20261104/frame14-instances.json": "b97b90e3bb1e5f057f61a87b1f53fb80290236ceecb99230d621b99f60a477fd",
+    "output/hil-20261104/frame14-masks.bin": "cf822c48247c2ade5dd568461b00c7d2fab4f3a0a7fd5eec310285f95e5c65d1",
+    "output/hil-20261104/frame14-mac-detections.json": "5ea953c368d8f65fa28a427f7d2ccb5c4a662a324067d196e6a6fa4761583fb7",
+    "output/hil-20261104/frame14-pi-detections.json": "d79688cc8ced4643ed1a5c0bc9b76a5a068dbd831c11c00eb9ecbf5f68fa557c",
+    "output/hil-20261104/pi-reference.log": "0a937219641431471ee89ec4d86f47c95e488a84942b5c2ad57329afab3066ac",
+    "output/hil-20261104/pi-explicit-close.log": "5a52f9aa897ca129812c26cbcdb4f6bc7d4ebe98eeb4086dad73eb4ea587b0dc",
+    "output/hil-20261104/remote-tests.log": "2ec24290434528840345934e0588e3862a2655fe5585b561b005c48fb051b474",
+    "output/hil-20261104/video-validation.json": "55c804e5ea4f46b01db0a14ec4260fe770c39b393b4fd497c3e0600a9372f697",
+    "output/hil-20261104/replay/alignment.json": "c27e896e198d4d8985d42d17e0adbed48af1746ca3dc80ba20ac0f16f81a73be",
+    "output/hil-20261104/replay/map.png": "44587ac4c142243c4f3bc1f92c721f8f9b1c1125b848680a7a6e0cd1ff05632b",
+    "output/hil-20261104/replay/map.mp4": "f3c2a810bc28716c79893eddaf0db8255009cfb55bf643ed644c39dfdc2af8c8",
+    "output/hil-20261104/pi-final-state.log": "21623db168c12488d89892a8718c308663aa2cab3e1f3651dd8f726ab756c0d1"
+  },
+  "inputs": {
+    "recorded_video": {
+      "path": "assets/final_flight_result.mp4",
+      "sha256": "dac722720810f43b184bef56a65da54a8b7ca9a801b2d786bcbe087388349b78"
+    },
+    "lossless_reference": {
+      "frames": 60,
+      "shape": [
+        600,
+        800,
+        3
+      ],
+      "pixel_sha256_by_index": {
+        "0": "ab6856dbf8b82e72fd561f2cdd568612394a62a863de6b00747f7a21272c1aa8",
+        "1": "952fc35733bac732dc2dfe784ab8da51c84bffb5cdc928b029e2f1d96af13f20",
+        "2": "087b89096f84b3b21249d8255a62ca9f2d9867262d03f1352c6ee2feee777feb",
+        "3": "a034df89f85df62b6454e45f6e104dcd008eb5a5b8cc558388733b211dc46abd",
+        "4": "beb2d22aaeb9e1a937c33a3e10c25ea9128ff8b27cef691aeabfb96689fc7808",
+        "5": "5f99acffb51d3f00acc9376449e301fa5f4bce556d7475aab178c152b484e688",
+        "6": "11121b4d13709e8561efb82cfe00909270ef85fd51fb77fd11d9381c96fa4111",
+        "7": "3759f7a90f6e5dde5fcf0968cd925a6a73ec628123432501520240e0cf8c3d70",
+        "8": "68b8242a5866b200587b4bc0fbac8cc55a869519172d60460ab8a2e609b15dbc",
+        "9": "5a533559bc0a18cc3cc803479ef43d8b7b72a16bb35fdc5f37cdace0df05b45b",
+        "10": "ab7c359501c303884d0b90dc2d28e91ce7d981ac619ec55d64fcfd11872b4bf0",
+        "11": "8f143cad246eaf4a6b6592b150fefa719266ca04ff01fc226b776830eefde9b8",
+        "12": "ddf12e832eeac6971968884341b6929f9686be3a78ff03417fbee2b71b4706ec",
+        "13": "19d25796694ca39a472610adf9561c8dded1b3420df4bb5803488c087c2c2929",
+        "14": "507ebe1e2197dcba685ea2c70da188b5351bcd4f9a6be8fe5b6d73f5beee7a05",
+        "15": "5d4f0abc06d108ed10266f8c726b9f8bc1673cc2a03a59ebbde37b63da789b8c",
+        "16": "8724643a2edc38b3a66d5254e72e32fb0b529530248a440bf451e26a0a710db6",
+        "17": "1b48947c76369314ca256ccb863b8f40a7e747c2cd4118f5bebc2ee7b4d3fb9a",
+        "18": "0930ce69c7bece3a523aa02d9ed5035a723b17c68f5b487e3a04281b937e4b47",
+        "19": "a15e4f9df4f14c8955de41db1094ba39d4b54859e81de481aa6463ab187bd551",
+        "20": "e690f14af4e1bab3e714c631562e738442ac667b15f3c8f5a21c59faec8973ce",
+        "21": "7699f792871d5a32ac6e128fff699456172b26810c9c52237107ac161a72f427",
+        "22": "c02ae871d8fa010a427cca4c8df6460b7117292d0a719ed2a4e673f338bbe5e2",
+        "23": "b626a40425b3bec066c6834599866d2b6675ad40fcd2909e692b4b4d8ca4adbe",
+        "24": "c898b48e5a827170d2efe96128eeeafa864783d601bc02cc478ab3528a095561",
+        "25": "9f9b2abe096d4a759b8e658a88b014e2d358a184674dd637bc430181bd3811a0",
+        "26": "2fc9dd0a3d20a0d6d2cfb0553d13575e275090af8d550c93f4500a583131c51c",
+        "27": "2604c03ecea08b0f0b58ecb241fe0c478159dbe01f42fdb2916ecb333d3d32b9",
+        "28": "f3d67c93136f15c03ca330dde152b2f0eb363ad79d5e854cf01d8fff9992a81f",
+        "29": "71191646b286c53720e327163a3499814f9599be79269730dcf3aaf33ef8fc86",
+        "30": "7beffef98d84ffe99b9428d32c3c741953672dd3176360b63867d5e5fd73d2ac",
+        "31": "b940d50fb61db4e472647e6fad2b054687a43d5af949a18fdd34eeae815ffde7",
+        "32": "254aa975d3975c31754295169133fdf3f5bf8780ed7885fb49d7d1e191da71a2",
+        "33": "cc8de9866e6ae132dfb07b191c599f1fcbab5e58d03d9dff53989ca39808b99f",
+        "34": "4242786f520a00b6cef7d69fb442271ac7604227500c20059c0761ccea333859",
+        "35": "4f91e173477686f8f856fb343d45b06b8ef6f0e150d127ca22ba0af165ad92b8",
+        "36": "6f1d58fb99e1972111c4983dd85a75792c8def1df2e0b122e69e50a6ad450a5d",
+        "37": "fa0951d2a1b6a66db430c8cd858bf52233a4b96abafe8a629b53ae031c840a55",
+        "38": "493ea0dac71eb55d79fb7012ee1b6c3355e9eb5cdc58cbbcd7da3100ce75d347",
+        "39": "6d2732076b9dce2af0643edf98dffeaa8b539e344b544d4e3338793b4834252d",
+        "40": "4430ad3e8c1f21058668d536aee42efb670bf98c656d543b5ea9061e41246447",
+        "41": "947037b380f3065f14bb3eec613725e7238f17bc74024f03670a4798c6449777",
+        "42": "ac2d9f0770651d45f3b4923c770c0a7a468908a930a697c40e664658135aefb1",
+        "43": "ac57abac58c2e73e9c258816fb2738514f968d467ee943cbc950641b97db2ee7",
+        "44": "cb5846faf98f4ee579bd19b87a982511484d3110cb51d66e70d7c60009d413c8",
+        "45": "51c44de1bcb406bdbf277281c633fd0de67b9efd265f4d6eae55a5718c94f799",
+        "46": "4762a21cbfd1f5395745524123624c20681e85d8222916e8ba5ec42910515ca6",
+        "47": "38ac713ab445308bdb65ece682e376855cf37d735ab51fd970cb45c47bf344f7",
+        "48": "a60e8b3ee07cb8f992f72acad832808e4c32599782140dd07d3cd466c904b7c6",
+        "49": "eac3955c56dbea64c384e170471b4919254c9591b3f410344b7060a91dd55bf8",
+        "50": "bc4a9837cddb1db53309c79eb903983da9f4d37cd58e363bd88557d14b1e90b9",
+        "51": "2338a0a4b132f4b92e8f273c00859cf1e8040141abbc131fc9e84f9d18e98be9",
+        "52": "c3ac09b5e928374ea2dbf0304b8a42dce13ed79aab89d873b89675edfc54b4a4",
+        "53": "7b384232936a5730c178b006411f9d99886f6b01e771e6086353bc4dbb818984",
+        "54": "86fa431e2511e69705f8f9fcfe7ddd8b6384333e92afe928d7394473c11ee70d",
+        "55": "7f7e394933e84af578766bc8947ec0fb79d8f1062e1bd193e86c8316b8813079",
+        "56": "e802edb726ce7192fe1311ce7ee20db78406d86f5dbd2fa690b66b177ad30db1",
+        "57": "83c56c0050d5b8a91410c5be01c20de8d9a7b8de7f52c19422903af96a2a87cf",
+        "58": "b36310430c6e4689a9b0e15178b6422c4b54d9b8cf8d32cad0fe0a95999ffd62",
+        "59": "6338dd997af6513b9f2a30806106a83e0f5773d079bd94cce4342032b0bc0f31"
+      },
+      "directory": "output/hil-20261104/reference-frames"
+    },
+    "mission": "Live Gazebo camera frames from the saved fixed-layout seed0 scenario in results/pi-offload-seed0-20261104-attempt1/world/"
+  }
+}

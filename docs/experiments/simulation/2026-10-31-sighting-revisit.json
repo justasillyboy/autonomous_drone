@@ -1,0 +1,262 @@
+{
+  "date": "2026-10-31",
+  "kind": "Fixed-layout development qualifier runs (seeds 0 and 1); not Monte Carlo, HIL or flight",
+  "intent": "Replay maps showed long coverage detours between hits; remember circle sightings in the mission frame and revisit the nearest one of the target colour before the coverage route.",
+  "source_base_commit": "eee3e08",
+  "source_file_sha256": {
+    "uav_core/src/uav_core/mission/sightings.py": "b3f3e8f85849cb599d9b260f9407e811197b21ce14383b1bdfb5acfdc42fc747",
+    "uav_core/src/uav_core/mission/state_machine.py": "f2556ff7e54edc2fbcfba7576f91f0bf4092686011b5c168ad0bbddbe8ce20dd",
+    "uav_core/src/uav_core/mission/coverage.py": "641eaf28d73ddc2b2b043b65a61cce758aa89878d36d624c3c763ee8a1e3ff92",
+    "uav_core/src/uav_core/config.py": "cf3f22e10138c6b16e5126a047f877bca8d183c30e746429e81acae14ff2ae88",
+    "ros2_ws/src/uav_mission/uav_mission/bridge.py": "63d463139cb9034c0e9f3b423b62650674d1493586696ef7b484a4332ebe9b76",
+    "ros2_ws/src/uav_mission/uav_mission/mission_node.py": "a00d8677bc85d56eadabb554099bf6888e325c5026cad98f14a8af395fdb2e7e"
+  },
+  "images": {
+    "uav-sim:sighting-revisit": "uav-sim:sdf-light-overlay + uav_core wheel with sightings",
+    "uav-sim:sighting-revisit-armfix": "uav-sim:sighting-revisit + bridge.py/mission_node.py arm-edge fix"
+  },
+  "run_recipe": "results/<run>/run.sh in docker run --network none, recorder output/sim-spatial-20261027/record.py (sha256 50cfb150...), wall cap 4800 s, weights assets/yolo11s-seg_synth_export-2026-04-24.onnx",
+  "baseline": {
+    "seed0": {
+      "score": 200,
+      "elapsed_s": 166.4,
+      "record": "docs/experiments/simulation/2026-10-27-qualifier-200.json"
+    },
+    "seed1": {
+      "score": 200,
+      "elapsed_s": 266.43,
+      "record": "docs/experiments/simulation/2026-10-27-qualifier-seed1-200.json"
+    }
+  },
+  "attempts": {
+    "seed0_sightings_attempt1_failed": {
+      "results_dir": "results/sighting-revisit-seed0-20261031",
+      "attempt": {
+        "seed": 0,
+        "returncode": 0,
+        "wall_s": 1120,
+        "image": "uav-sim:sighting-revisit"
+      },
+      "score": 165,
+      "elapsed_s": 121.72,
+      "targets_hit": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "landed_on_helipad": false,
+      "penalties": -5,
+      "failures": [
+        "altitude_penalty",
+        "landed_outside_helipad"
+      ],
+      "events": [
+        {
+          "t_s": 6.088,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 28.873,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F1"
+        },
+        {
+          "t_s": 39.768,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F2"
+        },
+        {
+          "t_s": 53.38,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F3"
+        },
+        {
+          "t_s": 98.686,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F4"
+        },
+        {
+          "t_s": 111.991,
+          "kind": "ball_hit",
+          "points": 50,
+          "detail": "F5"
+        },
+        {
+          "t_s": 119.614,
+          "kind": "altitude_penalty",
+          "points": -5,
+          "detail": "z=1.26"
+        },
+        {
+          "t_s": 121.722,
+          "kind": "landed_outside",
+          "points": 0,
+          "detail": "(7.80, 5.45)"
+        }
+      ],
+      "self_reported_score": 170,
+      "replay_max_release_to_target_m": 0.21,
+      "referee_json_sha256": "7bf6b260e401bb3c30e86d6e480f82bf871cce93867282f31334866a1a700f4e",
+      "fc_pose_sha256": "8590733dc9d92539ec26a80ff94338555e204a326fd85b93dbff0d15467560de",
+      "classification": "Landed outside the helipad (165/200). MAVROS lost the FC heartbeat repeatedly while the host was overloaded by concurrent video rendering (load average ~69); each reconnect produced an armed rising edge that re-anchored home mid-flight (11 'ARM: match clock started' lines), so the home return was skipped and a false helipad detection triggered LAND. Pre-existing bridge defect exposed by load, fixed in bridge.on_armed."
+    },
+    "seed1_sightings": {
+      "results_dir": "results/sighting-revisit-seed1-20261031",
+      "attempt": {
+        "seed": 1,
+        "returncode": 0,
+        "wall_s": 888,
+        "image": "uav-sim:sighting-revisit"
+      },
+      "score": 200,
+      "elapsed_s": 120.64,
+      "targets_hit": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [],
+      "events": [
+        {
+          "t_s": 6.09,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 28.875,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F1"
+        },
+        {
+          "t_s": 39.876,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F2"
+        },
+        {
+          "t_s": 51.571,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F3"
+        },
+        {
+          "t_s": 70.587,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F4"
+        },
+        {
+          "t_s": 83.483,
+          "kind": "ball_hit",
+          "points": 50,
+          "detail": "F5"
+        },
+        {
+          "t_s": 120.636,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170,
+      "replay_max_release_to_target_m": 0.283,
+      "referee_json_sha256": "47819a45fe8746672bf58add620989b49952f8924e7feb9149bf3249a5568618",
+      "fc_pose_sha256": "f09b94b08bef1a208cd667018190427a61e3ff50dbc96d3aa9e7d7af18629a4f"
+    },
+    "seed0_sightings_armfix": {
+      "results_dir": "results/sighting-revisit-armfix-seed0-20261031",
+      "attempt": {
+        "seed": 0,
+        "returncode": 0,
+        "wall_s": 1027,
+        "image": "uav-sim:sighting-revisit-armfix",
+        "note": "image label corrected after the run: the runner's docker command used uav-sim:sighting-revisit-armfix; its JSON label substitution had not matched"
+      },
+      "score": 200,
+      "elapsed_s": 136.31,
+      "targets_hit": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [],
+      "events": [
+        {
+          "t_s": 6.089,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 28.771,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F1"
+        },
+        {
+          "t_s": 39.766,
+          "kind": "ball_hit",
+          "points": 20,
+          "detail": "F2"
+        },
+        {
+          "t_s": 64.374,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F3"
+        },
+        {
+          "t_s": 84.479,
+          "kind": "ball_hit",
+          "points": 30,
+          "detail": "F4"
+        },
+        {
+          "t_s": 98.587,
+          "kind": "ball_hit",
+          "points": 50,
+          "detail": "F5"
+        },
+        {
+          "t_s": 136.309,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170,
+      "replay_max_release_to_target_m": 0.212,
+      "referee_json_sha256": "bb6c8657af203da383d3985587ab2054aea1e1c5bd060ffd6b4009023876ac27",
+      "fc_pose_sha256": "433d17ae9922fe83df063d2acb7ab9f48ba53fd47056128c5710a22f3823c911",
+      "note": "No link loss occurred in this run, so the arm-edge guard was not exercised in simulation; it is covered by unit tests."
+    }
+  },
+  "findings": [
+    "Both seeds completed 200/200 with the sightings revisit: seed0 136.31 s (baseline 166.4 s), seed1 120.64 s (baseline 266.43 s).",
+    "The failed seed0 attempt is retained; its five hits were also faster (F5 at 111.99 s vs 129.19 s) before the landing failure.",
+    "Two development seeds on the fixed layout are not a success rate; randomized layouts remain for the Monte Carlo batch."
+  ],
+  "checks": {
+    "python": "541 passed, 4 skipped, 95.38% coverage",
+    "ros": "128 tests, 0 failures, 8 skipped",
+    "goldens": "unchanged"
+  }
+}

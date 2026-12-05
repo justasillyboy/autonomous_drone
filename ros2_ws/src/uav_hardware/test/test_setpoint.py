@@ -84,6 +84,29 @@ def test_takeoff_with_unknown_landed_state_but_not_when_airborne():
     assert airborne.on_command(TAKEOFF, 0.0).takeoff_alt_m is None
 
 
+def test_takeoff_does_not_cancel_the_fc_navigation_takeoff_with_velocity_commands():
+    gate = ActionGate(mode="GUIDED", armed=True, on_ground=True)
+    first = gate.on_command(TAKEOFF, 0.0)
+    assert first.takeoff_alt_m == 3.3 and first.setpoint is None
+    gate.on_ground = False  # FC can report TAKEOFF before reaching cruise height
+    assert gate.on_command(TAKEOFF, 0.1).setpoint is None
+    assert (
+        gate.on_command(FlightCommand(Phase.SEARCHING, "SEARCH", vx=0.3), 4.0).setpoint is not None
+    )
+
+
+@pytest.mark.parametrize("reason", ["E_STOP", "WATCHDOG"])
+def test_hover_overrides_can_cancel_an_in_progress_takeoff(reason):
+    gate = ActionGate(mode="GUIDED", armed=True, on_ground=True)
+    act = gate.on_command(FlightCommand(Phase.TAKEOFF, reason), 0.0)
+    assert act.takeoff_alt_m is None
+    assert act.setpoint is not None and (act.setpoint.vx, act.setpoint.vy, act.setpoint.vz) == (
+        0,
+        0,
+        0,
+    )
+
+
 def test_land_mode_once_when_the_mission_lands():
     gate = ActionGate(mode="GUIDED")
     approach = FlightCommand(Phase.LANDING, "APPROACH", vz=0.3)
@@ -108,3 +131,18 @@ def test_mounting_rotation_is_removed():
     sensor = multiply(body, mount)
     assert sensor_to_body(sensor, mount) == pytest.approx(body)
     assert rotate_vector(mount, (1.0, 0.0, 0.0)) == pytest.approx((0.0, 1.0, 0.0))
+
+
+@pytest.mark.parametrize("on_ground", [True, False])
+def test_takeoff_resumes_after_watchdog_interrupts_navigation_climb(on_ground):
+    gate = ActionGate(mode="GUIDED", armed=True, on_ground=True)
+    assert gate.on_command(TAKEOFF, 0).takeoff_alt_m == 3.3
+    gate.on_ground = on_ground
+    hover = gate.on_command(FlightCommand(Phase.TAKEOFF, "WATCHDOG"), 1)
+    assert hover.setpoint is not None and hover.setpoint.vz == 0
+    resumed = gate.on_command(TAKEOFF, 2)
+    if on_ground:
+        assert resumed.takeoff_alt_m == 3.3 and resumed.setpoint is None
+    else:
+        assert resumed.takeoff_alt_m is None and resumed.setpoint.vz == 0.8
+        assert gate.on_command(TAKEOFF, 2.1).setpoint.vz == 0.8

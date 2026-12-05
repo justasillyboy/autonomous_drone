@@ -18,12 +18,14 @@ from uav_core.mission.context import (
     current_target,
     enter_helipad,
 )
+from uav_core.mission.coverage import CoverageSearch, fresh_pose, velocity_to
 from uav_core.mission.geofence import outside_fence, return_velocity
-from uav_core.mission.phases.helipad import helipad_step
-from uav_core.mission.phases.recovery import recovery_step
+from uav_core.mission.phases.helipad import force_landing_due, helipad_step
+from uav_core.mission.phases.recovery import recovery_step, skip_target
 from uav_core.mission.phases.search import on_target_missing, select_target
 from uav_core.mission.phases.takeoff import takeoff_step
 from uav_core.mission.phases.targeting import track_target
+from uav_core.mission.sightings import ground_position
 from uav_core.mission.timers import reached
 from uav_core.types import (
     AltSource,
@@ -34,6 +36,7 @@ from uav_core.types import (
     Round,
     SensorSnapshot,
     StepOutput,
+    TargetClass,
 )
 
 _log = logging.getLogger(__name__)
@@ -128,11 +131,25 @@ class MissionStateMachine:
         altitude_m, alt_source = resolve_altitude(sensors.fc_alt_m, sensors.tof_alt_m)
         self._ctx.alt_source = alt_source
         self._compensate_motion(sensors, odom_dt, frame_w, frame_h)
+        if self._cfg.search.enabled and fresh_pose(sensors, t_s, self._cfg.search):
+            self._ctx.odom.anchor(sensors.nav_x_m, sensors.nav_y_m)
+            if sensors.yaw_deg is not None:
+                self._ctx.odom.yaw0_deg = sensors.yaw_deg - sensors.nav_yaw_deg
         self._track_altitude_penalty(altitude_m, dt)
         cmd = self._route(t_s, dt, detections, sensors, altitude_m, alt_source, frame_w, frame_h)
+        self._record_sightings(t_s, detections, sensors, frame_w, frame_h)
         if cmd is not None:
             self._ctx.last_command = cmd
-        fence_cmd = self._geofence(sensors, dt)
+        fence_cmd = (
+            None
+            if (
+                self._ctx.last_command.action in ("SEARCH_WAIT_POSE", "RTH_WAIT_POSE")
+                or (
+                    self._cfg.search.enabled and self._ctx.last_command.action == "FORCE_LAND_CLOCK"
+                )
+            )
+            else self._geofence(sensors, dt)
+        )
         if fence_cmd is not None:
             self._ctx.last_command = fence_cmd
         return StepOutput(self._ctx.last_command, self.status())
@@ -192,12 +209,21 @@ class MissionStateMachine:
             ctx.prev_yaw_deg = s.yaw_deg
         if ctx.odom.yaw0_deg is None and ctx.phase not in _INACTIVE and s.yaw_deg is not None:
             ctx.odom.yaw0_deg = s.yaw_deg
-        if len(ctx.motion) and has_flow:
-            z_ref = max(ctx.smooth_z or self._cfg.drop.altitude_target_m, MIN_ALTITUDE_M)
-            px_per_m = self._cfg.camera.f_px / z_ref
-            ctx.motion.shift(-s.of_vy_ms * px_per_m * dt, +s.of_vx_ms * px_per_m * dt)
-        if len(ctx.motion) and rotation is not None:
-            ctx.motion.rotate_about(frame_w / 2.0, frame_h / 2.0, *rotation)
+        for history in (ctx.motion, ctx.association):
+            if len(history) and has_flow:
+                z_ref = max(ctx.smooth_z or self._cfg.drop.altitude_target_m, MIN_ALTITUDE_M)
+                px_per_m = self._cfg.camera.f_px / z_ref
+                history.shift(-s.of_vy_ms * px_per_m * dt, +s.of_vx_ms * px_per_m * dt)
+            if len(history) and rotation is not None:
+                history.rotate_about(frame_w / 2.0, frame_h / 2.0, *rotation)
+        target = current_target(ctx)
+        associate = self._cfg.control.target_association or (
+            self._cfg.drop.stable_release and target is not None and not target.moving
+        )
+        if associate and ctx.smooth_cx is not None:
+            point = ctx.motion.latest_position
+            if point is not None:
+                ctx.smooth_cx, ctx.smooth_cy = point
         if has_flow:
             ctx.odom.integrate(s.of_vx_ms, s.of_vy_ms, s.yaw_deg, dt)
 
@@ -238,9 +264,18 @@ class MissionStateMachine:
         frame_h: int,
     ) -> FlightCommand | None:
         ctx = self._ctx
+        if ctx.release_hold_until_s is not None:
+            if ctx.phase not in _INACTIVE and force_landing_due(ctx):
+                if ctx.phase not in _LANDING:
+                    enter_helipad(ctx)
+                ctx.release_hold_until_s = None
+                return helipad_step(ctx, detections, sensors, frame_w, frame_h, t_s, dt)
+            if not reached(t_s, ctx.release_hold_until_s):
+                return command(ctx, "RELEASE_HOLD")
+            ctx.release_hold_until_s = None
         if ctx.phase is Phase.TAKEOFF:
             return takeoff_step(ctx, altitude_m)
-        if ctx.phase in _FIRE:
+        if ctx.phase in _FIRE or (ctx.phase is Phase.RECOVERY and self._cfg.search.enabled):
             target = current_target(ctx)
             if target is None:
                 enter_helipad(ctx)
@@ -249,6 +284,10 @@ class MissionStateMachine:
                 ctx, target, detections, frame_w, frame_h, altitude_m, alt_source, sensors.tof_alt_m
             )
             if lock is None:
+                ctx.release_stable.reset()
+                ctx.release_last_t = None
+                if self._cfg.search.enabled:
+                    return self._coverage_search(t_s, sensors)
                 return on_target_missing(ctx, dt)
             ctx.no_detect.reset()
             return track_target(ctx, target, lock, sensors, frame_w, frame_h, t_s, dt)
@@ -257,6 +296,65 @@ class MissionStateMachine:
         if ctx.phase in (Phase.FIND_HELIPAD, Phase.LANDING):
             return helipad_step(ctx, detections, sensors, frame_w, frame_h, t_s, dt)
         return None  # COMPLETE
+
+    def _coverage_search(self, t_s: float, sensors: SensorSnapshot) -> FlightCommand:
+        ctx, cfg = self._ctx, self._cfg.search
+        ctx.phase = Phase.SEARCHING
+        if not fresh_pose(sensors, t_s, cfg):
+            return command(ctx, "SEARCH_WAIT_POSE")
+        if ctx.coverage is None or ctx.coverage_target_idx != ctx.target_idx:
+            ctx.coverage = CoverageSearch(cfg, sensors.nav_x_m, sensors.nav_y_m)
+            ctx.coverage_target_idx = ctx.target_idx
+        vz = float(
+            np.clip((sensors.fc_alt_m - self._cfg.drop.altitude_target_m) * cfg.gain, -0.3, 0.3)
+        )
+        revisit = self._revisit_velocity(sensors)
+        if revisit is not None:
+            return command(ctx, "SIGHTING_REVISIT", vx=revisit[0], vy=revisit[1], vz=vz)
+        velocity = ctx.coverage.velocity(sensors.nav_x_m, sensors.nav_y_m, sensors.nav_yaw_deg)
+        if velocity is None:
+            return skip_target(ctx)
+        vx, vy = velocity
+        return command(ctx, "COVERAGE_SEARCH", vx=vx, vy=vy, vz=vz)
+
+    def _revisit_velocity(self, sensors: SensorSnapshot) -> tuple[float, float] | None:
+        """Toward the nearest remembered circle of the target's colour. Reaching one without
+        a lock means it is not there (or was misplaced): forget it and try the next."""
+        ctx, cfg = self._ctx, self._cfg.search
+        target = current_target(ctx)
+        if not cfg.revisit_sightings or target is None:
+            return None
+        x, y = sensors.nav_x_m, sensors.nav_y_m
+        while (spot := ctx.sightings.nearest(target.color, x, y)) is not None:
+            velocity = velocity_to(cfg, x, y, *spot, sensors.nav_yaw_deg)
+            if velocity is not None:
+                return velocity
+            ctx.sightings.forget(target.color, *spot)
+        return None
+
+    def _record_sightings(
+        self,
+        t_s: float,
+        detections: Sequence[Detection],
+        sensors: SensorSnapshot,
+        frame_w: int,
+        frame_h: int,
+    ) -> None:
+        """Remember circles in the mission frame; a drop this step marks its spot scored."""
+        ctx, cfg = self._ctx, self._cfg.search
+        if not (cfg.enabled and cfg.revisit_sightings and fresh_pose(sensors, t_s, cfg)):
+            return
+        x, y, yaw = sensors.nav_x_m, sensors.nav_y_m, sensors.nav_yaw_deg
+        if ctx.balls_dropped > ctx.sightings_drops_seen:
+            ctx.sightings_drops_seen = ctx.balls_dropped
+            ctx.sightings.mark_scored(x, y)
+        f_px = self._cfg.camera.f_px
+        for det in detections:
+            if det.cls is TargetClass.CIRCLE and det.color is not None and not det.edge_clipped:
+                gx, gy = ground_position(
+                    det.cx, det.cy, frame_w, frame_h, sensors.fc_alt_m, f_px, x, y, yaw
+                )
+                ctx.sightings.observe(det.color, gx, gy)
 
     def _geofence(self, sensors: SensorSnapshot, dt: float) -> FlightCommand | None:
         """Override any phase command after geofence_warn_s outside the soft fence."""

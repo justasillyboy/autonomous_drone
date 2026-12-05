@@ -34,6 +34,7 @@ class RefereeNode(Node):
         round_ = Round(self.declare_parameter("round", "qualifier").value)
         fixed = not bool(self.declare_parameter("random_layout", False).value)
         self.results_dir = Path(self.declare_parameter("results_dir", "results").value)
+        self.exit_after_result = bool(self.declare_parameter("exit_after_result", False).value)
         self.drone_radius_m = float(self.declare_parameter("drone_radius_m", 0.3).value)
         self.scenario = make_scenario(seed, round_, fixed)
         self.ref = Referee(self.scenario.layout, drone_half_size_m=self.drone_radius_m)
@@ -103,6 +104,8 @@ class RefereeNode(Node):
         path.write_text(json.dumps(result, indent=2) + "\n")
         self.written = True
         self.get_logger().info(f"score {result['score']} -> {path}; failures {result['failures']}")
+        if self.exit_after_result:
+            rclpy.try_shutdown(context=self.context)
 
 
 def main(args=None) -> None:

@@ -99,7 +99,7 @@ def _read(cap: cv2.VideoCapture, limit: int | None) -> Iterator[np.ndarray]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="uav-run-video", description=__doc__.split("\n\n")[0])
-    parser.add_argument("--weights", type=Path, required=True, help=".onnx or .pt")
+    parser.add_argument("--weights", required=True, help=".onnx, .pt, .hef or tcp://host:port")
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, help="HUD video (.mp4)")
     parser.add_argument("--log", type=Path, help="per-frame CSV")
@@ -131,6 +131,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         log.writeheader()
     rows = 0
     last: dict[str, object] = {}
+    backend: Backend | None = None
     try:
         backend = load_backend(args.weights, conf=args.conf)
         for img, row in replay(_read(cap, args.max_frames), fps, backend, cfg, opts, undistort):
@@ -149,6 +150,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             writer.release()
         if log_file:
             log_file.close()
+        close = getattr(backend, "close", None)
+        if callable(close):
+            close()
     print(
         f"{rows} frames; final phase {last.get('phase')}, score {last.get('score')}, "
         f"balls {last.get('balls')}"

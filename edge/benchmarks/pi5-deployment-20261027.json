@@ -1,0 +1,15 @@
+{
+  "source_commit": "0707df1",
+  "updated_utc": "2026-10-26T18:09:59.093029+00:00",
+  "wheel_sha256": {
+    "uav_core-0.1.0-py3-none-any.whl": "8746953a7cb0b8e73c4d89cb3395a3c6e65d6a547b003505572034e520dfe63a",
+    "uav_edge-0.1.0-py3-none-any.whl": "2f8000502bd5c9e4959a85a5ef980861437f9f15bd166a442228b96dea687ed3",
+    "uav_tools-0.1.0-py3-none-any.whl": "09269cd0d91681decda89231e72fcece36eca1bb827fa9e9bab197bc4aaa4435"
+  },
+  "module_paths_and_synthetic_pose_smoke": true,
+  "benchmark_returncode": 0,
+  "scope": "Separate Pi validation overlay; recorded video and actual NPU; synthetic FC pose only, no ROS/physical control. Original dependency venv and unrelated traffic-flow process untouched.",
+  "runtime": "HailoRT/driver/firmware5.1.1 unchanged",
+  "full_replay": "docs/experiments/video/2026-10-27-pi-deployment-replay.json",
+  "benchmark": "edge/benchmarks/pi5-hailo10h-reviewed-100frames-20261027.json"
+}

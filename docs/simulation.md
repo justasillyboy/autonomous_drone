@@ -34,6 +34,46 @@ docker compose -f docker/compose.yaml run --rm sim ros2 launch uav_bringup sim.l
 `.github/workflows/sim-smoke.yml` runs the world validation, the direction check and one
 qualifier match headless on every change to the simulation or the stack.
 
+The smoke script allocates `results/smoke-XXXXXX/` for each invocation; it cannot reuse old
+results. Passing requires a valid direction check and a completed qualifier (takeoff, all
+five distinct targets, five balls and a helipad landing within 300 s). Unexpected process
+failures also fail the gate. Result nodes exit after writing in smoke/batch mode. Exit 124 from a launch timeout is accepted only
+when a fresh valid result exists; shutdown is capped by a 30 s kill-after interval.
+
+### Watching a run
+
+Gazebo runs headless in the container (`gui:=true` needs a display the Mac's Docker does
+not provide). Each recorded run keeps the onboard camera (`raw.mp4`), the stack's HUD
+(`debug.mp4`) and a top-down replay drawn from its own records:
+
+```bash
+PYTHONPATH=ros2_ws/src/uav_sim uv run python -m uav_sim.replay results/<run>/ \
+    --out output/replay-<run> [--random-layout]
+```
+
+`map.png` shows the whole match (path coloured by time, releases, hit rings, referee
+events); `map.mp4` replays it at 4x. `alignment.json` checks the replay against the result:
+the match start comes from the referee's takeoff rule, and every hit must follow a release
+made near that target. On both 200/200 qualifier runs (seed0 `scaled-drop-20261027`, seed1
+`qualifier-seed1-recorded-20261027`) all 10 hits followed a release by 1.373-1.383 s, released
+0.066-0.181 m from the hit target's centre. The seed0 map also shows a 60 s detour between
+F3 (55 s) and F4 (115 s): the coverage route sweeps west and back east although F4 is 2.5 m
+north of F2. With `search.revisit_sightings` (31 October) the mission remembers circles it
+has seen and flies to the nearest one of the target colour first: seed0 finished in 136.3 s and
+seed1 in 120.6 s, both 200/200 ([record](experiments/simulation/2026-10-31-sighting-revisit.json)).
+Do not load the host during runs: overload once broke the MAVROS link mid-flight.
+
+For a seeded batch:
+
+```bash
+IMAGE=uav-sim:validation scripts/run_monte_carlo.sh 50 qualifier 0
+```
+
+Each batch gets its own `results/mc-qualifier-XXXXXX/` folder. `attempts.json` declares all
+requested scenarios before the first launch and records their exit codes. Missing/invalid
+results and process failures stay in the completion denominator and cause a nonzero exit.
+Score statistics use only valid referee results; an unmeasured attempt is not assigned zero.
+
 ## Scenarios
 
 `make_scenario(seed, round)` (`uav_sim/scenario.py`) fixes everything random in one seed:
@@ -51,6 +91,11 @@ In the final, `target_mover` moves F2 back and forth along x at 0.1 m/s over +/-
 The simulated camera is 640x480 with a 1.8 rad horizontal field of view and Brown distortion
 (k1 = -0.25, k2 = 0.08); `make_world` writes the matching `sim_calibration.npz`, so the
 undistortion path runs in simulation too.
+
+The current Iris model has no range sensor connected to the ArduPilot JSON plugin's
+`rng_1` input, so `RNGFND1_TYPE` is explicitly 0. Enabling the SITL rangefinder without that
+input produces `Rangefinder 1: No Data` and blocks arming. The simulation uses FC altitude
+with normal pre-arm checks retained. It does not yet validate ToF integration.
 
 ## The referee
 
@@ -77,3 +122,22 @@ Writing the bridge for SITL exposed two integration gaps that would also have hi
 drone: ArduCopter ignores GUIDED velocity setpoints while landed (`action_node` now sends
 `MAV_CMD_NAV_TAKEOFF` once), and a GUIDED velocity descent sits on the pad with motors
 running (`action_node` switches to LAND once the mission says LAND over the helipad).
+
+## Local integration status (25 October 2026)
+
+The isolated direction check passed (descend 0.793 m, right 0.736 m, clockwise 58.148 deg).
+The first qualifier diagnostic took off and detected the helipad but skipped all fires:
+its yaw-only search remains over the start pad with the first fire 8.75 m away. Spatial
+search/navigation and a fresh five-drop qualifier remain required. Do not run the 50-seed
+acceptance batch until this systematic navigation gap is resolved.
+
+Ground truth uses per-model PosePublisher headers: the Jazzy TF bridge does not read
+SceneBroadcaster Pose.name. Smoke/batch containers use `--network none` (internal ROS
+communication still works), while ROS tests default to domain 91. Simulated ONNX uses
+two intra-op threads without busy spinning. `MATCH_TIMEOUT_S` defaults to 3600 wall
+seconds to accommodate slow software rendering; the match deadline stays 300 simulated
+seconds.
+
+Touchdown is judged from the model origin at 0.215 m or lower, accounting for Iris
+landing legs (0.195 m below origin), the 0.01 m pad and 0.01 m contact tolerance. The
+previous 0.15 m threshold was physically unreachable for an upright landed Iris.

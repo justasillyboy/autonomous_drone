@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-06",
+  "scope": "Separate corrected-plant development attempt; actual Pi perception offload, mission/action/MAVROS remain on Mac",
+  "protocol": {
+    "created_utc": "2026-11-06T00:45:42.533624+00:00",
+    "scope": "Separate corrected-plant DEVELOPMENT mission; not main reliability cohort or full Pi flight-stack HIL",
+    "seed": 101,
+    "random_layout": true,
+    "round": "qualifier",
+    "image": "uav-sim:ball-physics-20261106",
+    "image_id": "sha256:2485f1f0787a8d488d38310eb9744ba21d452d487f10e4a2af09d3ac8d7def3a",
+    "source_commit": "ca2931ee7738578525dde201f3b61c7987d27030",
+    "source_hashes": {
+      "ros2_ws/src/uav_sim_plugins/CMakeLists.txt": "1cc7a606ac0f98faa9085b1e58d13ccd322d0b3b614efabdc5e271663f1bf376",
+      "ros2_ws/src/uav_sim_plugins/package.xml": "233896af3e6edcf85860d3de39afa37bdbba4283d8611a5220a8877b114db723",
+      "ros2_ws/src/uav_sim_plugins/test/ball_release_physics.cc": "6b182bf37844e01be9f3ebec028efaafb1cd78528bd65b7b3df773cb4b847211",
+      "ros2_ws/src/uav_sim_plugins/src/BallRelease.cc": "378845d141083cea804533556ef870e6e722d2a0b9549b0c598b2e0a2b056f67",
+      "ros2_ws/src/uav_bringup/launch/sim.launch.py": "c47ea615b74151421b8e76ac7a5442c1f8318b1942c3aa66cb73063e49449bed",
+      "ros2_ws/src/uav_sim/uav_sim/ball_dropper_node.py": "3e9d6fa74ab0099e51e6836d17dcb4a228aecad2f8b048bf96c538d888839490",
+      "ros2_ws/src/uav_sim/uav_sim/balls.py": "708657d1c7a6be383fa3f7321408038c9fb18038dfc3b9a34ea9bdd88dd0d073",
+      "uav_core/src/uav_core/control/drop_gate.py": "d98add995195eaa310a009b8853f44feaaca27936918035a00100f1921a07e75",
+      "output/resume-20261106/record.py": "447adcb5a4d66aeab2edd1d499e7cc2d7f4f0366458e5698f174d99fa24eb9cd",
+      "output/hil-20261104/sitecustomize.py": "f0e217e955ab2b9bc9207785054bb0cc8abe1c97e27e717328e80a0b721e65ba"
+    },
+    "weights": "tcp://192.168.1.8:5600",
+    "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+    "wall_cap_s": 4800,
+    "retries": 0,
+    "retain_failure": true,
+    "purpose": "Check corrected ball physics in real Gazebo/Pi loop against previously missed development seed101; controller unchanged. Historical outcomes not pooled with corrected plant."
+  },
+  "attempt": {
+    "state": "complete",
+    "started_utc": "2026-11-06T00:46:01.089886+00:00",
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "--rm",
+      "--init",
+      "--name",
+      "uav-corrected-plant-dev-101",
+      "--network",
+      "bridge",
+      "-e",
+      "ROS_DOMAIN_ID=86",
+      "-e",
+      "PYTHONPATH=/instrumentation",
+      "-v",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/corrected-plant-development-20261106-seed101-attempt1:/results",
+      "-v",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/record.py:/record.py:ro",
+      "-v",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/hil-20261104/sitecustomize.py:/instrumentation/sitecustomize.py:ro",
+      "uav-sim:ball-physics-20261106",
+      "bash",
+      "/results/run.sh"
+    ],
+    "protocol_sha256": "46bbf23e7231f8256aa9d96ef37b5eb53571111074e69dc8800233bbcc56473c",
+    "directory": "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/corrected-plant-development-20261106-seed101-attempt1",
+    "returncode": 0,
+    "wall_s": 716.8889160839608,
+    "finished_utc": "2026-11-06T00:57:57.981745+00:00",
+    "referee": {
+      "scenario": "qualifier-00101",
+      "round": "qualifier",
+      "score": 50,
+      "elapsed_s": 116.69,
+      "finished": true,
+      "takeoff": true,
+      "targets_hit": [],
+      "targets_missed": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "balls_dropped": 1,
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [
+        "targets_missed",
+        "missed_drop"
+      ],
+      "events": [
+        {
+          "t_s": 6.089,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 65.609,
+          "kind": "ball_missed",
+          "points": 0,
+          "detail": "(9.27, 10.32)"
+        },
+        {
+          "t_s": 116.691,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170
+    }
+  },
+  "mission_gate": "FAILED:50/200;all five targets missed;physical spawn count5 versus referee rest count1",
+  "physical_spawn_count": 5,
+  "remote_requests": 3328,
+  "request_errors": 0,
+  "client_call_ms": {
+    "p50": 65.32729150004002,
+    "p95": 144.12007059995628,
+    "p99": 169.5669108600163
+  },
+  "ball_diagnostic": {
+    "scope": "Post-hoc diagnostics of retained unsuccessful corrected-plant development mission; rest scoring unchanged",
+    "final_referee": {
+      "scenario": "qualifier-00101",
+      "round": "qualifier",
+      "score": 50,
+      "elapsed_s": 116.69,
+      "finished": true,
+      "takeoff": true,
+      "targets_hit": [],
+      "targets_missed": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "balls_dropped": 1,
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [
+        "targets_missed",
+        "missed_drop"
+      ],
+      "events": [
+        {
+          "t_s": 6.089,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 65.609,
+          "kind": "ball_missed",
+          "points": 0,
+          "detail": "(9.27, 10.32)"
+        },
+        {
+          "t_s": 116.691,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170
+    },
+    "spawned_balls": 5,
+    "balls": {
+      "ball_0": {
+        "nearest_release_target": "F1",
+        "target_radius_m": 0.5,
+        "first_pose": {
+          "stamp_s": 50.952,
+          "x": 13.246013436752579,
+          "y": 3.8662853720946972,
+          "z": 3.3020990914822432
+        },
+        "approx_surface_arrival": {
+          "stamp_s": 51.768,
+          "x": 13.12385227257724,
+          "y": 4.064904304170599,
+          "z": 0.028937122798482165
+        },
+        "arrival_centre_distance_m": 0.8554494290704285,
+        "final_pose": {
+          "stamp_s": 141.052,
+          "x": 9.019638876874197,
+          "y": 10.116650684066075,
+          "z": 0.03249999020010836
+        },
+        "final_speed_m_s": 0.006301649139129247,
+        "post_arrival_travel_m": 7.312195418890711
+      },
+      "ball_1": {
+        "nearest_release_target": "F2",
+        "target_radius_m": 0.5,
+        "first_pose": {
+          "stamp_s": 61.744,
+          "x": 12.171791050285295,
+          "y": 7.124251150708101,
+          "z": 3.3001169988915127
+        },
+        "approx_surface_arrival": {
+          "stamp_s": 62.56,
+          "x": 12.144689873504275,
+          "y": 7.2219093158087135,
+          "z": 0.13151780096301938
+        },
+        "arrival_centre_distance_m": 0.24940267860473894,
+        "final_pose": {
+          "stamp_s": 141.032,
+          "x": 4.284118956330133,
+          "y": 28.464431206742724,
+          "z": 0.032499990200107784
+        },
+        "final_speed_m_s": 0.312642616711011,
+        "post_arrival_travel_m": 22.65023866167274
+      },
+      "ball_2": {
+        "nearest_release_target": "F4",
+        "target_radius_m": 0.3,
+        "first_pose": {
+          "stamp_s": 74.049,
+          "x": 10.142714633135132,
+          "y": 7.726722815575712,
+          "z": 3.303804837397986
+        },
+        "approx_surface_arrival": {
+          "stamp_s": 74.865,
+          "x": 10.093782352295833,
+          "y": 7.747400362202285,
+          "z": 0.1331435777199805
+        },
+        "arrival_centre_distance_m": 0.061547590692481995,
+        "final_pose": {
+          "stamp_s": 141.029,
+          "x": -8.01158536441876,
+          "y": 12.347645241650374,
+          "z": 0.03249999020010781
+        },
+        "final_speed_m_s": 0.3106633229889343,
+        "post_arrival_travel_m": 18.680647555915705
+      },
+      "ball_3": {
+        "nearest_release_target": "F3",
+        "target_radius_m": 0.3,
+        "first_pose": {
+          "stamp_s": 86.45,
+          "x": 9.30370649662286,
+          "y": 3.8423462150970873,
+          "z": 3.309951040795339
+        },
+        "approx_surface_arrival": {
+          "stamp_s": 87.266,
+          "x": 9.336252269354825,
+          "y": 3.8580817266881406,
+          "z": 0.04401206812628017
+        },
+        "arrival_centre_distance_m": 0.4827324602090443,
+        "final_pose": {
+          "stamp_s": 141.054,
+          "x": 10.79747416004831,
+          "y": 4.564565920105087,
+          "z": 0.03249999020010649
+        },
+        "final_speed_m_s": 0.030228306528935954,
+        "post_arrival_travel_m": 1.6230493921596587
+      },
+      "ball_4": {
+        "nearest_release_target": "F5",
+        "target_radius_m": 0.2,
+        "first_pose": {
+          "stamp_s": 102.657,
+          "x": 9.118793165071422,
+          "y": 10.284183679484094,
+          "z": 3.3078528724027594
+        },
+        "approx_surface_arrival": {
+          "stamp_s": 103.473,
+          "x": 9.116667470420053,
+          "y": 10.367008867816955,
+          "z": 0.1286918549498919
+        },
+        "arrival_centre_distance_m": 0.162523313993076,
+        "final_pose": {
+          "stamp_s": 141.043,
+          "x": 6.8891877811405084,
+          "y": 20.711540708741964,
+          "z": 0.0324999902001075
+        },
+        "final_speed_m_s": 0.3133623185025704,
+        "post_arrival_travel_m": 10.581635259923877
+      }
+    },
+    "method": "First recorded pose below0.1535m (top of0.1m plinth+0.0335m radius+0.02m sampling margin) approximates first surface arrival; it is not an actual contact event.",
+    "raw_hashes": {
+      "ground-truth.csv": "1be52decfb2db15e890857c608fa75b992c70bef0e2e5a945610fd650528526e",
+      "qualifier-00101.json": "ca527ae71cf18a6ad3523c57aeb34de8dc9679c2a1b87fb68a15f6caecba005c",
+      "launch.log": "d40573114a3d8c6da9640c9a8afe6f056c77d9dad06ada8808eb47db0601b39f",
+      "frames.csv": "0fa939be4d28650b1f1eb1e6dc8210234050b272d3ea0160ddef7be42a245a26",
+      "fc-pose.csv": "95be7d07b14efb0812bf2d17b8455e925520bba7125f7c3d643b6fab508ab315",
+      "body-velocity.csv": "4aa1439c47dfc791d3d53918a0ca714b17e51915aef36b681b83f528ad18ab79"
+    }
+  },
+  "analysis": "Inherited velocity and ballistic vertical acceleration are verified on the dynamic spawn path. Persistent rolling and initial surface-arrival misses remain separate unresolved issues; do not attribute all five misses solely to rolling or the controller. No main reliability batch launched.",
+  "source_commit_after_validation": "34902a9",
+  "artifacts": "results/corrected-plant-development-20261106-seed101-attempt1",
+  "raw_hashes": {
+    "fc-altitude.csv": "fb02b4016d156a4a611b53d5d041d71807b5113be4f2878468166fb3bc960f0d",
+    "ground-truth.csv": "1be52decfb2db15e890857c608fa75b992c70bef0e2e5a945610fd650528526e",
+    "detections.csv": "a26f76d62b9f0ab2d9cbff98807743a7e315676181cdfae949a3b9198a152a27",
+    "launch.log": "d40573114a3d8c6da9640c9a8afe6f056c77d9dad06ada8808eb47db0601b39f",
+    "status.csv": "7921fa984f00af2686ac6bc9c6488a554a0f62804187e6ce262f792d343113ce",
+    "qualifier-00101.json": "ca527ae71cf18a6ad3523c57aeb34de8dc9679c2a1b87fb68a15f6caecba005c",
+    "commands.csv": "4e575b989bc15027be9ae45f52f0d1e9370e25f8124f2d9b67ef5705c2dc678c",
+    "frames.csv": "0fa939be4d28650b1f1eb1e6dc8210234050b272d3ea0160ddef7be42a245a26",
+    "servo.csv": "23bbaf20b3b083bf2a965f45a7671857f916f72600fb971e80d16d38a03b0f85",
+    "run.sh": "c384bb220bb94a832e56807a90e98c12f24bcbeed45aab269916f31de3d45aa5",
+    "imu.csv": "b449473ad55c69b1f33286431ae6aa6ff96c6ca89f097c7a3c0e085144f02121",
+    "raw.mp4": "55559f4fe894f6599f559fb58fcf57b79d3a8fadb0611b64d06c0b4afba906db",
+    "fc-pose.csv": "95be7d07b14efb0812bf2d17b8455e925520bba7125f7c3d643b6fab508ab315",
+    "body-velocity.csv": "4aa1439c47dfc791d3d53918a0ca714b17e51915aef36b681b83f528ad18ab79",
+    "debug.mp4": "9d033b924d882aad00f88faac4e24e3c96335f2d582143529cb3aa8eed4552b7",
+    "recorder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "remote-timing-41.csv": "d752c20bab700ac718972f59e1b08cf6aec6a2da7bf634cb619af65e68e74a97"
+  }
+}

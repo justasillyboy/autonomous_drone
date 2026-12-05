@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-06",
+  "scope": "First complete actual full-flight-stack Pi development attempt; mission acceptance FAILED; no reliability-rate claim",
+  "protocol": {
+    "created_utc": "2026-11-06T01:24:50.772854+00:00",
+    "scope": "Separate DEVELOPMENT full-stack Pi HIL attempt; not main reliability cohort",
+    "source_commit": "033296e8dc7b237a3273b9b2b0abc403058dac30",
+    "seed": 0,
+    "random_layout": false,
+    "round": "qualifier",
+    "image": "uav-sim:stage2-runtime-20261106",
+    "image_id": "sha256:e2d95eb970620fa4df06abf42ecaf003c1b38f68afb4a82ec9f03870b045729c",
+    "rootfs_stream_sha256": "4e11c40f9645f282a868c0299ccf4e42053f731712b804c3854ea714098e1917",
+    "runtime_split": {
+      "mac": "Gazebo,ArduCopter SITL,ros_gz_bridge,image_transport JPEG,operator,referee,diagnostic recorder",
+      "pi": "mission_node,action_node,MAVROS,perception_node in rootless ROS Jazzy/Python3.12; local raw TCP to existing Python3.13 Hailo server"
+    },
+    "image_transport": "ROS compressed JPEG over CycloneDDS unicast; local Pi raw Hailo requests",
+    "dds_domain": 88,
+    "network": "Docker bridge;29410-29475/udp and5760/tcp forwarded at192.168.1.5 only;Pi192.168.1.8",
+    "wall_cap_s": 4800,
+    "automatic_retries": 0,
+    "controller_and_plant": "unchanged from34902a9; previous randomized corrected-plant dev50/200 failure retained separately",
+    "acceptance": "Record process/result/timing/cleanup; mission gate requires five distinct hits, correct landing and no failures. Preserve unsuccessful outcome.",
+    "artifact_dir": "results/full-stack-pi-development-20261106-seed0-attempt4",
+    "instrumentation_hashes": {
+      "stage2-record.py": "9d4ccffbedc50bf8d1359d65530e802df9f374f8f4c9509d8e1325d6ac351422",
+      "stage2-sitecustomize.py": "37f822f52adecbff258b84e483ceab5f5a47f5079a7c8dedc3505bd14eef23f9",
+      "run_pi_stage2.py": "3e09ccce23d727cfc90387999f99ec5ea756ea8bbf5423719145ae15a82c006a",
+      "rootfs-run.sh": "bb76ad4859784df5f6c40fe57cc485817da50b931d7f00b1869a7b08a9ac2cb1",
+      "cyclonedds-pi.xml": "d45ca1a249fa7da6402b625df929f6161140c5e534b5f125eaa6ae771ffbb92b",
+      "cyclonedds-mac.xml": "05ee4f40328365b3c404d75edbab3d54d5f0dbc669af692038fa70735d7b5a65",
+      "run_pi_stage2_attempt2.py": "7baa99acf37b4195db491feac50c11d419a44c5bf8f5bb93e203350fec2f2a5c",
+      "stage2-attempt2-sitecustomize.py": "c345ac20e3dc1618c84eb0ea3a2faaaa3f2c21e6abf4dae32ed9467b7afdca4b",
+      "run_pi_stage2_attempt3.py": "a539c1b4ac3944a151866de841def465e10882552d7ecdd64cf45c4687504192",
+      "stage2-attempt3-sitecustomize.py": "bae81f17fb24816f37c7bf43de4b632affd94553daac90c98f4285a4b4f12d5e",
+      "run_pi_stage2_attempt4.py": "c8a72cb843c95739c014cb75b05a1332c86257e160a73e385ca0b82e0075e09a",
+      "stage2-attempt4-sitecustomize.py": "d8e6afa0e1dfebc1f5d0ca80f07af3f0dfc901e84eb3b8043fcd9ab8b362ed49",
+      "cyclonedds-mac-mtu1400.xml": "3c726de0df110a1e99a7bc0c7583b43f56f9f65014972c18c138023e020e2f9c"
+    },
+    "preflights": {
+      "rootfs_import_and_hailo_request": "passed",
+      "dds_mac_to_pi_received": 4508,
+      "dds_pi_to_mac_received": 4508
+    },
+    "wall_latency_scope": "Same Mac recorder monotonic clock observes image topic and returned command by capture stamp; not physical sensor capture-to-actuation; camera/command observer scheduling contributes.",
+    "attempt": 4,
+    "prior_attempt": {
+      "directory": "results/full-stack-pi-development-20261106-seed0-attempt1",
+      "failure": "Pi exit1 before ROS launch: instrument env replaced sourced ROS PYTHONPATH; Mac stopped deliberately, no arming/takeoff, partial referee0 retained.",
+      "correction": "Prepend instrumentation to sourced PYTHONPATH in an inner bash; ros2cli/rclpy import preflight passed. No controller/plant/image/transport changes."
+    },
+    "prior_attempt2": {
+      "outcome": "Stopped deliberately before arming while investigating initial TCP channel warnings; retained partial result and logs.",
+      "correction_to_diagnosis": "MAVROS did automatically reconnect after30 seconds and receive heartbeat; permanent connection-failure hypothesis rejected. Stop was premature, not evidence of a MAVROS defect.",
+      "startup_order": "Start Mac simulator first; inspect its LISTEN socket5760 without connecting; then start Pi stack. Keep all controller/plant/image/transport settings unchanged."
+    },
+    "prior_attempt3": {
+      "outcome": "No takeoff; Mac received MAVROS telemetry, Pi received no clock/images; partial referee0 retained. Old2 orphan descendants discovered and removed; full owned namespace cleanup verified.",
+      "transport_regression": "Four32KiB/50-extra-endpoint contexts per side; old65500B sends produce Pi0/4 receivers. Only Mac1400B gives all8/8 contexts pass with Pi183/200 received each.",
+      "lifecycle_regression": "Original wrapper leaves4 namespace processes after outer SIGINT; --die-with-parent leaves0 under same timeout/new-session child fixture.",
+      "changes": "Only Mac DDS MaxMessageSize1400B and wrapper --die-with-parent; source/controller/plant/image and Pi DDS65500B unchanged."
+    }
+  },
+  "mac_attempt": {
+    "state": "complete",
+    "started_utc": "2026-11-06T01:25:21.745795+00:00",
+    "command": [
+      "docker",
+      "run",
+      "--pull=never",
+      "--rm",
+      "--init",
+      "--name",
+      "uav-full-stack-pi-dev-0-attempt4",
+      "--network",
+      "bridge",
+      "-p",
+      "192.168.1.5:29410-29475:29410-29475/udp",
+      "-p",
+      "192.168.1.5:5760:5760",
+      "-e",
+      "ROS_DOMAIN_ID=88",
+      "-e",
+      "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+      "-e",
+      "CYCLONEDDS_URI=file:///cyclonedds.xml",
+      "-v",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/cyclonedds-mac-mtu1400.xml:/cyclonedds.xml:ro",
+      "-v",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/output/resume-20261106/stage2-record.py:/record.py:ro",
+      "-v",
+      "/Users/dominhhien/Documents/AI/UAV_Competition_NCKH/results/full-stack-pi-development-20261106-seed0-attempt4:/results",
+      "uav-sim:stage2-runtime-20261106",
+      "bash",
+      "/results/run.sh"
+    ],
+    "sitl_listen_confirmed_utc": "2026-11-06T01:25:24.724327+00:00",
+    "returncode": 0,
+    "wall_s": 670.723734709085,
+    "pi_cleanup_returncode": 0,
+    "referee": {
+      "scenario": "qualifier-00000",
+      "round": "qualifier",
+      "score": 50,
+      "elapsed_s": 125.73,
+      "finished": true,
+      "takeoff": true,
+      "targets_hit": [],
+      "targets_missed": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "balls_dropped": 0,
+      "landed_on_helipad": true,
+      "penalties": 0,
+      "failures": [
+        "targets_missed"
+      ],
+      "events": [
+        {
+          "t_s": 6.082,
+          "kind": "takeoff",
+          "points": 20,
+          "detail": ""
+        },
+        {
+          "t_s": 125.728,
+          "kind": "landing",
+          "points": 30,
+          "detail": ""
+        }
+      ],
+      "self_reported_score": 170
+    },
+    "finished_utc": "2026-11-06T01:36:32.597922+00:00"
+  },
+  "pi_attempt": {
+    "started_utc": "2026-11-06T01:25:25.282368+00:00",
+    "state": "complete",
+    "command": [
+      "/home/pi/uav-validation/ros-rootfs-20261106/rootfs-run.sh",
+      "bash",
+      "-c",
+      "export PYTHONPATH=/results/stage2-instrumentation-attempt4:$PYTHONPATH; exec timeout --signal=INT --kill-after=30 4800 ros2 launch uav_bringup sim.launch.py 'weights:=tcp://192.168.1.8:5600?encoding=raw' part:=stack seed:=0 round:=qualifier random_layout:=false fcu_url:=tcp://192.168.1.5:5760 out_dir:=/results/stage2-seed0-attempt4/world results_dir:=/results/stage2-seed0-attempt4"
+    ],
+    "pid": 5670,
+    "returncode": 0,
+    "wall_s": 666.3844627670042,
+    "finished_utc": "2026-11-06T01:36:31.667596+00:00"
+  },
+  "runtime_verified": [
+    "Live Gazebo image/clock transport to Pi",
+    "Perception/mission/action/MAVROS execute in isolated Pi ROS rootfs",
+    "Host Hailo inference over local raw TCP",
+    "Pi commands control Mac SITL/Gazebo through five releases and helipad landing",
+    "Mac and Pi exit0; exact Pi namespace has no remaining processes"
+  ],
+  "spawned_balls": 5,
+  "referee_rest_events": 0,
+  "remote_requests": 4483,
+  "request_errors": 0,
+  "client_local_inference_call_ms": {
+    "p50": 34.049152993247844,
+    "p95": 39.56594850606051,
+    "p99": 43.082001118164044
+  },
+  "mac_image_observer_to_returned_command_ms": {
+    "matched": 31,
+    "negative_observations": 0,
+    "p50": 83.367667,
+    "p95": 165.03006299999998,
+    "p99": 611.6176632999995,
+    "scope": "Same Mac recorder monotonic clock; image-topic observation to returned FlightCommand-topic observation by exact capture stamp. Includes observer scheduling and return path. Not physical camera capture-to-actuation, not PositionTarget publish latency. Sparse31 matched observations out of4483 inference calls; selection-biased diagnostic only, not a mission latency distribution."
+  },
+  "video_validation": {
+    "raw.mp4": {
+      "decoded_frames": 20,
+      "capture_csv_frames": 20
+    },
+    "debug.mp4": {
+      "decoded_frames": 376,
+      "capture_csv_frames": 376
+    }
+  },
+  "post_run_pi_soc": {
+    "temperature_c": 49.4,
+    "throttled": "0x0",
+    "scope": "Post-run snapshot, not a temperature maximum or sustained thermal benchmark"
+  },
+  "artifacts": "results/full-stack-pi-development-20261106-seed0-attempt4",
+  "raw_hashes": {
+    "fc-altitude.csv": "df2b65d4f0fa7fa523f4a2ddc4bcac7919aae3cad4f401f7b3445f5cc292422c",
+    "ground-truth.csv": "a8a5d4038adee3977e6bd5236151388bacb4dd4689b1367d1cccc4be53804311",
+    "wall-images.csv": "bd4a1c53a480e06920225cc0aeef8d0120a47055c792a8b3f88f8d3b0a7a9a80",
+    "detections.csv": "89f67ef89281c33879df2da5e69eebe60d6ffba786f5cc3501ef2146d56b7880",
+    "launch.log": "7fae6242bbcac5a4688d9560c3114e960efd86b3cf46632fda904c6f24702a1a",
+    "status.csv": "8968b3a7553703fe0677066535bde70d6eef835832d9b67d8a63b8b07d8c5fe0",
+    "commands.csv": "62bc7d982a06c287318077478c2f14b3e8fc9572ae3c23f44269c218048b0896",
+    "frames.csv": "9660cc5034a854dd373a32dd1812155469c601c0357d3f063fcfb55f9ccd576b",
+    "servo.csv": "7192f3993788aa398f63ff3843611c96fcaa2635e816f128ae6e53b0dc9cb6ec",
+    "run.sh": "f74253c1961bea65dff7e2f383ac9cfc3a5ed60e8d385f1aada83e29f6d4a0a0",
+    "imu.csv": "50fb92826ed909d2096280ae322ed224f6d4725905f26c96991ef7da0c434217",
+    "raw.mp4": "e0fb0f61ab02d07d84280904c5c4274d0a94748d944d6ced182d78ef7832aca7",
+    "fc-pose.csv": "088ae414569a893c70f21db618d1066cee071ba71ba331c5c8a2998eea802c07",
+    "body-velocity.csv": "c11aa9dcd515545027ad44972a5185fecad4dd16ee07637dab895cc0ec601966",
+    "debug.mp4": "1424cf6bcad99842d9b3c68bac5279abfb8145befb600ffb575ad74706968fd7",
+    "wall-commands.csv": "47e20b8d4f116b1282f60361038263656ebe6afe6287c1854e49b3a61af476f9",
+    "recorder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualifier-00000.json": "8707175865b91d455ddd7d8d384c1b724b9c34da499b81c8700a761ba6db3681",
+    "pi/state.json": "bd12f1007816d915dd2c43b2cf545ce2f22b5f41a28125f949ceba7358c53a0f",
+    "pi/launch.log": "6882e71182303709ca8c058b9815f8fed9a47a0dbf5a00e12bad5d01ca174bcf",
+    "pi/remote-timing-25.csv": "ee74c16883d89088883789a2ae19b9ab410444d42d1c9a2ca6f8ac323f30bee6",
+    "world/qualifier-00000/sitl.parm": "46d072fa505648c24ba01675b1ab59f15e140deaa4a83ac6cb1eeffebd215085",
+    "world/qualifier-00000/eeprom.bin": "9fc23c631d8de543ee6609da22bd4e05e28a217199b2548e34914e2d909bc4d9",
+    "world/qualifier-00000/sim_calibration.npz": "dcb16240bbbdfbbdef7bd2804ba4a7144e4c61fd01be6b99824389b1fe7c3df4",
+    "world/qualifier-00000/scenario.json": "9d3252084ee62643292a3d2a0d749e618f789df66c75ca7aa58cd3108d0ea0cb",
+    "world/qualifier-00000/competition_field.sdf": "0712b0f4bdef771e4a14d40c38647b3359c8f6180004d7c6fb8ffd8884ae6198",
+    "world/qualifier-00000/helipad.png": "52f233a1d24d6e359015827d7a90653c5b853c48e202351b64de13911564d40c",
+    "world/qualifier-00000/logs/00000001.BIN": "04995f69953aeae07fca330b504bc771e1d2a9420bbac4e8c2355ea6bc6e4285",
+    "world/qualifier-00000/logs/LASTLOG.TXT": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "world/qualifier-00000/terrain/N10E106.DAT": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/qualifier-00000/models/iris_downcam/model.sdf": "79f3d7aae21061b87cd275da2d5305c458b23f2e6fa3632a6eea9b5010cb6207",
+    "world/qualifier-00000/models/iris_downcam/model.config": "cb397d809e8fea2ea8c6799d5c3659579e2e84d27b294ceaa0e95d8d7128c503",
+    "pi/world/qualifier-00000/sitl.parm": "46d072fa505648c24ba01675b1ab59f15e140deaa4a83ac6cb1eeffebd215085",
+    "pi/world/qualifier-00000/sim_calibration.npz": "dcb16240bbbdfbbdef7bd2804ba4a7144e4c61fd01be6b99824389b1fe7c3df4",
+    "pi/world/qualifier-00000/scenario.json": "9d3252084ee62643292a3d2a0d749e618f789df66c75ca7aa58cd3108d0ea0cb",
+    "pi/world/qualifier-00000/competition_field.sdf": "399e5bfa6fefc611071da3f7069acd61cc584fa08ed2241a4de2a585b8a920bd",
+    "pi/world/qualifier-00000/helipad.png": "52f233a1d24d6e359015827d7a90653c5b853c48e202351b64de13911564d40c",
+    "pi/world/qualifier-00000/models/iris_downcam/model.sdf": "79f3d7aae21061b87cd275da2d5305c458b23f2e6fa3632a6eea9b5010cb6207",
+    "pi/world/qualifier-00000/models/iris_downcam/model.config": "cb397d809e8fea2ea8c6799d5c3659579e2e84d27b294ceaa0e95d8d7128c503"
+  },
+  "limitations": [
+    "Referee50/200;all five targets missed;five spawns but zero balls reached existing rest criterion before landing.",
+    "Controller self-report170 differs from independent referee50.",
+    "All previous startup/development failures retained; no main HIL/MC cohort launched.",
+    "No physical camera, FC or actuation, no host package/service changes, no local/Pi training."
+  ]
+}

@@ -41,6 +41,13 @@ class Calibration:
             rms=np.array(self.rms_px),
         )
 
+    def rectified_matrix(self, alpha: float = 0.0) -> np.ndarray:
+        """Intrinsics after undistortion, shared by image processing and mission geometry."""
+        matrix, _ = cv2.getOptimalNewCameraMatrix(
+            self.camera_matrix, self.dist_coeffs, self.frame_size, alpha, self.frame_size
+        )
+        return matrix
+
 
 def calibrate(
     object_points: list[np.ndarray],
@@ -67,7 +74,9 @@ def find_board(gray: np.ndarray, cols: int, rows: int) -> np.ndarray | None:
     if not found:
         return None
     criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
-    return cv2.cornerSubPix(gray, corners, (11, 11), (-1, -1), criteria)
+    refined = cv2.cornerSubPix(gray, corners, (11, 11), (-1, -1), criteria)
+    # OpenCV Python builds return either N,2 or N,1,2; keep the calibration API stable.
+    return refined.reshape(-1, 1, 2)
 
 
 class Undistorter:
@@ -81,9 +90,7 @@ class Undistorter:
 
     def __init__(self, calib: Calibration, alpha: float = 0.0):
         w, h = calib.frame_size
-        new_k, _ = cv2.getOptimalNewCameraMatrix(
-            calib.camera_matrix, calib.dist_coeffs, (w, h), alpha, (w, h)
-        )
+        new_k = calib.rectified_matrix(alpha)
         self._map1, self._map2 = cv2.initUndistortRectifyMap(
             calib.camera_matrix, calib.dist_coeffs, None, new_k, (w, h), cv2.CV_16SC2
         )

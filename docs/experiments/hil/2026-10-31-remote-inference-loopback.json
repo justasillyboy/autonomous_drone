@@ -1,0 +1,239 @@
+{
+  "date": "2026-10-31",
+  "kind": "Remote-inference software check on Mac loopback; not a Pi, network, ROS or HIL measurement",
+  "intent": "Bypass the Pi ROS-container/HailoRT ABI gap (host binding is cp313 only, see 2026-10-27-runtime-preflight.json) by serving inference from the host Python and keeping ROS elsewhere; verify the wire path is lossless and measure its own overhead.",
+  "source_base_commit": "b95ebe7756a2576a17211ff43418b9b6591a2e05",
+  "source_file_sha256": {
+    "edge/src/uav_edge/remote/__init__.py": "e7f0244ad992af2f417d021bd5a46108e19c7697b8914ede8b455f9145212f4c",
+    "edge/src/uav_edge/remote/client.py": "98c7e1e1e7e93285a7e4936336176fcb8152328cd929f7ddf3e706c961a000ba",
+    "edge/src/uav_edge/remote/protocol.py": "7c35309ba3b20374d8836ea29fc63328e0780f4282e97878d3ab948d5c5f5bdb",
+    "edge/src/uav_edge/remote/server.py": "18a9e0d33893653aae05c95884cb3ac78d692e0a7f69ccc3d15cde089144a497",
+    "edge/src/uav_edge/bench.py": "2ff37635e9496e6b1eec3e20a81721aa57896c726e9f2f7564a94e294dc8077a",
+    "edge/src/uav_edge/runtime/__init__.py": "1b9f5182a74276513cd8b111c140818750016e8af610a84071cb378ff018fc35",
+    "docs/experiments/hil/remote_equivalence.py": "ba71168ab0b41494420a011351e8d133e9b69c06a7a86bd6fc28c716bdc19b00"
+  },
+  "inputs": {
+    "model": {
+      "path": "assets/yolo11s-seg_synth_export-2026-04-24.onnx",
+      "sha256": "efd7d33a22611f3dd979245d2ed28de753ca27fb974e84f05756efd17af4c875",
+      "note": "synthetic-trained release asset; the Pi would serve the custom HEF instead"
+    },
+    "video": {
+      "path": "assets/final_flight_result.mp4",
+      "sha256": "dac722720810f43b184bef56a65da54a8b7ca9a801b2d786bcbe087388349b78",
+      "frame_shape": [
+        600,
+        800,
+        3
+      ]
+    }
+  },
+  "host": {
+    "machine": "Apple M1 Pro, arm64",
+    "python": "3.12.15",
+    "onnxruntime": "1.31.0",
+    "opencv": "4.14.0",
+    "server_and_client": "same host, 127.0.0.1"
+  },
+  "commands": [
+    "uv run uav-edge-serve --weights assets/yolo11s-seg_synth_export-2026-04-24.onnx --host 127.0.0.1 --port 5611",
+    "uv run python docs/experiments/hil/remote_equivalence.py assets/final_flight_result.mp4 assets/yolo11s-seg_synth_export-2026-04-24.onnx tcp://127.0.0.1:5611 60",
+    "uv run uav-edge-bench --weights assets/yolo11s-seg_synth_export-2026-04-24.onnx --source assets/final_flight_result.mp4 --frames 300",
+    "uv run uav-edge-bench --weights 'tcp://127.0.0.1:5611?encoding={raw,png,jpeg}' --source assets/final_flight_result.mp4 --frames 300"
+  ],
+  "equivalence_first_60_frames": {
+    "frames": 60,
+    "frame_shape": [
+      600,
+      800,
+      3
+    ],
+    "raw": {
+      "identical_frames": 60,
+      "frames_detection_count_differs": 0,
+      "paired_class_or_colour_differs": 0,
+      "local_detections": 84,
+      "paired_centre_px_p50": 0.0,
+      "paired_radius_px_p50": 0.0
+    },
+    "png": {
+      "identical_frames": 60,
+      "frames_detection_count_differs": 0,
+      "paired_class_or_colour_differs": 0,
+      "local_detections": 84,
+      "paired_centre_px_p50": 0.0,
+      "paired_radius_px_p50": 0.0
+    },
+    "jpeg_q90": {
+      "identical_frames": 11,
+      "frames_detection_count_differs": 15,
+      "paired_class_or_colour_differs": 1,
+      "local_detections": 84,
+      "paired_centre_px_p50": 1.0,
+      "paired_radius_px_p50": 0.0
+    },
+    "jpeg_q95": {
+      "identical_frames": 10,
+      "frames_detection_count_differs": 18,
+      "paired_class_or_colour_differs": 2,
+      "local_detections": 84,
+      "paired_centre_px_p50": 0.0,
+      "paired_radius_px_p50": 0.0
+    }
+  },
+  "bench_300_frames_after_10_warmup": {
+    "local": {
+      "frames": 300,
+      "fps": 14.51,
+      "inference_stage_ms": {
+        "p50": 64.258,
+        "p95": 84.613,
+        "p99": 102.471,
+        "mean": 67.703
+      },
+      "total_stage_ms": {
+        "p50": 65.398,
+        "p95": 86.74,
+        "p99": 103.828,
+        "mean": 68.915
+      }
+    },
+    "raw": {
+      "frames": 300,
+      "fps": 12.78,
+      "inference_stage_ms": {
+        "p50": 70.865,
+        "p95": 112.809,
+        "p99": 175.733,
+        "mean": 77.942
+      },
+      "total_stage_ms": {
+        "p50": 71.112,
+        "p95": 115.683,
+        "p99": 176.67,
+        "mean": 78.275
+      },
+      "remote_ms_p50": {
+        "encode": 0.054,
+        "round_trip": 70.79,
+        "server_decode": 0.033,
+        "server_inference": 69.784,
+        "server_pack": 0.018,
+        "server_total": 69.841,
+        "network": 0.925,
+        "unpack": 0.043
+      },
+      "remote_ms_p95": {
+        "encode": 0.157,
+        "round_trip": 112.515,
+        "server_decode": 0.079,
+        "server_inference": 111.275,
+        "server_pack": 0.039,
+        "server_total": 111.328,
+        "network": 1.865,
+        "unpack": 0.144
+      },
+      "request_bytes": {
+        "mean": 1440000.0,
+        "max": 1440000
+      }
+    },
+    "png": {
+      "frames": 300,
+      "fps": 10.55,
+      "inference_stage_ms": {
+        "p50": 80.388,
+        "p95": 143.065,
+        "p99": 343.695,
+        "mean": 94.391
+      },
+      "total_stage_ms": {
+        "p50": 80.693,
+        "p95": 143.23,
+        "p99": 344.456,
+        "mean": 94.754
+      },
+      "remote_ms_p50": {
+        "encode": 8.66,
+        "round_trip": 71.174,
+        "server_decode": 5.58,
+        "server_inference": 65.033,
+        "server_pack": 0.017,
+        "server_total": 70.595,
+        "network": 0.558,
+        "unpack": 0.042
+      },
+      "remote_ms_p95": {
+        "encode": 12.479,
+        "round_trip": 133.063,
+        "server_decode": 6.734,
+        "server_inference": 123.768,
+        "server_pack": 0.041,
+        "server_total": 129.381,
+        "network": 1.341,
+        "unpack": 0.147
+      },
+      "request_bytes": {
+        "mean": 392566.0,
+        "max": 479360
+      }
+    },
+    "jpeg": {
+      "frames": 300,
+      "fps": 13.83,
+      "inference_stage_ms": {
+        "p50": 67.992,
+        "p95": 93.906,
+        "p99": 130.562,
+        "mean": 72.035
+      },
+      "total_stage_ms": {
+        "p50": 68.229,
+        "p95": 93.993,
+        "p99": 130.836,
+        "mean": 72.297
+      },
+      "remote_ms_p50": {
+        "encode": 1.183,
+        "round_trip": 66.686,
+        "server_decode": 1.098,
+        "server_inference": 64.844,
+        "server_pack": 0.017,
+        "server_total": 66.17,
+        "network": 0.467,
+        "unpack": 0.041
+      },
+      "remote_ms_p95": {
+        "encode": 1.986,
+        "round_trip": 92.497,
+        "server_decode": 1.793,
+        "server_inference": 89.161,
+        "server_pack": 0.035,
+        "server_total": 90.962,
+        "network": 1.047,
+        "unpack": 0.096
+      },
+      "request_bytes": {
+        "mean": 52177.1,
+        "max": 62457
+      }
+    }
+  },
+  "findings": [
+    "raw and PNG transport returned detect() results identical to local inference on 60/60 frames (84 detections).",
+    "JPEG re-encoding changed the detection count on 15/60 (q90) and 18/60 (q95) frames; it is not the default. Higher quality did not reduce the count changes on this sample.",
+    "On loopback the protocol's own network share was p50 0.47-0.93 ms; PNG adds p50 8.66 ms encode (client) and 5.58 ms decode (server) at a mean 392566 bytes per frame, JPEG q90 1.18 + 1.10 ms at 52177 bytes, raw 1440000 bytes.",
+    "Inference stage differences between runs (local 64.3 ms vs remote server-side 64.8-69.8 ms p50) are within run-to-run variation of a shared laptop CPU and are not attributed to the transport."
+  ],
+  "not_measured": [
+    "Pi-side decode cost (Pi CPU is slower than the M1 Pro), Hailo-10H serving, Ethernet/WiFi transfer time, ROS perception_node with a tcp:// backend, any closed-loop mission"
+  ],
+  "workloads": {
+    "training": false,
+    "pi": false,
+    "camera": false,
+    "physical_actuation": false,
+    "closed_loop_hil": false
+  },
+  "raw_artifacts_directory": "/private/tmp/claude-501/-Users-dominhhien-Documents-AI-UAV-Competition-NCKH/a7031c80-10b5-4e22-9fd1-680f7e34df9b/scratchpad (session scratchpad, not retained)"
+}

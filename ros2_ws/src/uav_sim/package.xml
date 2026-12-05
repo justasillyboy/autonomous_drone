@@ -13,6 +13,7 @@
   <exec_depend>ros_gz_interfaces</exec_depend>
   <exec_depend>tf2_msgs</exec_depend>
   <exec_depend>uav_interfaces</exec_depend>
+  <exec_depend>uav_sim_plugins</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 

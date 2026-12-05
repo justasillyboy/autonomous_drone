@@ -1,0 +1,143 @@
+{
+  "source_commit": "3ea62b5",
+  "scope": "Native30s flat floor sensitivity; not physical calibration or arbitrary-surface guarantee",
+  "results": [
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu0-e0.5.csv",
+      "sha256": "506ed41f1f05626e9c7108f0029edcb2939d88508d855ca62c58818d0722a6db",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 2.006,
+          "x": 0.130548842030114,
+          "y": 0.0,
+          "radius_m": 0.130548842030114
+        }
+      ],
+      "minimum_z_m": 0.0334948298192108,
+      "final_x_m": 0.556891833394924
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu0-e0.csv",
+      "sha256": "5441a99e9573ba185274679cb0c427a3e3cb1a6f8433e795b0abdbc36984b94c",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 1.36,
+          "x": 0.120706172727647,
+          "y": 0.0,
+          "radius_m": 0.120706172727647
+        }
+      ],
+      "minimum_z_m": 0.0271686739274261,
+      "final_x_m": 0.556891833394924
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu0-e1.csv",
+      "sha256": "97605554469baa6fbb93519ecb0f1566bd63e1f6a5e3644f7265d02d7c4ed9fd",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 3.706,
+          "x": 0.156450603352387,
+          "y": 0.0,
+          "radius_m": 0.156450603352387
+        }
+      ],
+      "minimum_z_m": 0.0334953725720951,
+      "final_x_m": 0.556891833394924
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu0.2-e0.5.csv",
+      "sha256": "b508f069cf38827be986255b63ce17c34e61e3b68ef7a83b46c68c7907b7115e",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 2.006,
+          "x": 0.124009144477103,
+          "y": 6.92443941355968e-24,
+          "radius_m": 0.124009144477103
+        }
+      ],
+      "minimum_z_m": 0.0334948298191328,
+      "final_x_m": 0.407069745581414
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu0.2-e0.csv",
+      "sha256": "32c3cc39fedd0be690b3685111f19189d987bc849fff7daada0c025deb449239",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 1.36,
+          "x": 0.117450595491659,
+          "y": 1.27986911765522e-26,
+          "radius_m": 0.117450595491659
+        }
+      ],
+      "minimum_z_m": 0.0271686739274261,
+      "final_x_m": 0.406390776203226
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu0.2-e1.csv",
+      "sha256": "07999cd411d0b0a0a30ac595be1e966ef8da91ef75f30ff94d8b33070e2d126f",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 3.706,
+          "x": 0.14060272275659,
+          "y": 1.2607002263481e-23,
+          "radius_m": 0.14060272275659
+        }
+      ],
+      "minimum_z_m": 0.0334953725730366,
+      "final_x_m": 0.406991209964346
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu1-e0.5.csv",
+      "sha256": "b508f069cf38827be986255b63ce17c34e61e3b68ef7a83b46c68c7907b7115e",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 2.006,
+          "x": 0.124009144477103,
+          "y": 6.92443941355968e-24,
+          "radius_m": 0.124009144477103
+        }
+      ],
+      "minimum_z_m": 0.0334948298191328,
+      "final_x_m": 0.407069745581414
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu1-e0.csv",
+      "sha256": "32c3cc39fedd0be690b3685111f19189d987bc849fff7daada0c025deb449239",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 1.36,
+          "x": 0.117450595491659,
+          "y": 1.27986911765522e-26,
+          "radius_m": 0.117450595491659
+        }
+      ],
+      "minimum_z_m": 0.0271686739274261,
+      "final_x_m": 0.406390776203226
+    },
+    {
+      "file": "output/resume-20261106/contact-sensitivity/contact-mu1-e1.csv",
+      "sha256": "07999cd411d0b0a0a30ac595be1e966ef8da91ef75f30ff94d8b33070e2d126f",
+      "samples": 882,
+      "rest_events": [
+        {
+          "time_s": 3.706,
+          "x": 0.14060272275659,
+          "y": 1.2607002263481e-23,
+          "radius_m": 0.14060272275659
+        }
+      ],
+      "minimum_z_m": 0.0334953725730366,
+      "final_x_m": 0.406991209964346
+    }
+  ],
+  "passed": true,
+  "limitation": "Production BallTracker declares rest below0.02m/s for0.5s, not exact zero velocity. Frictionless balls can continue to drift after the first scored rest event. Native backend may not implement every SDF contact property independently."
+}

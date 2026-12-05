@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-07",
+  "scope": "Static parse of the exact current Pi HEF; no device allocation, inference or training",
+  "command": "hailortcli parse-hef --parse-streams --parse-vstreams ~/uav-validation/2026-10-26/uav-yolo11s-hailo10h-dfc5.4.hef",
+  "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+  "host_runtime": "5.1.1 unchanged",
+  "cli_log": "output/resume-20261106/hef-stream-static-20261107.log",
+  "cli_log_sha256": "f2140021ec64115f3acd54356641d61316f1bf2700e021d723a0bc1c8e476f97",
+  "network": "uav_yolo11s",
+  "contexts": 4,
+  "compatible_architectures": [
+    "HAILO15H",
+    "HAILO10H"
+  ],
+  "streams": [
+    {
+      "direction": "input",
+      "name": "uav_yolo11s/input_layer1",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        416,
+        416,
+        3
+      ],
+      "logical_elements": 519168,
+      "uint8_logical_payload_bytes": 519168
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv54",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        52,
+        52,
+        64
+      ],
+      "logical_elements": 173056,
+      "uint8_logical_payload_bytes": 173056
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv55",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        52,
+        52,
+        32
+      ],
+      "logical_elements": 86528,
+      "uint8_logical_payload_bytes": 86528
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv60",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        52,
+        52,
+        3
+      ],
+      "logical_elements": 8112,
+      "uint8_logical_payload_bytes": 8112
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv74",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        26,
+        26,
+        3
+      ],
+      "logical_elements": 2028,
+      "uint8_logical_payload_bytes": 2028
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv70",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        26,
+        26,
+        64
+      ],
+      "logical_elements": 43264,
+      "uint8_logical_payload_bytes": 43264
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv92",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        13,
+        13,
+        3
+      ],
+      "logical_elements": 507,
+      "uint8_logical_payload_bytes": 507
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv88",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        13,
+        13,
+        64
+      ],
+      "logical_elements": 10816,
+      "uint8_logical_payload_bytes": 10816
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv89",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        13,
+        13,
+        32
+      ],
+      "logical_elements": 5408,
+      "uint8_logical_payload_bytes": 5408
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv57",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        104,
+        104,
+        32
+      ],
+      "logical_elements": 346112,
+      "uint8_logical_payload_bytes": 346112
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv71",
+      "dtype": "UINT8",
+      "order": "NHCW",
+      "shape": [
+        26,
+        26,
+        32
+      ],
+      "logical_elements": 21632,
+      "uint8_logical_payload_bytes": 21632
+    }
+  ],
+  "vstreams": [
+    {
+      "direction": "input",
+      "name": "uav_yolo11s/input_layer1",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        416,
+        416,
+        3
+      ],
+      "logical_elements": 519168,
+      "uint8_logical_payload_bytes": 519168
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv54",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        52,
+        52,
+        64
+      ],
+      "logical_elements": 173056,
+      "uint8_logical_payload_bytes": 173056
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv60",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        52,
+        52,
+        3
+      ],
+      "logical_elements": 8112,
+      "uint8_logical_payload_bytes": 8112
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv55",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        52,
+        52,
+        32
+      ],
+      "logical_elements": 86528,
+      "uint8_logical_payload_bytes": 86528
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv70",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        26,
+        26,
+        64
+      ],
+      "logical_elements": 43264,
+      "uint8_logical_payload_bytes": 43264
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv74",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        26,
+        26,
+        3
+      ],
+      "logical_elements": 2028,
+      "uint8_logical_payload_bytes": 2028
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv71",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        26,
+        26,
+        32
+      ],
+      "logical_elements": 21632,
+      "uint8_logical_payload_bytes": 21632
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv88",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        13,
+        13,
+        64
+      ],
+      "logical_elements": 10816,
+      "uint8_logical_payload_bytes": 10816
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv92",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        13,
+        13,
+        3
+      ],
+      "logical_elements": 507,
+      "uint8_logical_payload_bytes": 507
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv89",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        13,
+        13,
+        32
+      ],
+      "logical_elements": 5408,
+      "uint8_logical_payload_bytes": 5408
+    },
+    {
+      "direction": "output",
+      "name": "uav_yolo11s/conv57",
+      "dtype": "UINT8",
+      "order": "NHWC",
+      "shape": [
+        104,
+        104,
+        32
+      ],
+      "logical_elements": 346112,
+      "uint8_logical_payload_bytes": 346112
+    }
+  ],
+  "logical_payload": {
+    "input_uint8_bytes": 519168,
+    "output_uint8_sum_bytes": 697463,
+    "output_float32_application_buffers_bytes": 2789852,
+    "prototype_shape": [
+      104,
+      104,
+      32
+    ],
+    "prototype_uint8_bytes": 346112,
+    "prototype_float32_application_bytes": 1384448
+  },
+  "application_format_evidence": {
+    "path": "edge/src/uav_edge/runtime/hailo.py",
+    "sha256": "202b5a8b56faa335c56fcfb01714a1a636168c1245f4bd82bc9e708412ebc787",
+    "input": "UINT8",
+    "all_outputs": "FLOAT32",
+    "allocation": "numpy empty(shape,float32)"
+  },
+  "limits": [
+    "Logical tensor bytes exclude padding, protocols, scheduling and inter-context transfers; not measured PCIe bytes or bandwidth.",
+    "FLOAT32 application buffers do not imply FLOAT32 physical transport.",
+    "416px legacy HEF and 640px E4 ONNX exports are different models/configurations; these sizes are not a controlled mask_ratio or quantization comparison.",
+    "Actual paired real-vs-synthetic calibration, quantized accuracy, latency and PCIe measurements remain open."
+  ]
+}

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Cyclone DDS for hardware-in-the-loop over a direct Ethernet cable: unicast to the peer
+<!-- Cyclone DDS for hardware-in-the-loop over Ethernet or Wi-Fi: unicast to the peer
      only, no multicast discovery. Set PEER_IP to the other machine and IFACE to the cable's
      interface, then export CYCLONEDDS_URI=file:///path/to/cyclonedds.xml and
      RMW_IMPLEMENTATION=rmw_cyclonedds_cpp on both sides. -->
@@ -10,12 +10,15 @@
         <NetworkInterface name="${IFACE}" priority="default" multicast="false"/>
       </Interfaces>
       <AllowMulticast>false</AllowMulticast>
+      <!-- This is the measured Pi/native-host profile. Docker Desktop senders use
+           cyclonedds-mac-nat.xml: their measured path needs smaller datagrams. -->
       <MaxMessageSize>65500B</MaxMessageSize>
     </General>
     <Discovery>
       <ParticipantIndex>auto</ParticipantIndex>
       <Peers>
         <Peer address="${PEER_IP}"/>
+        <Peer address="127.0.0.1"/>
       </Peers>
       <MaxAutoParticipantIndex>32</MaxAutoParticipantIndex>
     </Discovery>

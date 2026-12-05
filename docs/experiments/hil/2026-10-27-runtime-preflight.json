@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-27",
+  "kind": "HIL readiness preflight; not a completed HIL attempt",
+  "source_commit": "b95ebe7756a2576a17211ff43418b9b6591a2e05",
+  "host_inventory": {
+    "observed_utc": "2026-10-27T16:15:38.724116+00:00",
+    "architecture": "aarch64",
+    "python": "3.13.5",
+    "hailort_binding": "5.1.1",
+    "docker_cli_on_path": null,
+    "podman_cli_on_path": null,
+    "standard_opt_ros_directory_present": false,
+    "native_binding_files": [
+      "_pyhailort.cpython-313-aarch64-linux-gnu.so"
+    ],
+    "native_library": "/usr/lib/libhailort.so.5.1.1",
+    "scope": "Read-only inventory. Absence of /opt/ros does not exhaustively search other custom ROS installations."
+  },
+  "host_hef_continuity_probe": {
+    "observed_utc": "2026-10-27T16:14:00.545824+00:00",
+    "python": "3.13.5",
+    "architecture": "aarch64",
+    "hailort_binding": "5.1.1",
+    "weights_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+    "warmup_frames": 3,
+    "measured_frames": 10,
+    "native_outputs_finite": true,
+    "backend_closed": true,
+    "mean_infer_pipeline_ms": 36.31915210571606,
+    "binding_extension_abi": "cpython-313-aarch64-linux-gnu",
+    "intended_ros_container_python": "3.12",
+    "scope": "Readiness/continuity probe on existing host venv, one frozen TRAIN image repeated. Not sustained throughput, ROS-container device access, transport, HIL or training. No host package/service changes."
+  },
+  "container_check": {
+    "image": "uav-sim:sdf-light-overlay",
+    "scope": "Existing simulation image with ROS Jazzy/Python3.12; new Pi flight image and actual vendor-native loading were not built/verified here.",
+    "empty_optional_wheels_exit": 0,
+    "incompatible_wheel_exit": 1,
+    "rejection": "not a supported wheel on this platform",
+    "environment": {
+      "python": "3.12.3",
+      "architecture": "aarch64"
+    }
+  },
+  "masked_failure_reproduction": {
+    "purpose": "Reproduce actual Dockerfile masking installer failure; external pip stub only, no package installation",
+    "source_commit": "ead0a1d",
+    "command": "ls /tmp/wheels/*.whl >/dev/null 2>&1 && pip3 install --break-system-packages /tmp/wheels/*.whl || true",
+    "installer_returncode": 17,
+    "observed_shell_returncode": 0,
+    "stderr": "simulated-wheel-install-failure\n",
+    "false_success_reproduced": true
+  },
+  "correction": "Supplied SDK pip/native import failures now stop the image build; absent optional wheels explicitly produce a CPU-only image. No device opens during build.",
+  "regressions": {
+    "initial_red": 4,
+    "final_focused_passed": 4,
+    "full_python_passed": 490,
+    "full_python_skipped": 4,
+    "coverage_percent": 95.61,
+    "lint_format": "passed",
+    "import_contracts_kept": 3,
+    "bash_syntax": "passed",
+    "independent_review": "clean scoped review; vendor SDK install/device use in ROS container remains unverified"
+  },
+  "workloads": {
+    "training": false,
+    "camera": false,
+    "physical_actuation": false,
+    "host_packages_or_services_changed": false,
+    "live_video_transport": false,
+    "closed_loop_hil": false
+  },
+  "remaining": [
+    "Container engine provisioning on Pi",
+    "Matching ARM64 CPython3.12 HailoRT binding and native runtime, preserving working host5.1.1",
+    "Actual device access from ROS container",
+    "Live simulated-video transport and full control-loop timing"
+  ],
+  "raw_artifacts_directory": "output/hil-readiness-20261027",
+  "raw_file_sha256": {
+    "container-environment.json": "4ea9d72454eef3f2ab7e9af350a8c532a999d1030082397a59710650e596dd95",
+    "container-guard-check.json": "760171e3133b3910984233e1eb41b3b16cf7375a3b6f881c2bbf32b4b3260006",
+    "empty-sdk-container.log": "6313ddc0ef70679474323c5cf31860cda67adcaa481fa92bf2d5548c4fe505d8",
+    "incompatible-sdk-container.log": "e6471e38eaf7edea10d54c81440009cd6739c8a6ba67c899308ae3ba55cad89f",
+    "masked-install-reproduction.json": "2d38f4f2c52094daa0fef01f2f84f0c6fc897b8e7324da7bec0ae64b8f2d58fa",
+    "pi-host-probe.log": "e78900c22f6c3eb0ec8c4e4905fdfb60857106633389487621ebb80947a15fb0",
+    "pi-runtime-inventory.json": "1f4e4c96b8e33681dd8890ac91e95516eebd8d48173dbecdddb672e9712e5e23",
+    "python-suite.log": "2b6de240a7d0c5764d76c33e52f44aec7c9ebe0c0d97aa58c1f9e36d22973bab"
+  },
+  "source_file_sha256": {
+    "docker/install_hailort.sh": "0f67d972d0400256bdebd134a2a2d88596ed129dce2c47cc6ae2adc14a2a1f29",
+    "docker/pi.Dockerfile": "7ddc514eb632bf7727d466508c2626d93c6d4b9dbffe85cfa059c5a607ef53c1",
+    "tools/tests/test_hailo_install.py": "0479201c530b1cb2736775c92363b072b2a5430c5d18d0143e45d0702d8243c2"
+  }
+}

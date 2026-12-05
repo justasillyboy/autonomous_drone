@@ -4,33 +4,57 @@
 
 Autonomous fire-fighting UAV built for the Vietnamese "UAV Cứu Hỏa Cứu Hộ 2026" competition:
 a downward camera finds coloured fire circles, the drone drops five tennis balls on them and
-lands on a helipad, all without a pilot. Target hardware: Raspberry Pi 5 + Hailo-8L, IMX219
+lands on a helipad, all without a pilot. Target hardware: Raspberry Pi 5 + AI HAT+ 2 (Hailo-10H), IMX219
 camera, ArduPilot flight controller via MAVROS.
 
 > **Status: being rebuilt.** The competition code is imported unchanged under `legacy/`.
 > It is being refactored into tested packages with a closed-loop Gazebo + ArduPilot SITL
 > simulation and on-device benchmarks. See the
-> [design spec](docs/superpowers/specs/2026-10-18-uav-upgrade-design.md).
+> [design spec](docs/superpowers/specs/2026-10-18-uav-upgrade-design.md); the supplied hardware
+> correction is recorded in [ADR-0011](docs/decisions/0011-ai-hat-2-target.md).
 
 ## Progress
+
+The [canonical progress tracker](docs/progress.md) records current milestones, owner
+constraints, measured evidence, failed attempts, artifact locations and the next work.
 
 | Milestone | State |
 |---|---|
 | M0 Bootstrap: legacy import, asset release, CI | Done |
-| M1 Core: `uav_core` + ROS 2 packages | Done in code: `uav_core`, inference backends, tools, ROS 2 nodes with `colcon test` in CI. Needs hardware to go further |
-| M2 Closed-loop simulation (Gazebo + ArduPilot SITL) | Field, independent referee, ball dropper, moving F2, direction check, Docker image and CI smoke test written; first runs in CI |
-| M3 ML experiments on real images | Frozen time-block split of the real frames, metrics with bootstrap CIs, legacy baseline measured; training to do (needs a GPU) |
-| M4 Edge: INT8 model on the Hailo-8L, benchmarks | Hailo backend, raw-head decoder (checked against ONNX), `.hef` compile wrapper and benchmark tool written; needs the Pi and the Hailo DFC |
-| M5 Hardware-in-the-loop + Monte Carlo | Monte Carlo runner and report, HIL launch split, Pi image and DDS config written; needs the hardware |
-| M6 Report and demo | Architecture, rules, simulation and HIL docs and ten ADRs written; report and video wait for results |
+| M1 Core: `uav_core` + ROS 2 packages | Done in code: `uav_core`, inference backends, tools, ROS 2 nodes with `colcon test` in CI. Custom accelerator model and HIL integration remain |
+| M2 Closed-loop simulation (Gazebo + ArduPilot SITL) | Two fixed-layout development seeds reached referee 200/200 with all five targets and correct landing. Randomized robustness remains open |
+| M3 ML experiments on real images | Frozen split and real/synthetic pipeline verified;21/21 E2/E3/E4 training/export/evaluation runs audited. E1 domain and E4 edge studies remain open |
+| M4 Edge: INT8 model on the Hailo-10H, benchmarks | Custom UAV HEF executes on Pi; ten-minute NPU/CPU timing, validation accuracy and full recorded-video replay measured. Capture/DDS/actuation latency remains unmeasured |
+| M5 Hardware-in-the-loop + Monte Carlo | One actual Pi/Hailo perception-offload mission reached200/200; corrected ball-release physics is under development validation. Full flight stack on Pi,50 randomized sim runs and10 fixed-version HIL runs remain |
+| M6 Report and demo | Nine-page interim report with reproducible PDF renderer, architecture, rules and ADRs written; final results and demo pending |
 
 `uav_core` reproduces the legacy `mission.py` command sequence bit-exactly on 10 scripted
-scenarios (15,350 steps at 100 Hz). Python CI: about 210 tests, 98 % line coverage; ROS CI:
-`colcon build && colcon test` in `ros:jazzy-ros-base`, including a `launch_testing` run of
-`mission_node`.
+scenarios (15,350 steps at100Hz). Local validation on6 November2026: **579 Python tests passed,7 skipped**,95.33% combined line coverage. The rebuilt seven-package ROS workspace recorded171 tests, zero errors/failures and11 skips, including two native Gazebo ball-physics cases. An intermittent mission launch failure from earlier runs remains unresolved.
+The suite includes `launch_testing` and perception startup against actual rclpy. See
+[completion evidence and open work](docs/progress.md).
 
-Measured so far, without hardware:
+Measured evidence:
 
+- **Pi / AI HAT+ 2:** the custom UAV model measured28.05FPS over600s on the Hailo-10H,
+  with stage-pipeline latency p50/p95/p99 of35.542/39.859/42.029ms. The CPU reference
+  measured1.68FPS over600s; neither run sampled Pi SoC throttling. Whole recorded-video
+  replay, including decode/HUD/encode/CSV, measured19.29FPS over4344frames. These are
+  separate workloads, excluding camera capture, DDS and physical actuation
+  ([scope and records](edge/benchmarks/README.md)).
+- **Compilation:** DFC 5.4 produced the custom Hailo-10H HEF successfully in a saved private
+  Kaggle batch. Its recovered hash was verified and this exact HEF executed on the Pi's
+  driver/runtime/firmware5.1.1 ([execution scope](edge/hailo/DFC54.md)).
+- **Simulation:** fixed-layout development seeds 0 and 1 each scored 200/200, in 166.4 and
+  266.43 simulated seconds, with five hits, helipad landing and no penalties. Seed1 also
+  has retained parse-failure and wall-time-cap attempts. No Monte Carlo success rate is
+  established
+  ([result and limits](docs/experiments/simulation/2026-10-27-qualifier-200.json)).
+- **Training:** the full Kaggle E2/E3/E4 training matrix completed21/21 runs (seven configurations,
+  three seeds), each exported to ONNX and evaluated on54 frozen real test frames. All10 subprocess
+  stages exited0 and the recovered archive was hash/CRC audited. The measured mean AP50 spans
+  0.7617–0.8187 across configurations; combined loss does not beat baseline mean AP50. E1 and
+  E4 calibration/quantization/edge acceptance remain open. All actual training runs on Kaggle
+  ([results and limits](ml/experiments/domains/2026-11-06-study-results.md)).
 - **Colour thresholds:** on 85 held-out real frames, the legacy HSV ranges give 41.8 % of the
   fire circles the right colour; ranges fitted on the other 201 frames give 95.1 %
   ([details](config/README.md)).
@@ -51,7 +75,7 @@ Measured so far, without hardware:
 | Path | Contents |
 |---|---|
 | `uav_core/` | Perception, estimation, control, mission logic and HUD in pure Python (no ROS), with golden characterisation tests against the legacy code |
-| `edge/` | Inference backends behind one interface (ONNX Runtime, Ultralytics, Hailo-8L), `.hef` compiler wrapper, benchmark |
+| `edge/` | Inference backends behind one interface (ONNX Runtime, Ultralytics, Hailo-10H), `.hef` compiler wrapper, benchmark |
 | `tools/` | `uav-calibrate-camera`, `uav-hsv` (fit or tune colour ranges), `uav-run-video` (replay a flight with the HUD) |
 | `ros2_ws/src/` | ROS 2 Jazzy packages: `uav_interfaces`, `uav_perception`, `uav_mission`, `uav_hardware`, `uav_sim`, `uav_bringup` |
 | `docker/` | Simulation image (Gazebo Harmonic + ArduCopter SITL + the stack) and compose file |
@@ -67,6 +91,8 @@ Measured so far, without hardware:
 | `docs/competition-rules.md` | The rules the autonomous round depends on |
 | `docs/simulation.md` | How the closed-loop simulation and its referee work |
 | `docs/hil.md` | Hardware-in-the-loop setup (Mac simulates, Pi flies) |
+| `docs/progress.md` | Current verification evidence and remaining milestone acceptance work |
+| `docs/report/` | Interim technical report source and reproducible PDF renderer |
 | `docs/hardware-checklist.md` | The steps that need the drone, in order |
 | `docs/superpowers/` | Design spec and implementation plans |
 

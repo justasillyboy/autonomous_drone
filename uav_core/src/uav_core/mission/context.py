@@ -8,8 +8,10 @@ from uav_core.config import FireTarget, MissionConfig, RulebookConfig
 from uav_core.control.pid import PIDController
 from uav_core.estimation.target_motion import TargetMotionHistory
 from uav_core.estimation.tof_filter import TofMedianFilter
+from uav_core.mission.coverage import CoverageSearch
 from uav_core.mission.geofence import DeadReckoning
 from uav_core.mission.scoring import ScoredExclusion
+from uav_core.mission.sightings import SightingMap
 from uav_core.mission.timers import HoldTimer
 from uav_core.types import AltSource, FlightCommand, Phase, Round
 
@@ -45,6 +47,9 @@ class MissionContext:
     no_detect: HoldTimer = field(default_factory=HoldTimer)
     recovery: HoldTimer = field(default_factory=HoldTimer)
     tilt_block: HoldTimer = field(default_factory=HoldTimer)
+    release_stable: HoldTimer = field(default_factory=HoldTimer)
+    release_last_t: float | None = None
+    release_hold_until_s: float | None = None
     geofence: HoldTimer = field(default_factory=HoldTimer)
     low_alt: HoldTimer = field(default_factory=HoldTimer)
     low_alt_penalties: int = 0
@@ -53,11 +58,18 @@ class MissionContext:
     smooth_cx: float | None = None
     smooth_cy: float | None = None
     smooth_z: float | None = None
+    tracked_radius_px: int | None = None
+    association: TargetMotionHistory = field(default_factory=lambda: TargetMotionHistory(1))
     coast_vx: float = 0.0
     coast_vy: float = 0.0
     coast_vz: float = 0.0
     prev_yaw_deg: float | None = None
     odom: DeadReckoning = field(default_factory=DeadReckoning)
+    coverage: CoverageSearch | None = None
+    coverage_target_idx: int = -1
+    sightings: SightingMap = field(default_factory=lambda: SightingMap(1.0, 3))
+    sightings_drops_seen: int = 0
+    home_returned: bool = False
     alt_source: AltSource = AltSource.VIS
     last_command: FlightCommand = field(
         default_factory=lambda: FlightCommand(phase=Phase.TAKEOFF, action="ASCEND")
@@ -82,6 +94,7 @@ class MissionContext:
             motion=TargetMotionHistory(cfg.feedforward.history_len),
             scored=ScoredExclusion(cfg.drop.scored_world_radius_m),
             alpha=alpha,
+            sightings=SightingMap(cfg.search.sighting_merge_m, cfg.search.sighting_min_count),
         )
 
 
@@ -95,7 +108,11 @@ def command(ctx: MissionContext, action: str, **kwargs: float | bool) -> FlightC
 
 
 def clear_smoothing(ctx: MissionContext) -> None:
+    ctx.release_stable.reset()
+    ctx.release_last_t = None
     ctx.smooth_cx = ctx.smooth_cy = ctx.smooth_z = None
+    ctx.tracked_radius_px = None
+    ctx.association.clear()
 
 
 def reset_tracking(ctx: MissionContext) -> None:
@@ -107,6 +124,7 @@ def reset_tracking(ctx: MissionContext) -> None:
 
 
 def enter_helipad(ctx: MissionContext) -> None:
+    ctx.home_returned = False
     ctx.phase = Phase.FIND_HELIPAD
     ctx.no_detect.reset()
     clear_smoothing(ctx)
@@ -114,7 +132,9 @@ def enter_helipad(ctx: MissionContext) -> None:
     ctx.pid_hy.reset()
 
 
-def smooth_target(ctx: MissionContext, cx: int, cy: int, z: float, t: float) -> tuple[int, int]:
+def smooth_target(
+    ctx: MissionContext, cx: float, cy: float, z: float, t: float, *, fractional: bool = False
+) -> tuple[float, float]:
     """EMA with alpha weighting the OLD value (legacy convention); records the history."""
     a = ctx.alpha
     if ctx.smooth_cx is None or ctx.smooth_cy is None or ctx.smooth_z is None:
@@ -124,4 +144,6 @@ def smooth_target(ctx: MissionContext, cx: int, cy: int, z: float, t: float) -> 
         ctx.smooth_cy = a * ctx.smooth_cy + (1 - a) * cy
         ctx.smooth_z = a * ctx.smooth_z + (1 - a) * z
     ctx.motion.append(ctx.smooth_cx, ctx.smooth_cy, t)
+    if fractional:
+        return ctx.smooth_cx, ctx.smooth_cy
     return int(ctx.smooth_cx), int(ctx.smooth_cy)

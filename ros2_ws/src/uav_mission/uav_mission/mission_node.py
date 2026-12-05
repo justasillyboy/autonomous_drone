@@ -10,7 +10,7 @@ from __future__ import annotations
 import contextlib
 
 import rclpy
-from geometry_msgs.msg import TwistStamped
+from geometry_msgs.msg import PoseStamped, TwistStamped
 from mavros_msgs.msg import ExtendedState, State
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
@@ -18,7 +18,6 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import Imu, Range
 from std_msgs.msg import Float64
 from std_srvs.srv import Trigger
-from uav_core.config import MissionConfig, load_mission_config
 from uav_core.messages import (
     detection_from_msg,
     fill_command_msg,
@@ -29,7 +28,7 @@ from uav_core.types import FlightCommand, Round
 from uav_interfaces.msg import Detections, MissionStatus
 from uav_interfaces.msg import FlightCommand as FlightCommandMsg
 
-from uav_mission.bridge import MissionRunner, Watchdog
+from uav_mission.bridge import MissionRunner, Watchdog, load_runner_config
 
 RELIABLE = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE)
 WATCHDOG_PERIOD_S = 0.1
@@ -39,11 +38,13 @@ class MissionNode(Node):
     def __init__(self) -> None:
         super().__init__("mission_node")
         config_yaml = self.declare_parameter("config_yaml", "").value
+        calibration = self.declare_parameter("calibration", "").value
         finals = self.declare_parameter("finals", False).value
         skip_takeoff = self.declare_parameter("skip_takeoff", False).value
         timeout = self.declare_parameter("watchdog_timeout_s", 0.5).value
 
-        cfg = load_mission_config(config_yaml) if config_yaml else MissionConfig()
+        spatial_search = self.declare_parameter("spatial_search", False).value
+        cfg = load_runner_config(config_yaml, calibration, spatial_search)
         round_ = Round.FINALS if finals else Round.QUALIFIER
         self.runner = MissionRunner(cfg, round_, skip_takeoff)
         self.watchdog = Watchdog(timeout)
@@ -59,6 +60,7 @@ class MissionNode(Node):
         self.create_subscription(
             TwistStamped, "/mavros/local_position/velocity_body", self.on_velocity, sensor
         )
+        self.create_subscription(PoseStamped, "/mavros/local_position/pose", self.on_pose, sensor)
         self.create_subscription(State, "/mavros/state", self.on_state, 10)
         self.create_subscription(ExtendedState, "/mavros/extended_state", self.on_extended, 10)
         self.create_service(Trigger, "/mission/reset", self.srv_reset)
@@ -91,10 +93,21 @@ class MissionNode(Node):
         self.runner.sensors.on_range(msg.range, msg.min_range, msg.max_range)
 
     def on_velocity(self, msg: TwistStamped) -> None:
-        self.runner.sensors.on_velocity_body_flu(msg.twist.linear.x, msg.twist.linear.y)
+        self.runner.sensors.on_velocity_body_flu(
+            msg.twist.linear.x,
+            msg.twist.linear.y,
+            msg.twist.linear.z,
+            stamp_s=stamp_to_s(msg.header.stamp),
+        )
+
+    def on_pose(self, msg: PoseStamped) -> None:
+        p = msg.pose.position
+        self.runner.sensors.on_local_pose(
+            stamp_to_s(msg.header.stamp), p.x, p.y, msg.pose.orientation
+        )
 
     def on_state(self, msg: State) -> None:
-        if self.runner.on_armed(msg.armed, self._now_s()):
+        if self.runner.on_armed(msg.armed, self._now_s(), msg.connected):
             self.get_logger().info("ARM: match clock started")
 
     def on_extended(self, msg: ExtendedState) -> None:

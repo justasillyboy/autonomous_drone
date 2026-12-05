@@ -15,16 +15,19 @@ Expects ARDUPILOT_HOME and ARDUPILOT_GAZEBO (set in docker/sim.Dockerfile).
 import os
 from pathlib import Path
 
+from ament_index_python.packages import get_package_prefix
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
     OpaqueFunction,
     SetEnvironmentVariable,
+    Shutdown,
 )
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from uav_core.types import Round
+from uav_sim.poses import GROUND_TRUTH_TOPIC
 from uav_sim.scenario import make_scenario
 from uav_sim.world import WORLD_NAME, write_scenario
 
@@ -60,13 +63,22 @@ def _sim_side(get, out: Path, world: Path, common: dict, round_: Round) -> list:
         "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
         "/downcam@sensor_msgs/msg/Image[gz.msgs.Image",
         "/downcam/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
-        f"/world/{WORLD_NAME}/dynamic_pose/info@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
+        f"{GROUND_TRUTH_TOPIC}@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
         f"/world/{WORLD_NAME}/create@ros_gz_interfaces/srv/SpawnEntity",
         f"/world/{WORLD_NAME}/set_pose@ros_gz_interfaces/srv/SetEntityPose",
     ]
     actions = [
         SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", resource),
-        SetEnvironmentVariable("GZ_SIM_SYSTEM_PLUGIN_PATH", f"{ap_gz}/build"),
+        SetEnvironmentVariable(
+            "GZ_SIM_SYSTEM_PLUGIN_PATH",
+            os.pathsep.join(
+                [
+                    f"{ap_gz}/build",
+                    str(Path(get_package_prefix("uav_sim_plugins")) / "lib"),
+                    os.environ.get("GZ_SIM_SYSTEM_PLUGIN_PATH", ""),
+                ]
+            ),
+        ),
         ExecuteProcess(cmd=gz, output="screen"),
         ExecuteProcess(cmd=sitl, cwd=str(out), output="screen"),
         Node(
@@ -76,6 +88,7 @@ def _sim_side(get, out: Path, world: Path, common: dict, round_: Round) -> list:
             remappings=[
                 ("/downcam", "/camera/image_raw"),
                 ("/downcam/camera_info", "/camera/camera_info"),
+                (GROUND_TRUTH_TOPIC, f"/world/{WORLD_NAME}/dynamic_pose/info"),
             ],
             parameters=[SIM_TIME],
         ),
@@ -101,7 +114,17 @@ def _sim_side(get, out: Path, world: Path, common: dict, round_: Round) -> list:
         Node(
             package="uav_sim",
             executable="sim_referee",
-            parameters=[{**common, "results_dir": get("results_dir")}, SIM_TIME],
+            parameters=[
+                {
+                    **common,
+                    "results_dir": get("results_dir"),
+                    "exit_after_result": get("exit_after_result").lower() == "true",
+                },
+                SIM_TIME,
+            ],
+            on_exit=[Shutdown(reason="referee finished")]
+            if get("exit_after_result").lower() == "true"
+            else None,
             output="screen",
         )
     )
@@ -130,7 +153,16 @@ def _stack_side(get, out: Path, round_: Round) -> list:
             Node(
                 package="uav_sim",
                 executable="direction_check",
-                parameters=[{"results_dir": get("results_dir")}, SIM_TIME],
+                parameters=[
+                    {
+                        "results_dir": get("results_dir"),
+                        "exit_after_result": get("exit_after_result").lower() == "true",
+                    },
+                    SIM_TIME,
+                ],
+                on_exit=[Shutdown(reason="direction check finished")]
+                if get("exit_after_result").lower() == "true"
+                else None,
                 output="screen",
             )
         )
@@ -146,6 +178,8 @@ def _stack_side(get, out: Path, round_: Round) -> list:
                     "input": image_input,
                     "calibration": str(out / "sim_calibration.npz"),
                     "hsv_calib": get("hsv_calib"),
+                    "onnx_threads": int(get("onnx_threads")),
+                    "onnx_allow_spinning": False,
                 },
                 SIM_TIME,
             ],
@@ -154,7 +188,14 @@ def _stack_side(get, out: Path, round_: Round) -> list:
         Node(
             package="uav_mission",
             executable="mission_node",
-            parameters=[{"finals": round_ is Round.FINALS}, SIM_TIME],
+            parameters=[
+                {
+                    "finals": round_ is Round.FINALS,
+                    "calibration": str(out / "sim_calibration.npz"),
+                    "spatial_search": get("spatial_search").lower() == "true",
+                },
+                SIM_TIME,
+            ],
             remappings=[("/imu/data", "/mavros/imu/data")],  # no BNO080 in sim: the FC's IMU
             output="screen",
         ),
@@ -184,7 +225,9 @@ def _setup(context):
 def generate_launch_description():
     return LaunchDescription(
         [
-            DeclareLaunchArgument("weights", description=".onnx or .pt"),
+            DeclareLaunchArgument(
+                "weights", description=".onnx, .pt, .hef or tcp://host:port (uav-edge-serve)"
+            ),
             DeclareLaunchArgument("seed", default_value="0"),
             DeclareLaunchArgument("round", default_value="qualifier"),
             DeclareLaunchArgument("random_layout", default_value="false"),
@@ -193,7 +236,10 @@ def generate_launch_description():
             ),
             DeclareLaunchArgument("out_dir", default_value="/tmp/uav_sim"),
             DeclareLaunchArgument("results_dir", default_value="results"),
+            DeclareLaunchArgument("exit_after_result", default_value="false"),
             DeclareLaunchArgument("gui", default_value="false"),
+            DeclareLaunchArgument("onnx_threads", default_value="2"),
+            DeclareLaunchArgument("spatial_search", default_value="true"),
             DeclareLaunchArgument(
                 "mode", default_value="mission", description="or direction_check"
             ),

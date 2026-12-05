@@ -1,0 +1,1887 @@
+{
+  "verified_on": "2026-11-06",
+  "execution": 365445274,
+  "url": "https://www.kaggle.com/code/minhhiendo/uav-full-e2-e3-e4-study-20261104?scriptVersionId=365445274",
+  "archive": "uav-studies-20261104-results.zip",
+  "archive_bytes": 679853797,
+  "archive_sha256": "e540f13744e30cdbe81e69ee85630ac8aa5824c65a2aa3b83787b1550e40047e",
+  "runs": [
+    {
+      "experiment": "e2_baseline",
+      "seed": 0,
+      "epochs_observed": 64,
+      "mask_ap50": 0.7603,
+      "mask_ap50_95": 0.5973,
+      "boundary_f1": 0.8006300949455205,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7603,
+          "ci95": [
+            0.6881,
+            0.8632
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.5973,
+          "ci95": [
+            0.5278,
+            0.6991
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9105028149873812,
+          "H_landing": 0.610129879385148
+        },
+        "boundary_f1": {
+          "mean": 0.8006300949455205,
+          "n": 141,
+          "ci95": [
+            0.7665803144698196,
+            0.8315855453541539
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 12.479415998391225,
+          "n": 141
+        },
+        "circularity": {
+          "mean": 0.9431969773436284,
+          "n": 101
+        },
+        "centre_err_px": {
+          "mean": 1.560023119035378,
+          "n": 101
+        },
+        "radius_rel_err": {
+          "mean": -0.005265136207314705,
+          "n": 101,
+          "ci95": [
+            -0.01291841541374259,
+            0.0024956982770869014
+          ]
+        }
+      },
+      "onnx_sha256": "615c340dc34287848fce780ad6c873cca93689e064c947fe3f261e330de7f1f7",
+      "checkpoint_sha256": "3b0d947e9e38efcde161b68069ae995b8259ba0a5920f1fd2db92a7c4a4ed2ce",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e2_baseline",
+      "seed": 1,
+      "epochs_observed": 53,
+      "mask_ap50": 0.763,
+      "mask_ap50_95": 0.5427,
+      "boundary_f1": 0.7586846916436909,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.763,
+          "ci95": [
+            0.6683,
+            0.8688
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.5427,
+          "ci95": [
+            0.4662,
+            0.6446
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.919261662284975,
+          "H_landing": 0.6067739126547322
+        },
+        "boundary_f1": {
+          "mean": 0.7586846916436909,
+          "n": 144,
+          "ci95": [
+            0.7232231043990248,
+            0.7900400944722291
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 10.474393752713999,
+          "n": 144
+        },
+        "circularity": {
+          "mean": 0.9412772932832562,
+          "n": 102
+        },
+        "centre_err_px": {
+          "mean": 2.0589108922488926,
+          "n": 102
+        },
+        "radius_rel_err": {
+          "mean": -0.00795161809241108,
+          "n": 102,
+          "ci95": [
+            -0.016893144312584794,
+            0.0009127743464989358
+          ]
+        }
+      },
+      "onnx_sha256": "62dd20f2e9bccea34492ff1ad7a51058efea06b9837c6724978e2d74f2b063be",
+      "checkpoint_sha256": "846501b458f6d2ff0c5eca445167fa53997fdd2742c01a08cc12ff6995b4e207",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e2_baseline",
+      "seed": 2,
+      "epochs_observed": 125,
+      "mask_ap50": 0.7822,
+      "mask_ap50_95": 0.6401,
+      "boundary_f1": 0.8372875158192836,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7822,
+          "ci95": [
+            0.7078,
+            0.8801
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6401,
+          "ci95": [
+            0.5703,
+            0.7296
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9008920694049602,
+          "H_landing": 0.6635650994389193
+        },
+        "boundary_f1": {
+          "mean": 0.8372875158192836,
+          "n": 140,
+          "ci95": [
+            0.8124258709439863,
+            0.8595188167494864
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 8.560254662377494,
+          "n": 140
+        },
+        "circularity": {
+          "mean": 0.9420274047680657,
+          "n": 100
+        },
+        "centre_err_px": {
+          "mean": 1.5736832085837227,
+          "n": 100
+        },
+        "radius_rel_err": {
+          "mean": -0.005196573600815927,
+          "n": 100,
+          "ci95": [
+            -0.0129012757809151,
+            0.002106811185887955
+          ]
+        }
+      },
+      "onnx_sha256": "538c00f726821f2d2485a35477ad725caa2c8a7eded5387a7f5a13e7e4dbecb4",
+      "checkpoint_sha256": "ad13369a63941818b961a87fce14e513e318f1bede43ad82296e3b9ccdc88f64",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e2_boundary",
+      "seed": 0,
+      "epochs_observed": 108,
+      "mask_ap50": 0.7869,
+      "mask_ap50_95": 0.6381,
+      "boundary_f1": 0.8305829311818704,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7869,
+          "ci95": [
+            0.7051,
+            0.8839
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6381,
+          "ci95": [
+            0.5677,
+            0.7287
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9096204219936558,
+          "H_landing": 0.6641206977840641
+        },
+        "boundary_f1": {
+          "mean": 0.8305829311818704,
+          "n": 141,
+          "ci95": [
+            0.8073453467586466,
+            0.8521743596215772
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 9.110305254341018,
+          "n": 141
+        },
+        "circularity": {
+          "mean": 0.937839130818782,
+          "n": 101
+        },
+        "centre_err_px": {
+          "mean": 1.6430134155812386,
+          "n": 101
+        },
+        "radius_rel_err": {
+          "mean": -0.01069081527187642,
+          "n": 101,
+          "ci95": [
+            -0.017944361144800327,
+            -0.003983856599374244
+          ]
+        }
+      },
+      "onnx_sha256": "128e007cf6417f1deb06704b2ede48549401d16acbb0c5d80a37bec5cf525c08",
+      "checkpoint_sha256": "2492b1984e99b70591382e457e1052c03d07f65f21f74e1c22ed41378c467a68",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.04,
+          "dice": 0.0
+        },
+        "applied_calls": 18933,
+        "mean_components": {
+          "boundary": 5.350259797707706,
+          "dice": 0.0
+        }
+      }
+    },
+    {
+      "experiment": "e2_boundary",
+      "seed": 1,
+      "epochs_observed": 66,
+      "mask_ap50": 0.7799,
+      "mask_ap50_95": 0.6368,
+      "boundary_f1": 0.8362603635123497,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7799,
+          "ci95": [
+            0.705,
+            0.8684
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6368,
+          "ci95": [
+            0.5693,
+            0.7213
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9203114486205902,
+          "H_landing": 0.6395233896955437
+        },
+        "boundary_f1": {
+          "mean": 0.8362603635123497,
+          "n": 141,
+          "ci95": [
+            0.807768869146146,
+            0.859954103785708
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.725983026179861,
+          "n": 141
+        },
+        "circularity": {
+          "mean": 0.9439465320378198,
+          "n": 102
+        },
+        "centre_err_px": {
+          "mean": 1.6835462259929626,
+          "n": 102
+        },
+        "radius_rel_err": {
+          "mean": -0.01698757294509053,
+          "n": 102,
+          "ci95": [
+            -0.023648028574523073,
+            -0.009878485391294514
+          ]
+        }
+      },
+      "onnx_sha256": "297511e58f613a4c880d63b04ddb01692f5ad7846422edfd87928847771867df",
+      "checkpoint_sha256": "a5a56596332582d8eb8691d3ff1bd34ebd2eab7556cceb12d991c23be0acb83b",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.04,
+          "dice": 0.0
+        },
+        "applied_calls": 11560,
+        "mean_components": {
+          "boundary": 5.492659561526817,
+          "dice": 0.0
+        }
+      }
+    },
+    {
+      "experiment": "e2_boundary",
+      "seed": 2,
+      "epochs_observed": 104,
+      "mask_ap50": 0.7873,
+      "mask_ap50_95": 0.6238,
+      "boundary_f1": 0.8217888775122375,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7873,
+          "ci95": [
+            0.7128,
+            0.8846
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6238,
+          "ci95": [
+            0.559,
+            0.713
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.900990099009901,
+          "H_landing": 0.6735320013179714
+        },
+        "boundary_f1": {
+          "mean": 0.8217888775122375,
+          "n": 141,
+          "ci95": [
+            0.7908426403118017,
+            0.8483774395819582
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 10.325953830218484,
+          "n": 141
+        },
+        "circularity": {
+          "mean": 0.9427973621778502,
+          "n": 100
+        },
+        "centre_err_px": {
+          "mean": 1.5815506205206717,
+          "n": 100
+        },
+        "radius_rel_err": {
+          "mean": -0.010388646010263342,
+          "n": 100,
+          "ci95": [
+            -0.021938517358136435,
+            0.001082465500528553
+          ]
+        }
+      },
+      "onnx_sha256": "fc38d9439db8a291c4de746a42a1c0c0621c7d089b271e7a7225fdc36916ce37",
+      "checkpoint_sha256": "f76ef76f9d492c7186d2482e1205b05d3b10058049eb8115c38ca6c66eeddaf6",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.04,
+          "dice": 0.0
+        },
+        "applied_calls": 18207,
+        "mean_components": {
+          "boundary": 5.365160034602076,
+          "dice": 0.0
+        }
+      }
+    },
+    {
+      "experiment": "e2_dice",
+      "seed": 0,
+      "epochs_observed": 120,
+      "mask_ap50": 0.7932,
+      "mask_ap50_95": 0.6342,
+      "boundary_f1": 0.8220849108752243,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7932,
+          "ci95": [
+            0.7197,
+            0.8859
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6342,
+          "ci95": [
+            0.5749,
+            0.7168
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9306930693069307,
+          "H_landing": 0.6558028241275302
+        },
+        "boundary_f1": {
+          "mean": 0.8220849108752243,
+          "n": 143,
+          "ci95": [
+            0.7997909643314708,
+            0.8426896355854233
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.562083210144843,
+          "n": 143
+        },
+        "circularity": {
+          "mean": 0.9394312064997821,
+          "n": 103
+        },
+        "centre_err_px": {
+          "mean": 1.707148771154787,
+          "n": 103
+        },
+        "radius_rel_err": {
+          "mean": -0.017874586302235193,
+          "n": 103,
+          "ci95": [
+            -0.025641777773578275,
+            -0.010050521381676692
+          ]
+        }
+      },
+      "onnx_sha256": "5c2ddd5af842d5b4bff1b158ceda80b509a5352c36ecebaec484ff757d312f70",
+      "checkpoint_sha256": "1f384e0e18f5c188930050521d796c6b9e999405f2af5807f49373c31f6093cf",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.0,
+          "dice": 0.03
+        },
+        "applied_calls": 21040,
+        "mean_components": {
+          "boundary": 0.0,
+          "dice": 3.3134041557747147
+        }
+      }
+    },
+    {
+      "experiment": "e2_dice",
+      "seed": 1,
+      "epochs_observed": 54,
+      "mask_ap50": 0.7886,
+      "mask_ap50_95": 0.6291,
+      "boundary_f1": 0.8133336509190489,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7886,
+          "ci95": [
+            0.7096,
+            0.8768
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6291,
+          "ci95": [
+            0.5546,
+            0.7192
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9386138613861386,
+          "H_landing": 0.6385123147009109
+        },
+        "boundary_f1": {
+          "mean": 0.8133336509190489,
+          "n": 146,
+          "ci95": [
+            0.7758060167043358,
+            0.8440765905941567
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 11.869565013336809,
+          "n": 146
+        },
+        "circularity": {
+          "mean": 0.9384510596112107,
+          "n": 104
+        },
+        "centre_err_px": {
+          "mean": 1.5655804005992435,
+          "n": 104
+        },
+        "radius_rel_err": {
+          "mean": -0.00892854036842073,
+          "n": 104,
+          "ci95": [
+            -0.020629781229207125,
+            0.0028280946240923192
+          ]
+        }
+      },
+      "onnx_sha256": "937f8a48592cbd94fc629882ea512c125fa3b8524b58e7f5ef179056f0603bdc",
+      "checkpoint_sha256": "e029f53b18d3fc59ed908410d4da894f8f8c445d881cea5afe506ac6c8c5a807",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.0,
+          "dice": 0.03
+        },
+        "applied_calls": 9464,
+        "mean_components": {
+          "boundary": 0.0,
+          "dice": 3.4802590738588335
+        }
+      }
+    },
+    {
+      "experiment": "e2_dice",
+      "seed": 2,
+      "epochs_observed": 101,
+      "mask_ap50": 0.8287,
+      "mask_ap50_95": 0.6342,
+      "boundary_f1": 0.8138345391596838,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.8287,
+          "ci95": [
+            0.7512,
+            0.9206
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6342,
+          "ci95": [
+            0.5629,
+            0.7269
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9405940594059405,
+          "H_landing": 0.7167301642408026
+        },
+        "boundary_f1": {
+          "mean": 0.8138345391596838,
+          "n": 150,
+          "ci95": [
+            0.7848016066487559,
+            0.8404486243980306
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 11.150119659105936,
+          "n": 150
+        },
+        "circularity": {
+          "mean": 0.9382787458482399,
+          "n": 104
+        },
+        "centre_err_px": {
+          "mean": 1.6212342445222023,
+          "n": 104
+        },
+        "radius_rel_err": {
+          "mean": -0.014666082732387039,
+          "n": 104,
+          "ci95": [
+            -0.022787450186074424,
+            -0.007209293732697816
+          ]
+        }
+      },
+      "onnx_sha256": "c8e9164833f80b9087798ba2047328189d2bb1de1423be05287cf67051c36502",
+      "checkpoint_sha256": "95fd2e13c253dd2925d3cfc24f44d2fdda635ea8e65e09ffc372e108672913be",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.0,
+          "dice": 0.03
+        },
+        "applied_calls": 17684,
+        "mean_components": {
+          "boundary": 0.0,
+          "dice": 3.3858192787265327
+        }
+      }
+    },
+    {
+      "experiment": "e2_both",
+      "seed": 0,
+      "epochs_observed": 69,
+      "mask_ap50": 0.7149,
+      "mask_ap50_95": 0.5668,
+      "boundary_f1": 0.8413141232439831,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7149,
+          "ci95": [
+            0.6218,
+            0.8414
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.5668,
+          "ci95": [
+            0.4851,
+            0.6715
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9304074638233053,
+          "H_landing": 0.49949063315675285
+        },
+        "boundary_f1": {
+          "mean": 0.8413141232439831,
+          "n": 133,
+          "ci95": [
+            0.8220408161712907,
+            0.8584899609004015
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 5.683319280918379,
+          "n": 133
+        },
+        "circularity": {
+          "mean": 0.9390565052185752,
+          "n": 103
+        },
+        "centre_err_px": {
+          "mean": 1.6378964540140264,
+          "n": 103
+        },
+        "radius_rel_err": {
+          "mean": -0.013215954279047797,
+          "n": 103,
+          "ci95": [
+            -0.021589712613154753,
+            -0.005464109181669346
+          ]
+        }
+      },
+      "onnx_sha256": "ea4346b94fa2e4eb74b4b29bd27f2dc6c171e322fc9d0eaa99a15517331418dc",
+      "checkpoint_sha256": "1583a87e749e4938390c51354bf3b6a71ccf7ab2343907267446b332336ded24",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.04,
+          "dice": 0.03
+        },
+        "applied_calls": 12091,
+        "mean_components": {
+          "boundary": 5.51356703849971,
+          "dice": 3.4404751597262426
+        }
+      }
+    },
+    {
+      "experiment": "e2_both",
+      "seed": 1,
+      "epochs_observed": 54,
+      "mask_ap50": 0.7651,
+      "mask_ap50_95": 0.6032,
+      "boundary_f1": 0.7933145437174458,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7651,
+          "ci95": [
+            0.697,
+            0.8501
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6032,
+          "ci95": [
+            0.5404,
+            0.6873
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9076853096519081,
+          "H_landing": 0.6225334191274661
+        },
+        "boundary_f1": {
+          "mean": 0.7933145437174458,
+          "n": 148,
+          "ci95": [
+            0.7565847399635988,
+            0.8263901342086702
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 10.75161273495571,
+          "n": 148
+        },
+        "circularity": {
+          "mean": 0.9453692793119544,
+          "n": 104
+        },
+        "centre_err_px": {
+          "mean": 1.671114154839113,
+          "n": 104
+        },
+        "radius_rel_err": {
+          "mean": -0.022141021442600557,
+          "n": 104,
+          "ci95": [
+            -0.030761625468784765,
+            -0.013877749357051043
+          ]
+        }
+      },
+      "onnx_sha256": "2428d1a02a491b866dacaf4917941e7e2c27555e868e5787b2a08132b9f60e5d",
+      "checkpoint_sha256": "345ae85e723efa85751c108dec12a6f6fcf8db6615b1c15823edd512a2aa1b02",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.04,
+          "dice": 0.03
+        },
+        "applied_calls": 9464,
+        "mean_components": {
+          "boundary": 5.576809983886306,
+          "dice": 3.454777025108305
+        }
+      }
+    },
+    {
+      "experiment": "e2_both",
+      "seed": 2,
+      "epochs_observed": 107,
+      "mask_ap50": 0.8052,
+      "mask_ap50_95": 0.6644,
+      "boundary_f1": 0.8408189174807214,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.8052,
+          "ci95": [
+            0.7173,
+            0.901
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6644,
+          "ci95": [
+            0.5912,
+            0.7524
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9305026656511804,
+          "H_landing": 0.679843658165701
+        },
+        "boundary_f1": {
+          "mean": 0.8408189174807214,
+          "n": 144,
+          "ci95": [
+            0.823380060191829,
+            0.8587294987631414
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.520140206648244,
+          "n": 144
+        },
+        "circularity": {
+          "mean": 0.9381731838554043,
+          "n": 103
+        },
+        "centre_err_px": {
+          "mean": 1.8296113494206132,
+          "n": 103
+        },
+        "radius_rel_err": {
+          "mean": -0.027815821682750687,
+          "n": 103,
+          "ci95": [
+            -0.036071609144496246,
+            -0.01993757847713081
+          ]
+        }
+      },
+      "onnx_sha256": "46ad34633b7073f8a1d13759096b325403bc8d880f2f74151fbc8ecbf223673d",
+      "checkpoint_sha256": "932bde1b1c9c635b7f9548e2fe1f44c6164289db5ac1f54304baa880905ffe4c",
+      "training_args_verified": true,
+      "auxiliary_loss": {
+        "criterion": "BoundaryDiceSegmentationLoss",
+        "weights": {
+          "boundary": 0.04,
+          "dice": 0.03
+        },
+        "applied_calls": 18726,
+        "mean_components": {
+          "boundary": 5.357095832665812,
+          "dice": 3.3540339968493003
+        }
+      }
+    },
+    {
+      "experiment": "e3_yolo11s",
+      "seed": 0,
+      "epochs_observed": 129,
+      "mask_ap50": 0.7941,
+      "mask_ap50_95": 0.6328,
+      "boundary_f1": 0.8433944993896361,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7941,
+          "ci95": [
+            0.7086,
+            0.8959
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6328,
+          "ci95": [
+            0.5489,
+            0.7355
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9196687844173385,
+          "H_landing": 0.6685525695426685
+        },
+        "boundary_f1": {
+          "mean": 0.8433944993896361,
+          "n": 142,
+          "ci95": [
+            0.8187968472984297,
+            0.8659305519386427
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 9.321885759561834,
+          "n": 142
+        },
+        "circularity": {
+          "mean": 0.9368645893331078,
+          "n": 102
+        },
+        "centre_err_px": {
+          "mean": 1.6755537615819784,
+          "n": 102
+        },
+        "radius_rel_err": {
+          "mean": -0.020869206384388123,
+          "n": 102,
+          "ci95": [
+            -0.02864162725106079,
+            -0.01339262022190921
+          ]
+        }
+      },
+      "onnx_sha256": "100e1a7b682218f5399251fa03f749ca1eac7250202b6f00976617d884f51972",
+      "checkpoint_sha256": "12e9b84bd6861ea7e805ef0ec1b4ec20ea09e90c0f8261f88115718f1b330cde",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e3_yolo11s",
+      "seed": 1,
+      "epochs_observed": 150,
+      "mask_ap50": 0.8221,
+      "mask_ap50_95": 0.6661,
+      "boundary_f1": 0.8423140170421571,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.8221,
+          "ci95": [
+            0.749,
+            0.9109
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6661,
+          "ci95": [
+            0.602,
+            0.7478
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9603960396039604,
+          "H_landing": 0.6837560884482373
+        },
+        "boundary_f1": {
+          "mean": 0.8423140170421571,
+          "n": 147,
+          "ci95": [
+            0.8199612738806593,
+            0.8625954076386749
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.503901761405322,
+          "n": 147
+        },
+        "circularity": {
+          "mean": 0.9316201960442235,
+          "n": 106
+        },
+        "centre_err_px": {
+          "mean": 1.622296261518104,
+          "n": 106
+        },
+        "radius_rel_err": {
+          "mean": -0.017766820781139094,
+          "n": 106,
+          "ci95": [
+            -0.02579934813083313,
+            -0.010316616968655464
+          ]
+        }
+      },
+      "onnx_sha256": "38a3dacbf2bc430507793e1e6bbb3a6685b3d468c4ab48c86526ec93157fd8a8",
+      "checkpoint_sha256": "6f49506fb7ba34e7b691a515763fc0cdde8b274c24713ed9fd2c642e5940b1e7",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e3_yolo11s",
+      "seed": 2,
+      "epochs_observed": 104,
+      "mask_ap50": 0.7739,
+      "mask_ap50_95": 0.61,
+      "boundary_f1": 0.8316127289882043,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7739,
+          "ci95": [
+            0.691,
+            0.8846
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.61,
+          "ci95": [
+            0.5327,
+            0.714
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9603960396039604,
+          "H_landing": 0.5874384735770874
+        },
+        "boundary_f1": {
+          "mean": 0.8316127289882043,
+          "n": 141,
+          "ci95": [
+            0.807714002265703,
+            0.8532605843377787
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.7016429326213,
+          "n": 141
+        },
+        "circularity": {
+          "mean": 0.9262728844911214,
+          "n": 106
+        },
+        "centre_err_px": {
+          "mean": 1.7487614330875485,
+          "n": 106
+        },
+        "radius_rel_err": {
+          "mean": -0.00385243302202692,
+          "n": 106,
+          "ci95": [
+            -0.014714889738545999,
+            0.008186179472539567
+          ]
+        }
+      },
+      "onnx_sha256": "12f2b3cf5f6b5f2e42537b53640c56294652aa882e24a259292f99859fd1c430",
+      "checkpoint_sha256": "bafda2fc61c57a67c6378d5f9cf41eb7fb4377989f92e24896ce5c4eaace372f",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e3_yolov8n",
+      "seed": 0,
+      "epochs_observed": 133,
+      "mask_ap50": 0.7375,
+      "mask_ap50_95": 0.6052,
+      "boundary_f1": 0.8592085533469617,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7375,
+          "ci95": [
+            0.6384,
+            0.8612
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6052,
+          "ci95": [
+            0.5249,
+            0.7128
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9007959619491361,
+          "H_landing": 0.5742574257425742
+        },
+        "boundary_f1": {
+          "mean": 0.8592085533469617,
+          "n": 134,
+          "ci95": [
+            0.8403368934911141,
+            0.8762564699586471
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 5.2097870173738965,
+          "n": 134
+        },
+        "circularity": {
+          "mean": 0.9447981930773873,
+          "n": 100
+        },
+        "centre_err_px": {
+          "mean": 1.5199997368330036,
+          "n": 100
+        },
+        "radius_rel_err": {
+          "mean": -0.01760029889038575,
+          "n": 100,
+          "ci95": [
+            -0.025761951780771716,
+            -0.009758638353335467
+          ]
+        }
+      },
+      "onnx_sha256": "e9a8b9eb2ccc273ee57e46a9a3e64582233e91f4a949be7c6a3f3558f0bd9cf7",
+      "checkpoint_sha256": "605d409aebd61c83ab1a7bfd51720cff91de9ab12ec9bfbe880d15dc00805c86",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e3_yolov8n",
+      "seed": 1,
+      "epochs_observed": 117,
+      "mask_ap50": 0.7927,
+      "mask_ap50_95": 0.6529,
+      "boundary_f1": 0.8432880972527879,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7927,
+          "ci95": [
+            0.709,
+            0.8919
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6529,
+          "ci95": [
+            0.5785,
+            0.7445
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.910696952048146,
+          "H_landing": 0.674756062562778
+        },
+        "boundary_f1": {
+          "mean": 0.8432880972527879,
+          "n": 142,
+          "ci95": [
+            0.8207182288607131,
+            0.8653993318520783
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 8.092826524250944,
+          "n": 142
+        },
+        "circularity": {
+          "mean": 0.9394074765575735,
+          "n": 101
+        },
+        "centre_err_px": {
+          "mean": 1.511832711708223,
+          "n": 101
+        },
+        "radius_rel_err": {
+          "mean": -0.011538578353379033,
+          "n": 101,
+          "ci95": [
+            -0.018149169281305257,
+            -0.005310639288686306
+          ]
+        }
+      },
+      "onnx_sha256": "4c7ebbb3cb2727efa593dc08ff11f995717a7c797521cc98381f4f4af4f47155",
+      "checkpoint_sha256": "4a49903d3882a18584c72e6eefbba426b5f9d1d127981b34abe13207eabb4e89",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e3_yolov8n",
+      "seed": 2,
+      "epochs_observed": 117,
+      "mask_ap50": 0.8089,
+      "mask_ap50_95": 0.6409,
+      "boundary_f1": 0.8397771140853841,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.8089,
+          "ci95": [
+            0.7358,
+            0.9059
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6409,
+          "ci95": [
+            0.57,
+            0.7355
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9305026656511804,
+          "H_landing": 0.6872402050486567
+        },
+        "boundary_f1": {
+          "mean": 0.8397771140853841,
+          "n": 144,
+          "ci95": [
+            0.8124033459624889,
+            0.8642305072432671
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 10.508200324243969,
+          "n": 144
+        },
+        "circularity": {
+          "mean": 0.9394079245689577,
+          "n": 103
+        },
+        "centre_err_px": {
+          "mean": 1.5730224923189586,
+          "n": 103
+        },
+        "radius_rel_err": {
+          "mean": -0.009344763295957133,
+          "n": 103,
+          "ci95": [
+            -0.01521911581973586,
+            -0.002936941203724859
+          ]
+        }
+      },
+      "onnx_sha256": "6d6718614d22ce4d71e23ee60b8affbbb5800835c9aed642c95ff11cced3b2e0",
+      "checkpoint_sha256": "a4f94ebba7b8eaac6f0a4fae94f74774b42e5eb95a7a1cce8753762682e42f09",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e4_mask_ratio2",
+      "seed": 0,
+      "epochs_observed": 111,
+      "mask_ap50": 0.7943,
+      "mask_ap50_95": 0.5998,
+      "boundary_f1": 0.78088249613451,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.7943,
+          "ci95": [
+            0.7044,
+            0.8954
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.5998,
+          "ci95": [
+            0.528,
+            0.6881
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9405940594059405,
+          "H_landing": 0.6480629358316238
+        },
+        "boundary_f1": {
+          "mean": 0.78088249613451,
+          "n": 143,
+          "ci95": [
+            0.7504341227798875,
+            0.8079158975869792
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.420743872235705,
+          "n": 143
+        },
+        "circularity": {
+          "mean": 0.9293286449734756,
+          "n": 104
+        },
+        "centre_err_px": {
+          "mean": 1.938244591126059,
+          "n": 104
+        },
+        "radius_rel_err": {
+          "mean": -0.004912374347168259,
+          "n": 104,
+          "ci95": [
+            -0.01371811552402695,
+            0.0033189467916064433
+          ]
+        }
+      },
+      "onnx_sha256": "3632dab88a182cee3975aebb2ee5b6c8a4320216b2c93b9c0ef9b04e95e1f008",
+      "checkpoint_sha256": "d6f174d5f8cbefcc18d0f5d12d5bea87e7077f46911e9898633a44bc36a7a1f7",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e4_mask_ratio2",
+      "seed": 1,
+      "epochs_observed": 150,
+      "mask_ap50": 0.8283,
+      "mask_ap50_95": 0.6539,
+      "boundary_f1": 0.8095672804078198,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.8283,
+          "ci95": [
+            0.7627,
+            0.9075
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6539,
+          "ci95": [
+            0.5945,
+            0.728
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9503082383710069,
+          "H_landing": 0.7062655960718024
+        },
+        "boundary_f1": {
+          "mean": 0.8095672804078198,
+          "n": 148,
+          "ci95": [
+            0.7841471166082353,
+            0.834414391822158
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 7.129085940283698,
+          "n": 148
+        },
+        "circularity": {
+          "mean": 0.9243277923964096,
+          "n": 105
+        },
+        "centre_err_px": {
+          "mean": 1.792460464277981,
+          "n": 105
+        },
+        "radius_rel_err": {
+          "mean": -0.0014933515206007465,
+          "n": 105,
+          "ci95": [
+            -0.009147181446275137,
+            0.005961865374313827
+          ]
+        }
+      },
+      "onnx_sha256": "3542b532204af824b0e273fd8abf097b1f5c5bd1f623c0a5e68ec28ed0089c82",
+      "checkpoint_sha256": "8fe1602b9c9721d9f69afef6dfbef2b7f4a4cf5b1751951284bea71fd3619d22",
+      "training_args_verified": true
+    },
+    {
+      "experiment": "e4_mask_ratio2",
+      "seed": 2,
+      "epochs_observed": 100,
+      "mask_ap50": 0.8336,
+      "mask_ap50_95": 0.6554,
+      "boundary_f1": 0.7961343215405077,
+      "eval": {
+        "weights": "best.onnx",
+        "subset": "test",
+        "conf": 0.25,
+        "images": 54,
+        "instances": 169,
+        "mask_ap50": {
+          "value": 0.8336,
+          "ci95": [
+            0.7632,
+            0.9176
+          ]
+        },
+        "mask_ap50_95": {
+          "value": 0.6554,
+          "ci95": [
+            0.5936,
+            0.7314
+          ]
+        },
+        "per_class_ap50": {
+          "circle": 0.9303158887317303,
+          "H_landing": 0.7369117559535324
+        },
+        "boundary_f1": {
+          "mean": 0.7961343215405077,
+          "n": 149,
+          "ci95": [
+            0.7696803729033678,
+            0.8224375560479926
+          ]
+        },
+        "hausdorff95_px": {
+          "mean": 8.559857848506645,
+          "n": 149
+        },
+        "circularity": {
+          "mean": 0.9264749381019738,
+          "n": 103
+        },
+        "centre_err_px": {
+          "mean": 1.8195894288725647,
+          "n": 103
+        },
+        "radius_rel_err": {
+          "mean": -0.01108975462561794,
+          "n": 103,
+          "ci95": [
+            -0.02043869086250364,
+            -0.002868965640965932
+          ]
+        }
+      },
+      "onnx_sha256": "32870290463ed5cfc831e0b647ddf07bddb23ac6b4b75d97ecdeac96a474bd9d",
+      "checkpoint_sha256": "908c91537ac35c16941f2491c0a292cd0358857c5bf3e9a750a1a504b1e70ef2",
+      "training_args_verified": true
+    }
+  ],
+  "aggregates": {
+    "e2_baseline": {
+      "mask_ap50": {
+        "mean": 0.7685,
+        "sample_sd": 0.011941105476462396
+      },
+      "mask_ap50_95": {
+        "mean": 0.5933666666666667,
+        "sample_sd": 0.048818985377958604
+      },
+      "boundary_f1": {
+        "mean": 0.798867434136165,
+        "sample_sd": 0.03933104654012418
+      }
+    },
+    "e2_boundary": {
+      "mask_ap50": {
+        "mean": 0.7847000000000001,
+        "sample_sd": 0.004161730409336952
+      },
+      "mask_ap50_95": {
+        "mean": 0.6329,
+        "sample_sd": 0.007907591289387682
+      },
+      "boundary_f1": {
+        "mean": 0.8295440574021525,
+        "sample_sd": 0.007291462186043319
+      }
+    },
+    "e2_dice": {
+      "mask_ap50": {
+        "mean": 0.8035,
+        "sample_sd": 0.021944703233354516
+      },
+      "mask_ap50_95": {
+        "mean": 0.6325,
+        "sample_sd": 0.0029444863728670875
+      },
+      "boundary_f1": {
+        "mean": 0.8164177003179857,
+        "sample_sd": 0.004914334022271916
+      }
+    },
+    "e2_both": {
+      "mask_ap50": {
+        "mean": 0.7617333333333334,
+        "sample_sd": 0.04524404196502933
+      },
+      "mask_ap50_95": {
+        "mean": 0.6114666666666666,
+        "sample_sd": 0.0493223411177261
+      },
+      "boundary_f1": {
+        "mean": 0.8251491948140501,
+        "sample_sd": 0.027570728409291048
+      }
+    },
+    "e3_yolo11s": {
+      "mask_ap50": {
+        "mean": 0.7967000000000001,
+        "sample_sd": 0.024204958169763494
+      },
+      "mask_ap50_95": {
+        "mean": 0.6363,
+        "sample_sd": 0.028213294738473935
+      },
+      "boundary_f1": {
+        "mean": 0.8391070818066658,
+        "sample_sd": 0.006512745477253845
+      }
+    },
+    "e3_yolov8n": {
+      "mask_ap50": {
+        "mean": 0.7797,
+        "sample_sd": 0.03743314039724688
+      },
+      "mask_ap50_95": {
+        "mean": 0.633,
+        "sample_sd": 0.024811892309938837
+      },
+      "boundary_f1": {
+        "mean": 0.8474245882283779,
+        "sample_sd": 0.010355101454715328
+      }
+    },
+    "e4_mask_ratio2": {
+      "mask_ap50": {
+        "mean": 0.8187333333333333,
+        "sample_sd": 0.021325180733896106
+      },
+      "mask_ap50_95": {
+        "mean": 0.6363666666666666,
+        "sample_sd": 0.031676542319725075
+      },
+      "boundary_f1": {
+        "mean": 0.7955280326942792,
+        "sample_sd": 0.014351999924239684
+      }
+    }
+  },
+  "limitations": [
+    "54 frozen TEST frames with169 instances; no semicircle TEST instances.",
+    "Three training seeds per configuration; seed standard deviation is not a confidence interval or proof of significance.",
+    "E4 training mask_ratio comparison only; quantization/calibration/actual edge acceptance remain open.",
+    "Archive retains stale input job.json from one-epoch smoke; completed study is described by protocol.json, study-status.json, seven summary.csv files and per-seed args/evaluation."
+  ],
+  "member_count": 529,
+  "crc": "All529 members read fully; CRC checks passed",
+  "stages": [
+    {
+      "stage": "gpu-preflight",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import torch; assert torch.cuda.is_available(), 'GPU required'; print(torch.__version__,torch.cuda.get_device_name(0),torch.cuda.device_count())"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 11.841
+    },
+    {
+      "stage": "install",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "ultralytics==8.4.187",
+        "onnx==1.23.2",
+        "onnxruntime==1.31.0",
+        "onnxslim==0.1.98",
+        "/kaggle/working/uav-studies-20261104/wheels/uav_core-0.1.0-py3-none-any.whl",
+        "/kaggle/working/uav-studies-20261104/wheels/uav_edge-0.1.0-py3-none-any.whl",
+        "/kaggle/working/uav-studies-20261104/wheels/uav_ml-0.1.0-py3-none-any.whl"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 7.535
+    },
+    {
+      "stage": "versions",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 1.017
+    },
+    {
+      "stage": "train-e2_baseline",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e2_baseline.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 822.415
+    },
+    {
+      "stage": "train-e2_boundary",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e2_boundary.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 985.026
+    },
+    {
+      "stage": "train-e2_dice",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e2_dice.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 977.087
+    },
+    {
+      "stage": "train-e2_both",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e2_both.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 867.944
+    },
+    {
+      "stage": "train-e3_yolo11s",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e3_yolo11s.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 1683.6
+    },
+    {
+      "stage": "train-e3_yolov8n",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e3_yolov8n.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 1098.044
+    },
+    {
+      "stage": "train-e4_mask_ratio2",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "uav_ml.train",
+        "configs/e4_mask_ratio2.yaml",
+        "--dataset",
+        "dataset",
+        "--split",
+        "split.json",
+        "--runs",
+        "runs"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "elapsed_s": 2362.753
+    }
+  ],
+  "started_utc": "2026-11-04T01:06:24.981707+00:00",
+  "finished_utc": "2026-11-04T03:38:22.271273+00:00",
+  "verified_run_count": 21,
+  "artifact_hashes": {
+    "gpu-preflight.log": "c868a13950cc65f4dc55ebc07a7cb65ba28cd61407ba031cf05afea8189a9dcb",
+    "initialization-hashes.json": "8c4eb3f4bd273994b6118c513c4f4c6b5958f6a0c7b649db5c531051b796fb1c",
+    "install.log": "c3f7af72ff9f87ee44d355ec01a0b977a53ea23d10431c80e6200c62f5e30355",
+    "job.json": "9f6f990deef484ec5eedc411238a69ff4faf7efb7a301a802dcd7789fe85a3e9",
+    "protocol.json": "cd2dd5c6e6ba3445961423e1ad5fd06dec03f0b609682b8ffb82f7a0e0c09e4f",
+    "runs/e2_baseline/seed0/args.yaml": "d1e9d7fc0d3eeb08ad08ec2ed5da38d9711d77c9b64ef4456f5c97d105214714",
+    "runs/e2_baseline/seed0/eval_test.json": "54c107fcf2441e7c36976334eb4d7e1011e5bcb5a3f28fbdd6d4829dc9354196",
+    "runs/e2_baseline/seed0/weights/best.onnx": "615c340dc34287848fce780ad6c873cca93689e064c947fe3f261e330de7f1f7",
+    "runs/e2_baseline/seed0/weights/best.pt": "3b0d947e9e38efcde161b68069ae995b8259ba0a5920f1fd2db92a7c4a4ed2ce",
+    "runs/e2_baseline/seed1/args.yaml": "b1782b53bb84362d66e795d9197349112c2c3ab6a5f9ed78b0b3b71732d32c7b",
+    "runs/e2_baseline/seed1/eval_test.json": "925f477ec2db02fd067ca697fed0b9744a9cb956e882db30408997870384fb33",
+    "runs/e2_baseline/seed1/weights/best.onnx": "62dd20f2e9bccea34492ff1ad7a51058efea06b9837c6724978e2d74f2b063be",
+    "runs/e2_baseline/seed1/weights/best.pt": "846501b458f6d2ff0c5eca445167fa53997fdd2742c01a08cc12ff6995b4e207",
+    "runs/e2_baseline/seed2/args.yaml": "dfd52f3346ca4c3029f9cd350e0ed5c7e714d928da886917351e282ce67c8af1",
+    "runs/e2_baseline/seed2/eval_test.json": "e104f3b5fdb066090f749ab069d42faa97b86745f7c42d421ca97aafc08cc3d1",
+    "runs/e2_baseline/seed2/weights/best.onnx": "538c00f726821f2d2485a35477ad725caa2c8a7eded5387a7f5a13e7e4dbecb4",
+    "runs/e2_baseline/seed2/weights/best.pt": "ad13369a63941818b961a87fce14e513e318f1bede43ad82296e3b9ccdc88f64",
+    "runs/e2_baseline/summary.csv": "47a82aa956a56f2a7ca2f07b1232007dfa4521c7981bea7695bad0fa843a7dbe",
+    "runs/e2_both/seed0/args.yaml": "dbefcbbbc0acb49dbbb8a922697a395fb7eb1160edd66718a900cb46eea6000e",
+    "runs/e2_both/seed0/auxiliary_loss.json": "08cfa8081bc6c8029013784e74e7569ca94954adf4287bb18be6c95dd580bb51",
+    "runs/e2_both/seed0/eval_test.json": "8a102c8c847cb4c4d1ce55f63c18e211d52dcf6dbc9129a7ea55b90839102239",
+    "runs/e2_both/seed0/weights/best.onnx": "ea4346b94fa2e4eb74b4b29bd27f2dc6c171e322fc9d0eaa99a15517331418dc",
+    "runs/e2_both/seed0/weights/best.pt": "1583a87e749e4938390c51354bf3b6a71ccf7ab2343907267446b332336ded24",
+    "runs/e2_both/seed1/args.yaml": "1b8171f8fc84c428b3b5010ab6bbcea7c6849538141154ac8f23b90930ae58bf",
+    "runs/e2_both/seed1/auxiliary_loss.json": "8653df71b129ddd7cd72653e3f9c4f759b5c3c4cf027419001dd4e4aaac81204",
+    "runs/e2_both/seed1/eval_test.json": "69ef1f00c500fc06e9a4b1becd6257bd3871723bdd05cd4b69257e15efdbb80e",
+    "runs/e2_both/seed1/weights/best.onnx": "2428d1a02a491b866dacaf4917941e7e2c27555e868e5787b2a08132b9f60e5d",
+    "runs/e2_both/seed1/weights/best.pt": "345ae85e723efa85751c108dec12a6f6fcf8db6615b1c15823edd512a2aa1b02",
+    "runs/e2_both/seed2/args.yaml": "8f13390c9a44156c2f0c8827b6b9898f602fa6d7a9ede15d23c1c4391b602dc8",
+    "runs/e2_both/seed2/auxiliary_loss.json": "27f0b515b53330472f981f202f6568d772adeaa36490299d44d964126774a38f",
+    "runs/e2_both/seed2/eval_test.json": "859d1c51918f4c48ae75b5045984321f72198e8aeaca6c9a84869ef03036b255",
+    "runs/e2_both/seed2/weights/best.onnx": "46ad34633b7073f8a1d13759096b325403bc8d880f2f74151fbc8ecbf223673d",
+    "runs/e2_both/seed2/weights/best.pt": "932bde1b1c9c635b7f9548e2fe1f44c6164289db5ac1f54304baa880905ffe4c",
+    "runs/e2_both/summary.csv": "7d45f201314d6946d6373b4d116d38ccbee79e2551b683a31100d1b814347321",
+    "runs/e2_boundary/seed0/args.yaml": "42a833afc307c77e1f49900a2d27548ead5cd33d806ccf5c08438b86c3a86f8c",
+    "runs/e2_boundary/seed0/auxiliary_loss.json": "87c8a1207aefd4b19b739c3519ad4075bc8df0cab2812f3d7bd3f26d43f4c7ff",
+    "runs/e2_boundary/seed0/eval_test.json": "2621b616bcd1c50171078b95bc4712cee3bb0d9008281b1e3ea5a299b52a74d5",
+    "runs/e2_boundary/seed0/weights/best.onnx": "128e007cf6417f1deb06704b2ede48549401d16acbb0c5d80a37bec5cf525c08",
+    "runs/e2_boundary/seed0/weights/best.pt": "2492b1984e99b70591382e457e1052c03d07f65f21f74e1c22ed41378c467a68",
+    "runs/e2_boundary/seed1/args.yaml": "c55e523492bcc27d494fe391199a50b3d5fac93946dd45af2d7d34203ae32792",
+    "runs/e2_boundary/seed1/auxiliary_loss.json": "a522600eda79fcdb15faa56fb5c470b6a977c4830b381c13b241446bf0467a0e",
+    "runs/e2_boundary/seed1/eval_test.json": "62dfcdcb83e81d1cb3b0fc6280ed3fc58b0df9e5568a2fc9a6e018cfaace437f",
+    "runs/e2_boundary/seed1/weights/best.onnx": "297511e58f613a4c880d63b04ddb01692f5ad7846422edfd87928847771867df",
+    "runs/e2_boundary/seed1/weights/best.pt": "a5a56596332582d8eb8691d3ff1bd34ebd2eab7556cceb12d991c23be0acb83b",
+    "runs/e2_boundary/seed2/args.yaml": "374a661a6be41175f1c51de05c3c89736c97d3af62b45feee95a3a249fb45d0f",
+    "runs/e2_boundary/seed2/auxiliary_loss.json": "2d8f3ad3fb3b0185fd468b0346320a65ce27d89ea3ee8e2bb22e7af9e931c8f9",
+    "runs/e2_boundary/seed2/eval_test.json": "f9428b379ddf6ee9c284bedef6cc36677996147c94d09ef38f3847e3aec6025c",
+    "runs/e2_boundary/seed2/weights/best.onnx": "fc38d9439db8a291c4de746a42a1c0c0621c7d089b271e7a7225fdc36916ce37",
+    "runs/e2_boundary/seed2/weights/best.pt": "f76ef76f9d492c7186d2482e1205b05d3b10058049eb8115c38ca6c66eeddaf6",
+    "runs/e2_boundary/summary.csv": "44e6d300ba5890dc5c71a1d55e493a6cd7f0fd14ced46018bf8b446d0ca90071",
+    "runs/e2_dice/seed0/args.yaml": "a42354463af12538877af2a18a17620f79ebaccde084a25388e190efd5dc73af",
+    "runs/e2_dice/seed0/auxiliary_loss.json": "bed2c203a6b7599992b1734ff211ca5394e23f1c9cc38f97d1a0207108f6e333",
+    "runs/e2_dice/seed0/eval_test.json": "c9b0c64aecf934aef5f66bfabdbf7d27e68a3b925926545ea59c031ecb06913f",
+    "runs/e2_dice/seed0/weights/best.onnx": "5c2ddd5af842d5b4bff1b158ceda80b509a5352c36ecebaec484ff757d312f70",
+    "runs/e2_dice/seed0/weights/best.pt": "1f384e0e18f5c188930050521d796c6b9e999405f2af5807f49373c31f6093cf",
+    "runs/e2_dice/seed1/args.yaml": "cf72ce10a303c46c9ddd439fdd7019597a64b73fbd68522febbe717ee91544f2",
+    "runs/e2_dice/seed1/auxiliary_loss.json": "715c3f9c167e4a3ca6c28a5d46ecc686b20ab39c8fc208f7c3e93baae66eb726",
+    "runs/e2_dice/seed1/eval_test.json": "0e1b498efe1b035e946b549efd1cc0186db5b21b8eac2cc1d6e27059e731e91b",
+    "runs/e2_dice/seed1/weights/best.onnx": "937f8a48592cbd94fc629882ea512c125fa3b8524b58e7f5ef179056f0603bdc",
+    "runs/e2_dice/seed1/weights/best.pt": "e029f53b18d3fc59ed908410d4da894f8f8c445d881cea5afe506ac6c8c5a807",
+    "runs/e2_dice/seed2/args.yaml": "f23772e71b0d33f1cc7ef38cb7738e7e495b7a3b8326b4359250205efce4d4f1",
+    "runs/e2_dice/seed2/auxiliary_loss.json": "df241ff3af4b27d29376083f7d50cc7319842d2fe14cb814d6011ee5607a3e17",
+    "runs/e2_dice/seed2/eval_test.json": "2bc87a46674e92f6d39a2e8dedbe78449ba1e9d1570864e463b06473dceb9a57",
+    "runs/e2_dice/seed2/weights/best.onnx": "c8e9164833f80b9087798ba2047328189d2bb1de1423be05287cf67051c36502",
+    "runs/e2_dice/seed2/weights/best.pt": "95fd2e13c253dd2925d3cfc24f44d2fdda635ea8e65e09ffc372e108672913be",
+    "runs/e2_dice/summary.csv": "089ac6e54caaebbbb13f25bd41f35399991ec352edb5a8e733581dedda678bce",
+    "runs/e3_yolo11s/seed0/args.yaml": "31e2950cec9297c23eb4b6451baebdfd8bfcc81f6a015f98ebe2141e58d3dde5",
+    "runs/e3_yolo11s/seed0/eval_test.json": "eabfddfdda7d76f5e80d7d19469cec1eefc1a4cb908caf174675ca006510a7b3",
+    "runs/e3_yolo11s/seed0/weights/best.onnx": "100e1a7b682218f5399251fa03f749ca1eac7250202b6f00976617d884f51972",
+    "runs/e3_yolo11s/seed0/weights/best.pt": "12e9b84bd6861ea7e805ef0ec1b4ec20ea09e90c0f8261f88115718f1b330cde",
+    "runs/e3_yolo11s/seed1/args.yaml": "ca05f55caad0a8e8eab1dd3354fc5b10481fa8d50566fe9f2f967568aa472817",
+    "runs/e3_yolo11s/seed1/eval_test.json": "e018feaa44e41094246fe4f4aa47376f53ebfa4418a6cb18f93f6bc7e4e73d15",
+    "runs/e3_yolo11s/seed1/weights/best.onnx": "38a3dacbf2bc430507793e1e6bbb3a6685b3d468c4ab48c86526ec93157fd8a8",
+    "runs/e3_yolo11s/seed1/weights/best.pt": "6f49506fb7ba34e7b691a515763fc0cdde8b274c24713ed9fd2c642e5940b1e7",
+    "runs/e3_yolo11s/seed2/args.yaml": "2cdc2b7424a61498fca0a36f5ffaa6a75548bff32a476e8e8cb758ea59b2c467",
+    "runs/e3_yolo11s/seed2/eval_test.json": "4d58193a7b396de9bf6e688d06685ee084311da67d5917e917b6797d8cd6a9e7",
+    "runs/e3_yolo11s/seed2/weights/best.onnx": "12f2b3cf5f6b5f2e42537b53640c56294652aa882e24a259292f99859fd1c430",
+    "runs/e3_yolo11s/seed2/weights/best.pt": "bafda2fc61c57a67c6378d5f9cf41eb7fb4377989f92e24896ce5c4eaace372f",
+    "runs/e3_yolo11s/summary.csv": "3aa1329bba8f3de2a79eae9fb6d5387de62ce2735068fcd2e78dec17576f183c",
+    "runs/e3_yolov8n/seed0/args.yaml": "26c7a4ffbb6e349cb6564d893417bf3001b7181fe9361662a9497e734a1a11b8",
+    "runs/e3_yolov8n/seed0/eval_test.json": "4c7d8bf6fe55d717b1fe51cffc3000dc8b872b7cced33e302d3609c592223a84",
+    "runs/e3_yolov8n/seed0/weights/best.onnx": "e9a8b9eb2ccc273ee57e46a9a3e64582233e91f4a949be7c6a3f3558f0bd9cf7",
+    "runs/e3_yolov8n/seed0/weights/best.pt": "605d409aebd61c83ab1a7bfd51720cff91de9ab12ec9bfbe880d15dc00805c86",
+    "runs/e3_yolov8n/seed1/args.yaml": "23a299b2363de9a3d9bf1f258f2e5e0f9f00d251a14360fffd9e588cfaf60940",
+    "runs/e3_yolov8n/seed1/eval_test.json": "61c2e378efaf30f3911b1349e3248ffd76c164e6c5668721fd72bec1a294649d",
+    "runs/e3_yolov8n/seed1/weights/best.onnx": "4c7ebbb3cb2727efa593dc08ff11f995717a7c797521cc98381f4f4af4f47155",
+    "runs/e3_yolov8n/seed1/weights/best.pt": "4a49903d3882a18584c72e6eefbba426b5f9d1d127981b34abe13207eabb4e89",
+    "runs/e3_yolov8n/seed2/args.yaml": "8de4079a64d8af6c5e2f41da51313e8fc0bdc0a23f9f2d8f2f7319deea474c19",
+    "runs/e3_yolov8n/seed2/eval_test.json": "b1c623e1dfa23944326fd80c627c9341e2c5804831f3f655897c3ae532f9ba83",
+    "runs/e3_yolov8n/seed2/weights/best.onnx": "6d6718614d22ce4d71e23ee60b8affbbb5800835c9aed642c95ff11cced3b2e0",
+    "runs/e3_yolov8n/seed2/weights/best.pt": "a4f94ebba7b8eaac6f0a4fae94f74774b42e5eb95a7a1cce8753762682e42f09",
+    "runs/e3_yolov8n/summary.csv": "cdb433cbb697db4548c5123e74cedf558e6b3e160b82a8bc33630db4f4c5b4f5",
+    "runs/e4_mask_ratio2/seed0/args.yaml": "f7f6ab5f14450fef728e2e1e455391b148cf03ff2d1f650f761a426513db5ee6",
+    "runs/e4_mask_ratio2/seed0/eval_test.json": "c5ddd992f3e6e09d88f74c139f39fe609dcf1889b5c7ce183788e2769741225e",
+    "runs/e4_mask_ratio2/seed0/weights/best.onnx": "3632dab88a182cee3975aebb2ee5b6c8a4320216b2c93b9c0ef9b04e95e1f008",
+    "runs/e4_mask_ratio2/seed0/weights/best.pt": "d6f174d5f8cbefcc18d0f5d12d5bea87e7077f46911e9898633a44bc36a7a1f7",
+    "runs/e4_mask_ratio2/seed1/args.yaml": "922361cfb555910bc65cebed5f4dccaa1f59b9bba644bfd288075eb593212050",
+    "runs/e4_mask_ratio2/seed1/eval_test.json": "68dd05d26964b9f50c240907764266704e1d9d01366059c50532de6cdf79180a",
+    "runs/e4_mask_ratio2/seed1/weights/best.onnx": "3542b532204af824b0e273fd8abf097b1f5c5bd1f623c0a5e68ec28ed0089c82",
+    "runs/e4_mask_ratio2/seed1/weights/best.pt": "8fe1602b9c9721d9f69afef6dfbef2b7f4a4cf5b1751951284bea71fd3619d22",
+    "runs/e4_mask_ratio2/seed2/args.yaml": "440bc90766a92d5ef942bcff458dca99bca072f8ec42abe27f3efcaec73b98d5",
+    "runs/e4_mask_ratio2/seed2/eval_test.json": "5dbb11cf49957ffc1e1dc9e15ab23d9dbc473fca0f5f63bff6ef238b973678b7",
+    "runs/e4_mask_ratio2/seed2/weights/best.onnx": "32870290463ed5cfc831e0b647ddf07bddb23ac6b4b75d97ecdeac96a474bd9d",
+    "runs/e4_mask_ratio2/seed2/weights/best.pt": "908c91537ac35c16941f2491c0a292cd0358857c5bf3e9a750a1a504b1e70ef2",
+    "runs/e4_mask_ratio2/summary.csv": "3f921802cb855006ee90723bef3da8a9ef8b4274894ff11b661254ce8a2d9e93",
+    "split.json": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395",
+    "stage-results.json": "1608c1761bf2999ff1560e0a37416e11285503d5825df1e52570f06363b8991a",
+    "study-status.json": "ae1145f4e8293461e6e91938d463d7c8bf5c8af4a0943f0604e23e5335432643",
+    "train-e2_baseline.log": "4a5132510b6b41adf3af154d79c49ad9a3ae2c9769e030300b481e8293b50348",
+    "train-e2_both.log": "1bcdb7114576771d8dcc8de702a7e9790af8902c73788d94ba128c8f637f3cc1",
+    "train-e2_boundary.log": "e01963d79b7832ba12c1bdd960ace571897ed5b147a6d5f473a6b81ccad61509",
+    "train-e2_dice.log": "de639937fe33449362afe9eb76108bb57b322b79743bd7f6977fc30fc72057a9",
+    "train-e3_yolo11s.log": "249c97e00a68f8ba9f3bfe9c828fe301721569594fb7f15eb9a99d1c8531d39f",
+    "train-e3_yolov8n.log": "61f1791ee04b2dc63fc448b7d78677087641c335506187d5239abe19d0223f66",
+    "train-e4_mask_ratio2.log": "0a51c5d0ba3be4b6ad181f1844d44d19d790afdf33b59efd87566e9cd33b7956",
+    "verified-inputs.json": "90b3c3bb6b08efc29e24b8fbcfb5e224604f481286d1751b9d529e64175ec94a",
+    "versions.log": "aa77c85d45adf685889694ce172b263a0a30bfeec429a7f4fe28419b585b3c4d"
+  },
+  "audit_artifacts": "output/resume-20261106/{kaggle-study-audit.json,kaggle-study/}",
+  "frozen_split_sha256": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395",
+  "training_counts": {
+    "real": 178,
+    "synthetic": 0,
+    "gazebo": 0,
+    "val": 30,
+    "test": 54
+  },
+  "audit_notes": [
+    "A redundant browser download was cancelled after the existing4 November archive was found; original archive retained in place.",
+    "Actual args.yaml hyperparameters checked against declared config for all21 seeds; device serializes integer0 as string0.",
+    "Nine auxiliary-loss activity records verified; applied_calls9464-21040.",
+    "Resolved configs and input wheels are omitted by the original archive packer; declarations, per-seed args, verified-input hashes, install/versions logs and runner are retained."
+  ]
+}

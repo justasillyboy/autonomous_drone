@@ -1,0 +1,287 @@
+{
+  "verified_on": "2026-11-07T11:46:31.941936+00:00",
+  "source_archive": "uav-studies-20261104-results.zip",
+  "source_archive_sha256": "e540f13744e30cdbe81e69ee85630ac8aa5824c65a2aa3b83787b1550e40047e",
+  "scope": "Static inspection of6 saved Kaggle ONNX exports. No local training,inference,checkpoint deserialization,HEF compilation or NPU benchmark.",
+  "signature_definition": "Graph node topology,attributes,opsets,input/output tensor shapes/types and initializer names/types/shapes; excludes learned initializer data and file metadata.",
+  "rows": [
+    {
+      "experiment": "e2_baseline",
+      "seed": 0,
+      "archive_member": "runs/e2_baseline/seed0/weights/best.onnx",
+      "onnx_sha256": "615c340dc34287848fce780ad6c873cca93689e064c947fe3f261e330de7f1f7",
+      "file_bytes": 11687812,
+      "nodes": 355,
+      "initializers": 223,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "elem_type": 1,
+          "bytes": 4915200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            39,
+            8400
+          ],
+          "elem_type": 1,
+          "bytes": 1310400
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ],
+          "elem_type": 1,
+          "bytes": 3276800
+        }
+      ],
+      "normalized_structure_sha256": "a62298e75501a0928ef28029dd55ee061c492f99acb3b04c62ac3b31b5dcef47"
+    },
+    {
+      "experiment": "e2_baseline",
+      "seed": 1,
+      "archive_member": "runs/e2_baseline/seed1/weights/best.onnx",
+      "onnx_sha256": "62dd20f2e9bccea34492ff1ad7a51058efea06b9837c6724978e2d74f2b063be",
+      "file_bytes": 11687812,
+      "nodes": 355,
+      "initializers": 223,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "elem_type": 1,
+          "bytes": 4915200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            39,
+            8400
+          ],
+          "elem_type": 1,
+          "bytes": 1310400
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ],
+          "elem_type": 1,
+          "bytes": 3276800
+        }
+      ],
+      "normalized_structure_sha256": "a62298e75501a0928ef28029dd55ee061c492f99acb3b04c62ac3b31b5dcef47"
+    },
+    {
+      "experiment": "e2_baseline",
+      "seed": 2,
+      "archive_member": "runs/e2_baseline/seed2/weights/best.onnx",
+      "onnx_sha256": "538c00f726821f2d2485a35477ad725caa2c8a7eded5387a7f5a13e7e4dbecb4",
+      "file_bytes": 11687812,
+      "nodes": 355,
+      "initializers": 223,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "elem_type": 1,
+          "bytes": 4915200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            39,
+            8400
+          ],
+          "elem_type": 1,
+          "bytes": 1310400
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ],
+          "elem_type": 1,
+          "bytes": 3276800
+        }
+      ],
+      "normalized_structure_sha256": "a62298e75501a0928ef28029dd55ee061c492f99acb3b04c62ac3b31b5dcef47"
+    },
+    {
+      "experiment": "e4_mask_ratio2",
+      "seed": 0,
+      "archive_member": "runs/e4_mask_ratio2/seed0/weights/best.onnx",
+      "onnx_sha256": "3632dab88a182cee3975aebb2ee5b6c8a4320216b2c93b9c0ef9b04e95e1f008",
+      "file_bytes": 11687815,
+      "nodes": 355,
+      "initializers": 223,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "elem_type": 1,
+          "bytes": 4915200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            39,
+            8400
+          ],
+          "elem_type": 1,
+          "bytes": 1310400
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ],
+          "elem_type": 1,
+          "bytes": 3276800
+        }
+      ],
+      "normalized_structure_sha256": "a62298e75501a0928ef28029dd55ee061c492f99acb3b04c62ac3b31b5dcef47"
+    },
+    {
+      "experiment": "e4_mask_ratio2",
+      "seed": 1,
+      "archive_member": "runs/e4_mask_ratio2/seed1/weights/best.onnx",
+      "onnx_sha256": "3542b532204af824b0e273fd8abf097b1f5c5bd1f623c0a5e68ec28ed0089c82",
+      "file_bytes": 11687815,
+      "nodes": 355,
+      "initializers": 223,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "elem_type": 1,
+          "bytes": 4915200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            39,
+            8400
+          ],
+          "elem_type": 1,
+          "bytes": 1310400
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ],
+          "elem_type": 1,
+          "bytes": 3276800
+        }
+      ],
+      "normalized_structure_sha256": "a62298e75501a0928ef28029dd55ee061c492f99acb3b04c62ac3b31b5dcef47"
+    },
+    {
+      "experiment": "e4_mask_ratio2",
+      "seed": 2,
+      "archive_member": "runs/e4_mask_ratio2/seed2/weights/best.onnx",
+      "onnx_sha256": "32870290463ed5cfc831e0b647ddf07bddb23ac6b4b75d97ecdeac96a474bd9d",
+      "file_bytes": 11687815,
+      "nodes": 355,
+      "initializers": 223,
+      "inputs": [
+        {
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ],
+          "elem_type": 1,
+          "bytes": 4915200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            39,
+            8400
+          ],
+          "elem_type": 1,
+          "bytes": 1310400
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ],
+          "elem_type": 1,
+          "bytes": 3276800
+        }
+      ],
+      "normalized_structure_sha256": "a62298e75501a0928ef28029dd55ee061c492f99acb3b04c62ac3b31b5dcef47"
+    }
+  ],
+  "all_six_structure_signatures_equal": true,
+  "conclusion": "Training mask_ratio2 does not change the exported prototype resolution or float32 output tensor payload in these audited artifacts. Accuracy differences are training outcomes; reduced edge bandwidth is not established. Actual HEF/vstream precision,calibration and Pi measurements remain open."
+}

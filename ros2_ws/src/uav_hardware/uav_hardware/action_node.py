@@ -10,6 +10,7 @@ from mavros_msgs.srv import CommandLong, CommandTOL, SetMode
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
+from uav_core.config import MissionConfig, load_mission_config
 from uav_core.messages import command_from_msg
 from uav_interfaces.msg import FlightCommand
 
@@ -24,13 +25,15 @@ TICK_S = 0.05
 class ActionNode(Node):
     def __init__(self) -> None:
         super().__init__("action_node")
+        config_yaml = self.declare_parameter("config_yaml", "").value
+        cfg = load_mission_config(config_yaml) if config_yaml else MissionConfig()
         self.channel = int(self.declare_parameter("servo_channel", 9).value)
         self.gate = ActionGate(
             require_guided=bool(self.declare_parameter("require_guided", True).value),
             drop_pwm=int(self.declare_parameter("servo_pwm_drop", 1900).value),
             idle_pwm=int(self.declare_parameter("servo_pwm_idle", 1100).value),
             pulse_s=float(self.declare_parameter("servo_pulse_s", 0.5).value),
-            takeoff_alt_m=float(self.declare_parameter("takeoff_alt_m", 3.3).value),
+            takeoff_alt_m=cfg.control.takeoff_alt_m,
         )
         self.pub = self.create_publisher(PositionTarget, "/mavros/setpoint_raw/local", 10)
         self.cmd_client = self.create_client(CommandLong, "/mavros/cmd/command")
@@ -59,7 +62,7 @@ class ActionNode(Node):
     def on_command(self, msg: FlightCommand) -> None:
         cmd = command_from_msg(msg)
         act = self.gate.on_command(cmd, self._now_s())
-        if act.setpoint is None:
+        if not self.gate.accepts_commands():
             self.get_logger().warn(
                 f"FC mode {self.gate.mode!r} is not GUIDED: setpoint and drop suppressed",
                 throttle_duration_sec=2.0,
@@ -69,9 +72,10 @@ class ActionNode(Node):
             self.call(
                 self.takeoff_client, CommandTOL.Request(altitude=act.takeoff_alt_m), "takeoff"
             )
-        out = fill_position_target(PositionTarget(), act.setpoint)
-        out.header.stamp = self.get_clock().now().to_msg()
-        self.pub.publish(out)
+        if act.setpoint is not None:
+            out = fill_position_target(PositionTarget(), act.setpoint)
+            out.header.stamp = self.get_clock().now().to_msg()
+            self.pub.publish(out)
         if act.servo_pwm is not None:
             self.set_servo(act.servo_pwm)
         if act.set_mode is not None:
@@ -101,8 +105,11 @@ class ActionNode(Node):
             self.get_logger().error(f"{what} call failed: {exc}")
             return
         ok = getattr(res, "success", getattr(res, "mode_sent", False))
-        log = self.get_logger().info if ok else self.get_logger().error
-        log(f"{what} {'accepted' if ok else 'rejected'} by the FC")
+        # rclpy requires a fixed severity at each logging call site.
+        if ok:
+            self.get_logger().info(f"{what} accepted by the FC")
+        else:
+            self.get_logger().error(f"{what} rejected by the FC")
 
 
 def main(args=None) -> None:

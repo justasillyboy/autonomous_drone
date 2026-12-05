@@ -35,6 +35,7 @@ from uav_sim.field import (
     Gate,
     Target,
 )
+from uav_sim.poses import pose_publisher_sdf
 from uav_sim.scenario import Scenario, make_scenario, sitl_param_file
 
 WORLD_NAME = "competition_field"
@@ -169,7 +170,9 @@ def build_world(s: Scenario, helipad_png: str = "helipad.png") -> ET.ElementTree
     sun = _sub(world, "light", type="directional", name="sun")
     _sub(sun, "cast_shadows", "true")
     _sub(sun, "pose", "0 0 20 0 0 0")
-    _sub(sun, "diffuse", " ".join([f"{s.sun_intensity:.2f}"] * 3) + " 1")
+    # SDF colour channels must stay in [0, 1]; light power has its own scale.
+    _sub(sun, "diffuse", "1 1 1 1")
+    _sub(sun, "intensity", f"{s.sun_intensity:.2f}")
     _sub(sun, "specular", "0.2 0.2 0.2 1")
     d = (-math.cos(el) * math.cos(az), -math.cos(el) * math.sin(az), -math.sin(el))
     _sub(sun, "direction", " ".join(f"{v:.3f}" for v in d))
@@ -223,6 +226,7 @@ def drone_model_sdf() -> str:
     return f"""<?xml version="1.0"?>
 <sdf version="1.9">
   <model name="{DRONE_MODEL}">
+    {pose_publisher_sdf()}
     <include merge="true"><uri>model://iris_with_ardupilot</uri></include>
     <link name="downcam_link">
       <pose relative_to="iris_with_standoffs::base_link">0 0 -0.05 0 1.5708 0</pose>

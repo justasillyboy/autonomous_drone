@@ -4,13 +4,16 @@
 set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
+# Keep launch-test topics/commands away from any concurrently running SITL container.
+export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-91}
 apt-get update -qq
 apt-get install -y -qq --no-install-recommends \
-    python3-pip python3-pytest ros-jazzy-mavros-msgs ros-jazzy-launch-testing-ros >/dev/null
+    python3-pip python3-pytest ros-jazzy-mavros-msgs ros-jazzy-launch-testing-ros \
+    ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor >/dev/null
 
-# uav_core and uav_edge are plain Python packages; install them next to ROS's Python 3.12,
-# keeping Debian's numpy 1.26 that the ROS extensions are compiled against.
-pip3 install -q --break-system-packages -c ros2_ws/constraints.txt ./uav_core ./edge
+# Include uav_ml's label reader for the native dataset round-trip tests; no training
+# framework is installed. Keep Debian's numpy 1.26 for ROS's compiled extensions.
+pip3 install -q --break-system-packages -c ros2_ws/constraints.txt ./uav_core ./edge ./ml
 
 # Build outside the source tree so the mounted repo stays clean.
 WS=/tmp/ros_ws
@@ -21,5 +24,8 @@ set +u
 source /opt/ros/jazzy/setup.bash
 set -u
 colcon build --event-handlers console_direct-
-colcon test --event-handlers console_direct- --return-code-on-test-failure
-colcon test-result --verbose
+TEST_STATUS=0
+colcon test --event-handlers console_direct- --return-code-on-test-failure || TEST_STATUS=$?
+# Always print the failing assertions before an ephemeral CI container is removed.
+colcon test-result --verbose || TEST_STATUS=$?
+exit "$TEST_STATUS"

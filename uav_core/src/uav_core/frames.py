@@ -72,3 +72,53 @@ def enu_quaternion_to_frd_euler_deg(
     pitch = math.asin(max(-1.0, min(1.0, 2.0 * (w * y - z * x))))
     yaw = math.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
     return math.degrees(roll), -math.degrees(pitch), wrap_deg(90.0 - math.degrees(yaw))
+
+
+def enu_pose_to_mission(
+    east_m: float,
+    north_m: float,
+    heading_deg: float,
+    home_east_m: float,
+    home_north_m: float,
+    home_heading_deg: float,
+) -> tuple[float, float, float]:
+    """FC ENU pose -> home-relative forward/right and clockwise relative heading."""
+    forward, right = rotate_inverse(
+        north_m - home_north_m, east_m - home_east_m, *cos_sin_deg(home_heading_deg)
+    )
+    return forward, right, wrap_deg(heading_deg - home_heading_deg)
+
+
+def body_frd_to_level(
+    vx: float, vy: float, vz: float, *, roll_deg: float, pitch_deg: float
+) -> tuple[float, float, float]:
+    """Body FRD -> level FRD at the same heading: Ry(pitch) Rx(roll)."""
+    cr, sr = cos_sin_deg(roll_deg)
+    cp, sp = cos_sin_deg(pitch_deg)
+    y, z = cr * vy - sr * vz, sr * vy + cr * vz
+    return cp * vx + sp * z, y, -sp * vx + cp * z
+
+
+def image_offset_to_level_frd(
+    dx: float, dy: float, altitude_m: float, f_px: float, *, roll_deg: float, pitch_deg: float
+) -> tuple[float, float] | None:
+    """Intersect a down-camera ray with the horizontal plane below it.
+
+    Camera right/down/optical axes are body right/back/down. Reject rays at or above
+    the horizon rather than turning them into plausible release positions.
+    """
+    if not all(math.isfinite(v) for v in (dx, dy, altitude_m, f_px, roll_deg, pitch_deg)):
+        return None
+    if altitude_m <= 0 or f_px <= 0:
+        return None
+    x, y, z = body_frd_to_level(-dy / f_px, dx / f_px, 1, roll_deg=roll_deg, pitch_deg=pitch_deg)
+    if z <= 1e-9:
+        return None
+    return x * altitude_m / z, y * altitude_m / z
+
+
+def level_frd_to_image_offset(
+    forward_m: float, right_m: float, altitude_m: float, f_px: float
+) -> tuple[float, float]:
+    """Level heading-frame ground point -> virtual down-camera pixel offsets."""
+    return right_m * f_px / altitude_m, -forward_m * f_px / altitude_m

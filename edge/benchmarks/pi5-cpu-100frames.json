@@ -1,0 +1,159 @@
+{
+  "weights": "yolo11s-seg_synth_export-2026-04-24.onnx",
+  "frames": 100,
+  "staged": true,
+  "latency_ms": {
+    "preprocess": {
+      "p50": 3.947,
+      "p95": 9.897,
+      "p99": 10.829,
+      "mean": 4.745
+    },
+    "inference": {
+      "p50": 593.264,
+      "p95": 737.096,
+      "p99": 770.17,
+      "mean": 599.968
+    },
+    "postprocess": {
+      "p50": 0.17,
+      "p95": 1.33,
+      "p99": 4.355,
+      "mean": 0.422
+    },
+    "detect": {
+      "p50": 0.005,
+      "p95": 0.011,
+      "p99": 0.019,
+      "mean": 0.006
+    },
+    "mission_step": {
+      "p50": 0.111,
+      "p95": 0.263,
+      "p99": 1.862,
+      "mean": 0.228
+    },
+    "total": {
+      "p50": 597.497,
+      "p95": 746.588,
+      "p99": 778.28,
+      "mean": 605.368
+    }
+  },
+  "fps": 1.65,
+  "cpu_percent": 229.6,
+  "soc": [
+    {
+      "t_s": 0.6,
+      "temp_c": 69.95,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 10.2,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 20.2,
+      "temp_c": 71.6,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 30.5,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 40.2,
+      "temp_c": 73.25,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 50.1,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 60.4,
+      "temp_c": 72.15,
+      "throttled": "0x0"
+    }
+  ],
+  "host": {
+    "machine": "aarch64",
+    "system": "Linux",
+    "python": "3.13.5",
+    "model": "Raspberry Pi 5 Model B Rev1.1",
+    "kernel": "6.18.50+rpt-rpi-2712"
+  },
+  "date": "2026-10-25",
+  "scope": "CPU benchmark stages only: letterbox, ONNX inference, decode/detect and mission step; excludes camera capture, undistortion, ROS/DDS and physical control. Not a Hailo or accuracy measurement.",
+  "source": {
+    "source": "frozen real-286 training images; latency inputs only",
+    "images": [
+      {
+        "name": "real_frame_0000_jpg.rf.J6SztXohHAsdrLCPlP0a.jpg",
+        "sha256": "505a8ffbd2dafaa5bb725cd9535cda4711bca0ef6c37e78d4539e2482eb7e47e"
+      },
+      {
+        "name": "real_frame_0015_jpg.rf.yrHmzyDoBuMXUk9Ink3m.jpg",
+        "sha256": "1cf576aba531dbb5a241ff53e41d656c617cbf11efbe309a9c2c323e0a903389"
+      },
+      {
+        "name": "real_frame_0016_jpg.rf.3KWrrPiK83Ct0YfiOSnC.jpg",
+        "sha256": "cb2183794ac4f6288cf5bc856468ec91838308e1590db7ac1b7b1f2fa9abc601"
+      },
+      {
+        "name": "real_frame_0017_jpg.rf.lGxkWM3ROmLByxbMuQSK.jpg",
+        "sha256": "40724c1651eb7e0baa7a9c96f3de7460cbde5f13700aedb76440ee479d500e02"
+      },
+      {
+        "name": "real_frame_0018_jpg.rf.IXW8oK6xccRBmFqb2ZVW.jpg",
+        "sha256": "36329ade465a3cde7db54a3e2abbd45ebace7e24c3d080f1a47c95dd200fa39e"
+      },
+      {
+        "name": "real_frame_0019_jpg.rf.fOy5kAZR0n9NSdxgV1mm.jpg",
+        "sha256": "dcae794c474a3d766157b95e13c916823510da3742ebe1443d3b46ebea60581d"
+      },
+      {
+        "name": "real_frame_0020_jpg.rf.oZXbqpDPpMWvZekCwRDz.jpg",
+        "sha256": "ca244ee525069ebc349d75ee9687abf78fde1af5286956d7a2489b93a8e32113"
+      },
+      {
+        "name": "real_frame_0021_jpg.rf.4K3ybl8miIHjsSNE8WaQ.jpg",
+        "sha256": "704b8843fd8b044105f6b8798af7713944429d411c60add07cdf589d8a7d08ce"
+      },
+      {
+        "name": "real_frame_0022_jpg.rf.smzZhYway5ZYQBv3wjnu.jpg",
+        "sha256": "8d0ff06780ae3d8dc19a5500e1dcc5e509e3a163a1f98c2ae36ff5053750f24a"
+      },
+      {
+        "name": "real_frame_0023_jpg.rf.O5kiFL8j9g7g4xdxRKx5.jpg",
+        "sha256": "66d895d606c8617a0dda8232b242a2d61da09ac818c15ae138f98c3e9333e055"
+      }
+    ],
+    "usage": "10 unique frames, sorted and repeatedly looped; 10 warmup +100 measured frames"
+  },
+  "versions": {
+    "opencv": "4.14.0",
+    "numpy": "2.2.4",
+    "onnxruntime": "1.31.0",
+    "pydantic": "2.14.1",
+    "hailort_installed_but_unused_for_CPU": "5.1.1"
+  },
+  "model_sha256": "efd7d33a22611f3dd979245d2ed28de753ca27fb974e84f05756efd17af4c875",
+  "model_input_shape": [
+    1,
+    3,
+    416,
+    416
+  ],
+  "warmup_frames": 10,
+  "backend_options": "ONNX Runtime default CPU session options and default thread budget",
+  "source_wheel_sha256": {
+    "uav_core-0.1.0-py3-none-any.whl": "cf5d5207631b3ea011cf8d8c9827b3a2948e89a5618ccf6f5474997d03a6fcda",
+    "uav_edge-0.1.0-py3-none-any.whl": "4c18439d700205850ebe049c2007b8ae3780c253b18034571705c0e4eaacdfe8"
+  },
+  "source_revision": "5a6d945 plus pending AI HAT+2 migration; runtime benchmark logic unchanged",
+  "command": "uav-edge-bench --weights yolo11s-seg_synth_export-2026-04-24.onnx --source cpu-frames --frames 100 --warmup 10 --out pi5-cpu-100frames.json"
+}
