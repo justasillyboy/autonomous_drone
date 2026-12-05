@@ -1,0 +1,143 @@
+{
+  "source": "results/spatial-reviewed-20261027",
+  "scope": "Approximate counterfactual replay: pose differences approximate velocity, pose z minus0.2m approximates relative altitude; no IMU, exact bbox or edge-clipped flag. Recorded frames cannot react to changed commands. Not a new flight or accuracy metric.",
+  "cases": [
+    {
+      "target_association": false,
+      "drops": [
+        {
+          "capture_s": 49.666,
+          "software_target": "F1",
+          "smoothed_xy": [
+            321,
+            220
+          ],
+          "current_same_color_centres": [
+            [
+              321,
+              222
+            ],
+            [
+              323,
+              27
+            ]
+          ],
+          "nearest_measurement_distance_px": 2.0
+        },
+        {
+          "capture_s": 59.599,
+          "software_target": "F2",
+          "smoothed_xy": [
+            320,
+            221
+          ],
+          "current_same_color_centres": [
+            [
+              320,
+              408
+            ],
+            [
+              321,
+              222
+            ]
+          ],
+          "nearest_measurement_distance_px": 1.4142135623730951
+        },
+        {
+          "capture_s": 62.107,
+          "software_target": "F3",
+          "smoothed_xy": [
+            346,
+            233
+          ],
+          "current_same_color_centres": [
+            [
+              81,
+              230
+            ],
+            [
+              469,
+              233
+            ]
+          ],
+          "nearest_measurement_distance_px": 123.0
+        },
+        {
+          "capture_s": 64.285,
+          "software_target": "F4",
+          "smoothed_xy": [
+            270,
+            235
+          ],
+          "current_same_color_centres": [
+            [
+              124,
+              236
+            ]
+          ],
+          "nearest_measurement_distance_px": 146.00342461736986
+        },
+        {
+          "capture_s": 74.152,
+          "software_target": "F5",
+          "smoothed_xy": [
+            322,
+            222
+          ],
+          "current_same_color_centres": [
+            [
+              323,
+              224
+            ]
+          ],
+          "nearest_measurement_distance_px": 2.23606797749979
+        }
+      ],
+      "final_phase": "LANDING"
+    },
+    {
+      "target_association": true,
+      "drops": [
+        {
+          "capture_s": 49.534,
+          "software_target": "F1",
+          "smoothed_xy": [
+            321,
+            221
+          ],
+          "current_same_color_centres": [
+            [
+              321,
+              220
+            ],
+            [
+              323,
+              27
+            ]
+          ],
+          "nearest_measurement_distance_px": 1.0
+        },
+        {
+          "capture_s": 59.599,
+          "software_target": "F2",
+          "smoothed_xy": [
+            320,
+            221
+          ],
+          "current_same_color_centres": [
+            [
+              320,
+              408
+            ],
+            [
+              321,
+              222
+            ]
+          ],
+          "nearest_measurement_distance_px": 1.4142135623730951
+        }
+      ],
+      "final_phase": "SEARCHING"
+    }
+  ]
+}
