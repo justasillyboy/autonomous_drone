@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-27",
+  "source_commit": "1d2e194",
+  "hardware": "Raspberry Pi5 + AI HAT+2 / Hailo-10H",
+  "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+  "returncode": 0,
+  "csv_rows": 172,
+  "decoded_video_frames": 172,
+  "finite_numeric_csv": true,
+  "last_row": {
+    "frame": "171",
+    "t_s": "34.2",
+    "phase": "TARGETING",
+    "action": "ASCEND",
+    "vx": "-0.4758",
+    "vy": "0.0008",
+    "vz": "-0.5",
+    "yaw_rate_dps": "0.0",
+    "drop": "0",
+    "score": "20",
+    "penalties": "0",
+    "balls": "1",
+    "target_index": "1",
+    "alt_source": "VIS",
+    "detections": "8",
+    "infer_ms": "40.56"
+  },
+  "software_drop_events": [
+    {
+      "frame": "115",
+      "t_s": "23.0",
+      "phase": "SEARCHING",
+      "action": "DROP",
+      "vx": "0.0176",
+      "vy": "0.0826",
+      "vz": "0.0",
+      "yaw_rate_dps": "0.0",
+      "drop": "1",
+      "score": "20",
+      "penalties": "0",
+      "balls": "1",
+      "target_index": "1",
+      "alt_source": "VIS",
+      "detections": "6",
+      "infer_ms": "36.01"
+    }
+  ],
+  "files_sha256": {
+    "simulation-scaled.csv": "7010ad32ceb061a553a691363537357b84ec493d56dde040ac97bd6bfdfa0703",
+    "simulation-scaled-hud.mp4": "67d6dafe333da3d0dff18562930863b5bb104b8ab35bcf1d08e5512d9307cb54",
+    "mission-scaled.yaml": "32024bcc1d116f1df766292ac8ed7982aa0d68fb7a99f0307fa8d7cd06ab129b"
+  },
+  "scope": "Open-loop replay of172 retimed5Hz synthetic-camera frames through actual Hailo HEF and undistortion. Starts airborneTARGETING; no camera, FC pose, physical actuation or closed-loop mission claim. No measured replay wall speed recorded. Backend cleanup exited normally."
+}

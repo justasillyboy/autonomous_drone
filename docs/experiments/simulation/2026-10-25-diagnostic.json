@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-25",
+  "command": "scripts/sim_smoke.sh uav-sim:validation yolo11s-seg_synth_export-2026-04-24.onnx",
+  "image_manifest": "sha256:a73974f3e4865ce484de93d7b28f7268f6e2a43819d049924cd9d811a601d0a7",
+  "platform": "Docker Linux ARM64 on Apple M1 Pro",
+  "network": "none",
+  "source_state": "b30dd94 plus integration changes; predates review-driven takeoff resume, shared altitude and touchdown fixes",
+  "world_validation_exit_code": 0,
+  "direction_launch_exit_code": 0,
+  "direction": {
+    "passed": true,
+    "steps": {
+      "descend": {
+        "moved": 0.793,
+        "ok": true
+      },
+      "right": {
+        "moved": 0.736,
+        "ok": true
+      },
+      "clockwise": {
+        "moved": 58.148,
+        "ok": true
+      }
+    }
+  },
+  "qualifier": {
+    "scenario": "qualifier-00000",
+    "round": "qualifier",
+    "score": 20,
+    "elapsed_s": 92.86,
+    "finished": false,
+    "takeoff": true,
+    "targets_hit": [],
+    "targets_missed": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "balls_dropped": 0,
+    "landed_on_helipad": false,
+    "penalties": 0,
+    "failures": [
+      "targets_missed",
+      "timeout"
+    ],
+    "events": [
+      {
+        "t_s": 6.088,
+        "kind": "takeoff",
+        "points": 20,
+        "detail": ""
+      }
+    ],
+    "self_reported_score": 20
+  },
+  "qualifier_interrupted_by_operator": true,
+  "qualifier_classification": "result_incomplete",
+  "measured_final_score": null,
+  "complete_mission_success": false,
+  "observations": [
+    "Named stamped model poses reached ROS.",
+    "FC accepted navigation takeoff; altitude exceeded 3m.",
+    "Camera detected helipad, while fires remained outside its field of view.",
+    "Yaw-only recovery skipped all fires without translating from the start pad.",
+    "Model origin rested at z=0.2049997m; previous touchdown threshold 0.15m could not be reached.",
+    "Stopped deliberately after discovering these systematic gaps; not a randomised acceptance attempt."
+  ]
+}

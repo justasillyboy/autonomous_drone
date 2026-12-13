@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCKH UAV 2027 — Thảo luận Đa-Agent, Thông số Phần cứng &amp; Đề tài Chốt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-title">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4"></path>
+              <circle cx="5" cy="5" r="2"></circle>
+              <circle cx="19" cy="5" r="2"></circle>
+              <circle cx="5" cy="19" r="2"></circle>
+              <circle cx="19" cy="19" r="2"></circle>
+            </svg>
+          </div>
+          <div>
+            <h1>Hệ thống Thẩm định Đề tài NCKH UAV Sinh viên 2027</h1>
+            <p>ĐHCNKT TP.HCM · 4× 3115 900KV · Firmware STM32 · Raspberry Pi 5 + Hailo-8 (26 TOPS) · LoRa-Mesh</p>
+          </div>
+        </div>
+        <div class="meta-pills">
+          <span class="pill">4041/TB-ĐHCNKT &amp; BM01.docx</span>
+          <span class="pill">12 tháng (01–12/2027)</span>
+          <span class="pill">Trần 15.000.000 VND</span>
+          <span class="pill pill-success">CHỐT QUÁN QUÂN: R2-B</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+        <button class="tab-btn active" data-tab="chat" role="tab" aria-selected="true">
+          <span>Kênh Thảo luận Đa-Agent</span>
+          <span class="tab-count" id="chat-badge">12</span>
+        </button>
+        <button class="tab-btn" data-tab="hardware" role="tab" aria-selected="false">
+          <span>Thông số Kỹ thuật &amp; Tính toán Phần cứng</span>
+        </button>
+        <button class="tab-btn" data-tab="proposal" role="tab" aria-selected="false">
+          <span>Đề tài Chốt &amp; Thuyết phục Thực hiện</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- TAB 1: MULTI-AGENT DISCUSSION -->
+    <section id="tab-chat" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-title">
+          <span>4 Chuyên gia Tham gia Thẩm định &amp; Phản biện Rủi ro (Nhấn vào thẻ để lọc theo Agent)</span>
+          <button class="chip-btn" id="btn-reset-filters">Đặt lại bộ lọc</button>
+        </div>
+        <div id="agent-roster" class="grid-4"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" aria-label="Lọc theo vòng">
+          <span class="filter-label">Vòng:</span>
+          <button class="chip-btn active" data-round="all">Tất cả (12)</button>
+          <button class="chip-btn" data-round="1">Vòng 1 · Loại R1-A/B</button>
+          <button class="chip-btn" data-round="2">Vòng 2 · Chốt R2-B</button>
+          <button class="chip-btn" data-round="3">Đồng thuận Cuối</button>
+        </div>
+        <div class="filter-group" aria-label="Lọc theo thẻ">
+          <span class="filter-label">Thẻ:</span>
+          <button class="chip-btn active" data-tag="all">Tất cả</button>
+          <button class="chip-btn" data-tag="Đề xuất">Đề xuất</button>
+          <button class="chip-btn" data-tag="Tính toán Python">Tính toán Python</button>
+          <button class="chip-btn" data-tag="Phản biện">Phản biện</button>
+          <button class="chip-btn" data-tag="Bác bỏ">Bác bỏ</button>
+          <button class="chip-btn" data-tag="Chốt đề tài">Chốt đề tài</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="chat-search" class="search-input" placeholder="Tìm lời thoại, số liệu, @mention (vd: 91,2 A, SX1262, Nyquist)...">
+        </div>
+      </div>
+
+      <div id="chat-status-line" style="font-size:0.84rem; color:#475569; margin:0 0 12px; font-weight:600;"></div>
+      <div id="chat-feed"></div>
+    </section>
+
+    <!-- TAB 2: HARDWARE SPECS & CALCULATIONS -->
+    <section id="tab-hardware" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-title">
+          <span>Tổng quan Kiến trúc Phần cứng &amp; Tham số Khóa chuẩn (R2-B)</span>
+          <span class="status-badge badge-pass">Tận dụng tối đa 3115 900KV + RPi 5 + Hailo-8 + Pin</span>
+        </div>
+        <div id="hw-cards" class="grid-4"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1. Động lực học 3115 900KV (6S · Cánh 9×4×3) &amp; So sánh Sụp đổ Vật lý R1-A / R2-A</div>
+        <div id="hw-propulsion-table" class="table-wrap"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">2. Quang học IMX296 GS + 6 mm (R2-B) vs. Bẫy 0,2 mm (R2-A)</div>
+          <div id="hw-optics-table" class="table-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Tản nhiệt Downwash 8,03 m/s trong Mui Chống ẩm IP53/54</div>
+          <div id="hw-thermal-table" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Ngân sách Airtime LoRa SX1262 (Băng tần 920–923 MHz hợp chuẩn TT 08/2021/TT-BTTTT)</div>
+        <div id="hw-lora-table" class="table-wrap"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">5. Bảng Phân bổ Khối lượng (Mass Budget · Dry = 1.581 g)</div>
+          <div id="hw-mass-table" class="table-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">6. Dự toán BOM Linh kiện Còn thiếu (9,00–12,90 triệu VND)</div>
+          <div id="hw-bom-table" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">7. Ma trận Đối chiếu 4 Ứng viên qua 2 Vòng Phản biện (R1-A, R1-B, R2-A, R2-B)</div>
+        <div id="hw-compare-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FINAL TOPIC & PERSUASION -->
+    <section id="tab-proposal" class="tab-panel" role="tabpanel">
+      <div id="proposal-hero" class="hero-banner"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Khớp Quy chế 4041/TB-ĐHCNKT &amp; Mẫu BM01.docx</div>
+          <div id="proposal-alignment"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Nguồn gốc KHKT/NCKH &amp; Tiềm năng Chuyển giao Cộng đồng</div>
+          <div id="proposal-origins"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Kiến trúc Tách lớp (Split-Architecture Flow): Firmware STM32 ↔ RPi 5 + Hailo-8 ↔ LoRa-Mesh</div>
+        <div id="proposal-arch" class="arch-flow"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ma trận Đóng Rủi ro Toàn diện (RISK-01 đến RISK-06)</div>
+        <div id="proposal-risks" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Lộ trình Triển khai 12 Tháng (01/2027 – 12/2027) &amp; Pháp lý Bay Loại 3 (NĐ 288/2025/NĐ-CP)</span>
+          <span class="status-badge badge-pass">BCHQS Tỉnh cấp phép ≤ 50 m</span>
+        </div>
+        <div id="proposal-roadmap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Hồ sơ Thảo luận &amp; Thẩm định Đề tài NCKH UAV 2027 — Chạy hoàn toàn ngoại tuyến (file:// · Zero CORS · Không phụ thuộc CDN).
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "wheel_name": "hailo_dataflow_compiler-5.4.0-py3-none-linux_x86_64.whl",
+  "bytes": 522544314,
+  "sha256": "d4cdb5419a430e0ca5dc89e73acdd27e6263945268a1a68b72903253e59d0bfc",
+  "sdk_version": "5.4.0",
+  "runtime_verified_on_pi": "5.1.1",
+  "sdk_bundled_requirements": {
+    "os": [
+      "Ubuntu22.04",
+      "Ubuntu24.04"
+    ],
+    "arch": "x86_64",
+    "cpu_feature": "AVX",
+    "ram_minimum_gb": 16,
+    "ram_recommended_gb": 32
+  },
+  "docker_memory_bytes": 8321994752,
+  "decision": "Run bounded environment probes before dependency install; do not change Pi runtime or start a compile on a host failing mandatory preflight.",
+  "dependency_conflict": {
+    "sdk_pydantic": "pydantic==2.0.2",
+    "project_pydantic": "pydantic>=2.7",
+    "resolution": "Prepare calibration in project env; execute standalone SDK script in separate Python3.10 env"
+  },
+  "avx_instruction_probe_exit": 0,
+  "compiler_started": false,
+  "date": "2026-10-25",
+  "parallels_vm": {
+    "os": "Ubuntu24.04.3",
+    "architecture": "ARM64",
+    "cpu_count": 2,
+    "ram_mb": 4096,
+    "state": "suspended",
+    "inspected_without_starting": true
+  },
+  "local_avx_instruction_probe": {
+    "result": "single AVX instruction executed under Docker amd64 emulation",
+    "exit_code": 0,
+    "scope": "does not establish SDK/TensorFlow support or sufficient compilation resources"
+  },
+  "prepared_job": {
+    "archive": "hailo10h-dfc54-remote-job.zip",
+    "sha256": "eb3107e267d5da09fc93847e9a89f2d1f4d8f3457563c3c1848d14b3c93daada",
+    "bytes": 68576458,
+    "calibration_shape": [
+      178,
+      416,
+      416,
+      3
+    ],
+    "source_images": 178,
+    "checks": "job model/calibration hashes, Python3.10 syntax and ZIP integrity verified",
+    "sdk_execution": "not attempted"
+  },
+  "standalone_job_preflight": {
+    "result": "rejected effective cgroup memory before SDK import",
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.10.22",
+    "ram_bytes": 536870912,
+    "exit_code": 1,
+    "distribution": "debian",
+    "release": "12",
+    "host_ram_bytes": 8321994752,
+    "avx_flag": true,
+    "required_ram_bytes": 16000000000,
+    "required_sdk": "5.4.0"
+  },
+  "sdk_dependencies_installed": false,
+  "canonical_wheel_copy": "output/hailo_dataflow_compiler-5.4.0-py3-none-linux_x86_64.whl",
+  "original_preserved": true,
+  "job_guard_regressions": {
+    "tests_passed": 5,
+    "cases": [
+      "missing AVX",
+      "cgroupv2 memory cap",
+      "cgroupv1 memory cap",
+      "sufficient native fixture",
+      "ancestor cgroup cap"
+    ],
+    "sdk_import": "not attempted"
+  }
+}

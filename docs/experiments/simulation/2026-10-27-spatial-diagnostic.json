@@ -1,0 +1,105 @@
+{
+  "date": "2026-10-27",
+  "image": "uav-sim:spatial-search",
+  "image_sha256": "dfecc9544fa920da92fca53c2c541a5ec017e69a9de3d262e0359bf45a007265",
+  "source_state": "Initial spatial coverage, before home-return priority and independent-review fixes",
+  "command": "docker run --rm --network none -v assets:/assets:ro -v results:/results uav-sim:spatial-search timeout --signal=INT --kill-after=30 1200 ros2 launch uav_bringup sim.launch.py weights:=/assets/yolo11s-seg_synth_export-2026-04-24.onnx seed:=0 results_dir:=/results exit_after_result:=true",
+  "referee": {
+    "scenario": "qualifier-00000",
+    "round": "qualifier",
+    "score": 45,
+    "elapsed_s": 68.33,
+    "finished": true,
+    "takeoff": true,
+    "targets_hit": [
+      "F1",
+      "F2"
+    ],
+    "targets_missed": [
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "balls_dropped": 5,
+    "landed_on_helipad": false,
+    "penalties": -15,
+    "failures": [
+      "targets_missed",
+      "missed_drop",
+      "altitude_penalty",
+      "gate_contact",
+      "landed_outside_helipad"
+    ],
+    "events": [
+      {
+        "t_s": 6.04,
+        "kind": "takeoff",
+        "points": 20,
+        "detail": ""
+      },
+      {
+        "t_s": 27.736,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F1"
+      },
+      {
+        "t_s": 37.728,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F2"
+      },
+      {
+        "t_s": 40.12,
+        "kind": "ball_missed",
+        "points": 0,
+        "detail": "(11.04, 5.45)"
+      },
+      {
+        "t_s": 47.824,
+        "kind": "ball_missed",
+        "points": 0,
+        "detail": "(10.87, 3.82)"
+      },
+      {
+        "t_s": 56.925,
+        "kind": "ball_missed",
+        "points": 0,
+        "detail": "(8.70, 5.74)"
+      },
+      {
+        "t_s": 62.82,
+        "kind": "altitude_penalty",
+        "points": -5,
+        "detail": "z=2.03"
+      },
+      {
+        "t_s": 65.302,
+        "kind": "gate_penalty",
+        "points": -5,
+        "detail": "TZ2"
+      },
+      {
+        "t_s": 67.818,
+        "kind": "altitude_penalty",
+        "points": -5,
+        "detail": "z=0.50"
+      },
+      {
+        "t_s": 68.328,
+        "kind": "landed_outside",
+        "points": 0,
+        "detail": "(6.74, 9.21)"
+      }
+    ],
+    "self_reported_score": 170
+  },
+  "complete_mission_success": false,
+  "observations": [
+    "Completed referee result, unlike prior interrupted diagnostic.",
+    "All five software releases occurred; only F1/F2 were actual hits.",
+    "Self-reported170 is not the referee45.",
+    "Legacy blind descent began far from home; opt-in FC-pose return was then added with regressions.",
+    "No physical flight; no Monte Carlo acceptance rate."
+  ]
+}

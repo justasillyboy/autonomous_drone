@@ -1,0 +1,87 @@
+{
+  "scope": "Generic packaged segmentation hardware smoke; not the UAV model or end-to-end pipeline",
+  "model": "yolov5n_seg_h10.hef",
+  "model_sha256": "edb7f33aa7212a24dca0090cfca9b83ca72cc81b7385a3225ca2cd465092b9ed",
+  "hailort": "5.1.1",
+  "kernel": "6.18.50+rpt-rpi-2712",
+  "python": "3.13.5",
+  "numpy": "2.2.4",
+  "input": {
+    "shape": [
+      640,
+      640,
+      3
+    ],
+    "dtype": "uint8",
+    "data": "all zero"
+  },
+  "outputs": {
+    "yolov5n_seg/conv63": {
+      "shape": [
+        160,
+        160,
+        32
+      ],
+      "dtype": "float32",
+      "finite": true
+    },
+    "yolov5n_seg/conv61": {
+      "shape": [
+        20,
+        20,
+        351
+      ],
+      "dtype": "float32",
+      "finite": true
+    },
+    "yolov5n_seg/conv55": {
+      "shape": [
+        40,
+        40,
+        351
+      ],
+      "dtype": "float32",
+      "finite": true
+    },
+    "yolov5n_seg/conv48": {
+      "shape": [
+        80,
+        80,
+        351
+      ],
+      "dtype": "float32",
+      "finite": true
+    }
+  },
+  "warmup_frames": 3,
+  "measured_frames": 32,
+  "configured_run_ms": {
+    "p50": 87.86511400001018,
+    "p95": 92.84055959998625,
+    "p99": 93.61525801998766
+  },
+  "soc_temperature_after": "temp=69.2'C",
+  "throttle_flags_after": "throttled=0x0",
+  "date": "2026-10-25",
+  "device": {
+    "host": "Raspberry Pi 5 Model B Rev 1.1",
+    "accelerator": "AI HAT+ 2 / Hailo-10H",
+    "pci_id": "1e60:45c4",
+    "driver": "5.1.1",
+    "firmware": "5.1.1",
+    "pcie_speed": "8.0 GT/s",
+    "pcie_width": 1
+  },
+  "setup_checks": {
+    "post_reboot": true,
+    "device_node": "/dev/hailo0",
+    "dkms": "installed for running kernel",
+    "camera": "No cameras available from rpicam-hello --list-cameras",
+    "mdns_ssh": "works after reconnect/reboot"
+  },
+  "cli_limitations": [
+    "hailortcli run rejects H10 and requests run2",
+    "packaged hailortcli run2 exits HAILO_NOT_IMPLEMENTED(7) for the supplied segmentation HEF; the Python InferModel smoke succeeds"
+  ],
+  "reproduction": "Python3.13 InferModel: uint8 zero input, float32 output bindings, round-robin scheduling, batch1, 3 warmup+32 measured synchronous calls, timeout1000ms"
+}

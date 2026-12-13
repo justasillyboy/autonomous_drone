@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-27",
+  "source_commit": "0707df1",
+  "image_sha256": "809da868f760822548ff03944e89d19d25d0ad7b1a56af3ab05666e4d06d8042",
+  "referee": {
+    "scenario": "qualifier-00000",
+    "round": "qualifier",
+    "score": 140,
+    "elapsed_s": 89.01,
+    "finished": true,
+    "takeoff": true,
+    "targets_hit": [
+      "F1",
+      "F2",
+      "F5"
+    ],
+    "targets_missed": [
+      "F3",
+      "F4"
+    ],
+    "balls_dropped": 5,
+    "landed_on_helipad": true,
+    "penalties": 0,
+    "failures": [
+      "targets_missed"
+    ],
+    "events": [
+      {
+        "t_s": 6.08,
+        "kind": "takeoff",
+        "points": 20,
+        "detail": ""
+      },
+      {
+        "t_s": 27.578,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F1"
+      },
+      {
+        "t_s": 37.577,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F2"
+      },
+      {
+        "t_s": 40.059,
+        "kind": "ball_repeat",
+        "points": 0,
+        "detail": "F2"
+      },
+      {
+        "t_s": 42.262,
+        "kind": "ball_repeat",
+        "points": 0,
+        "detail": "F2"
+      },
+      {
+        "t_s": 52.163,
+        "kind": "ball_hit",
+        "points": 50,
+        "detail": "F5"
+      },
+      {
+        "t_s": 89.006,
+        "kind": "landing",
+        "points": 30,
+        "detail": ""
+      }
+    ],
+    "self_reported_score": 170
+  },
+  "complete_mission_success": false,
+  "artifacts_directory": "results/spatial-reviewed-20261027",
+  "files_sha256": {
+    "detections.csv": "29f28dd6f963b99381a76e44ae95865ec20bf3ac75d0392ca51002f58c306d1c",
+    "commands.csv": "6da0cc41ebad697e9bf8b28ab880e4a3c52b2147815228e76c5bf27ed7ebc130",
+    "frames.csv": "202bc3588c2c5b6a0dcdca4abe6edb06dff80bf3d2eaf4aeeb33093ec147b02f",
+    "raw.mp4": "d90f625516a403002835273c650bc0d285c06d00314caf33dfad4a687413c871",
+    "fc-pose.csv": "8bbeead881f8d28f2a2e9cc7423c8d49aa0a33248665331b5ef743dd999a8b58",
+    "debug.mp4": "0d5687133e351d7ac8e7630726784d434bbdf44d51ae008ac1fee17d2e514d47",
+    "qualifier-00000.json": "c30e1c9e713148b51d3b3032330002fcc5d80033f37176928a5f7cf69c375a3d"
+  },
+  "recording_scope": "Diagnostic videos encode at nominal5FPS; frames.csv retains nonuniform capture timestamps. Do not infer mission duration from playback duration. No physical flight.",
+  "finding": "Selector changed between same-colour circles and EMA generated a ghost aim point. Two yellow software releases repeated F2; correction being tested separately."
+}

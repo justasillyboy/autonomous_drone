@@ -1,0 +1,106 @@
+{
+  "status": "custom HEF one-frame hardware smoke passed",
+  "inference_seconds_unwarmed": 0.03003928299585823,
+  "input_shape": [
+    416,
+    416,
+    3
+  ],
+  "outputs": {
+    "uav_yolo11s/conv54": {
+      "shape": [
+        52,
+        52,
+        64
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv60": {
+      "shape": [
+        52,
+        52,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv55": {
+      "shape": [
+        52,
+        52,
+        32
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv70": {
+      "shape": [
+        26,
+        26,
+        64
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv74": {
+      "shape": [
+        26,
+        26,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv71": {
+      "shape": [
+        26,
+        26,
+        32
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv88": {
+      "shape": [
+        13,
+        13,
+        64
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv92": {
+      "shape": [
+        13,
+        13,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv89": {
+      "shape": [
+        13,
+        13,
+        32
+      ],
+      "dtype": "float32"
+    },
+    "uav_yolo11s/conv57": {
+      "shape": [
+        104,
+        104,
+        32
+      ],
+      "dtype": "float32"
+    }
+  },
+  "instances": 0,
+  "scope": "One repeated training frame, no accuracy or sustained latency claim",
+  "provenance": {
+    "date": "2026-10-26",
+    "hef_sha256": "c8527cc634df6d6151203d5fd02a6355e0a8f9a06eaa7b75a63c4ccc52fb8bee",
+    "hef_bytes": 14016512,
+    "hailort": "5.1.1",
+    "driver": "5.1.1",
+    "firmware": "5.1.1",
+    "stack_changed_for_this_test": false,
+    "cli_parse_returncode": 0,
+    "python_smoke_returncode": 0,
+    "cli_parse_log_sha256": "0c45c1b9e409fb6003d59e3cbe56d58ddb34eef1e16fba7dff875d21911e3ecc",
+    "contexts": 4
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "weights": "e1-pipeline-smoke320.onnx",
+  "frames": 100,
+  "staged": true,
+  "latency_ms": {
+    "preprocess": {
+      "p50": 1.684,
+      "p95": 9.554,
+      "p99": 17.495,
+      "mean": 3.655
+    },
+    "inference": {
+      "p50": 125.404,
+      "p95": 223.533,
+      "p99": 240.579,
+      "mean": 142.023
+    },
+    "postprocess": {
+      "p50": 0.709,
+      "p95": 6.506,
+      "p99": 8.807,
+      "mean": 1.745
+    },
+    "detect": {
+      "p50": 0.02,
+      "p95": 0.343,
+      "p99": 0.424,
+      "mean": 0.097
+    },
+    "mission_step": {
+      "p50": 0.09,
+      "p95": 0.182,
+      "p99": 3.397,
+      "mean": 0.17
+    },
+    "total": {
+      "p50": 131.037,
+      "p95": 231.409,
+      "p99": 247.016,
+      "mean": 147.691
+    }
+  },
+  "fps": 6.77,
+  "cpu_percent": 230.9,
+  "soc": [
+    {
+      "t_s": 0.2,
+      "temp_c": 67.2,
+      "throttled": "0x0"
+    },
+    {
+      "t_s": 10.0,
+      "temp_c": 68.3,
+      "throttled": "0x0"
+    }
+  ],
+  "host": {
+    "machine": "aarch64",
+    "system": "Linux",
+    "python": "3.13.5"
+  },
+  "date": "2026-10-27",
+  "purpose": "Export portability and CPU stage benchmark; not E3 or NPU comparison",
+  "weights_sha256": "9176101fd61616d3ef272794b356b5fb1e2b629ccaf2cc8a6491993071df8f5f",
+  "training_source": "Kaggle saved version362841144 only",
+  "input_size_px": 320,
+  "warmup_frames": 10,
+  "scope": "100 measured CPU frames repeating10 frozen TRAIN images; shared Pi host, unrelated traffic-flow service unchanged. Different size/checkpoint from historical416px nano, so no controlled architecture speedup claim. No training, camera, FC, NPU or physical actuation.",
+  "command": "~/uav-validation/2026-10-27/venv/bin/python -m uav_edge.bench --weights ~/uav-validation/2026-10-27/e1-pipeline-smoke320.onnx --source ~/uav-validation/2026-10-25/cpu-frames --frames 100 --warmup 10 --out ~/uav-validation/2026-10-27/e1-pipeline-smoke320-cpu100.json"
+}

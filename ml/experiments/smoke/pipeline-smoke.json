@@ -1,0 +1,81 @@
+{
+  "purpose": "one-epoch training/export/evaluation integration check; not E1-E4 results",
+  "date": "2026-10-25",
+  "config": "ml/configs/train/validation_smoke.yaml",
+  "versions": {
+    "python": "3.12.15",
+    "ultralytics": "8.4.187",
+    "torch": "2.14.1"
+  },
+  "host": "Apple M1 Pro CPU",
+  "seed": 0,
+  "images": {
+    "train": 44,
+    "val": 30,
+    "test": 54
+  },
+  "training_source_model": "yolo11n-seg_synth_2026-04-14.pt",
+  "export_input_shape": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "sha256": {
+    "best.pt": "973afb796480f010da8dc6e350b85395f4cf836b78ea6e964ea9c37b63ea3ebc",
+    "best.onnx": "d58fc11cd617bb25c9c68e82c3d5dd2cb8e69e9aa074d0c9f37b76431a5e1fbe"
+  },
+  "metrics": {
+    "weights": "best.onnx",
+    "subset": "test",
+    "conf": 0.25,
+    "images": 54,
+    "instances": 169,
+    "mask_ap50": {
+      "value": 0.3365,
+      "ci95": [
+        0.294,
+        0.3724
+      ]
+    },
+    "mask_ap50_95": {
+      "value": 0.2363,
+      "ci95": [
+        0.2052,
+        0.2649
+      ]
+    },
+    "per_class_ap50": {
+      "circle": 0.6704051716984459,
+      "H_landing": 0.0026402640264026403
+    },
+    "boundary_f1": {
+      "mean": 0.6017722176308511,
+      "n": 77,
+      "ci95": [
+        0.5755572054342216,
+        0.6259262247793674
+      ]
+    },
+    "hausdorff95_px": {
+      "mean": 7.664402175259281,
+      "n": 77
+    },
+    "circularity": {
+      "mean": 0.9219964910381598,
+      "n": 75
+    },
+    "centre_err_px": {
+      "mean": 2.825907038392825,
+      "n": 75
+    },
+    "radius_rel_err": {
+      "mean": 0.03152379154631621,
+      "n": 75,
+      "ci95": [
+        0.012973579413744059,
+        0.055609082472465265
+      ]
+    }
+  }
+}

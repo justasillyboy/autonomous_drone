@@ -1,0 +1,93 @@
+{
+  "purpose": "one-epoch combined auxiliary-loss pipeline check; full multi-seed E2 remains unmeasured",
+  "date": "2026-10-25",
+  "config": "ml/configs/train/validation_smoke_aux.yaml",
+  "versions": {
+    "python": "3.12.15",
+    "ultralytics": "8.4.187",
+    "torch": "2.14.1"
+  },
+  "host": "Apple M1 Pro CPU",
+  "images": {
+    "train": 44,
+    "val": 30,
+    "test": 54
+  },
+  "seed": 0,
+  "training_source_model": "yolo11n-seg_synth_2026-04-14.pt",
+  "export_input_shape": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "sha256": {
+    "best.pt": "67e5ae2a6ee3bf044bf5381edb725e6e9e9ea7b2598466841b0422f94a8ee4da",
+    "best.onnx": "3e5616199db48f5b46ccc6e075388a1281aac0ae1b2579787e148210e1dfefc9"
+  },
+  "activity": {
+    "criterion": "BoundaryDiceSegmentationLoss",
+    "weights": {
+      "boundary": 0.04,
+      "dice": 0.03
+    },
+    "applied_calls": 43,
+    "mean_components": {
+      "boundary": 6.963127668513808,
+      "dice": 4.422349087027616
+    }
+  },
+  "metrics": {
+    "weights": "best.onnx",
+    "subset": "test",
+    "conf": 0.25,
+    "images": 54,
+    "instances": 169,
+    "mask_ap50": {
+      "value": 0.3363,
+      "ci95": [
+        0.2938,
+        0.3725
+      ]
+    },
+    "mask_ap50_95": {
+      "value": 0.2357,
+      "ci95": [
+        0.2046,
+        0.2648
+      ]
+    },
+    "per_class_ap50": {
+      "circle": 0.670036796109302,
+      "H_landing": 0.0025550942190993293
+    },
+    "boundary_f1": {
+      "mean": 0.601039365670271,
+      "n": 77,
+      "ci95": [
+        0.5750834333185783,
+        0.6252830257955522
+      ]
+    },
+    "hausdorff95_px": {
+      "mean": 7.649160744307877,
+      "n": 77
+    },
+    "circularity": {
+      "mean": 0.9225913830387401,
+      "n": 75
+    },
+    "centre_err_px": {
+      "mean": 2.811992562497519,
+      "n": 75
+    },
+    "radius_rel_err": {
+      "mean": 0.032962130827552685,
+      "n": 75,
+      "ci95": [
+        0.014080459943975283,
+        0.05745775240631526
+      ]
+    }
+  }
+}

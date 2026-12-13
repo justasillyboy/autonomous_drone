@@ -1,0 +1,87 @@
+{
+  "weights": "uav-yolo11s-hailo10h-dfc5.4.hef",
+  "frames": 100,
+  "staged": true,
+  "latency_ms": {
+    "preprocess": {
+      "p50": 2.545,
+      "p95": 4.27,
+      "p99": 6.265,
+      "mean": 2.802
+    },
+    "inference": {
+      "p50": 24.364,
+      "p95": 27.049,
+      "p99": 29.862,
+      "mean": 24.613
+    },
+    "postprocess": {
+      "p50": 6.401,
+      "p95": 9.804,
+      "p99": 10.595,
+      "mean": 6.877
+    },
+    "detect": {
+      "p50": 0.006,
+      "p95": 0.021,
+      "p99": 0.051,
+      "mean": 0.032
+    },
+    "mission_step": {
+      "p50": 0.146,
+      "p95": 0.382,
+      "p99": 1.428,
+      "mean": 0.203
+    },
+    "total": {
+      "p50": 34.586,
+      "p95": 37.909,
+      "p99": 40.548,
+      "mean": 34.527
+    }
+  },
+  "fps": 28.96,
+  "cpu_percent": 44.4,
+  "soc": [
+    {
+      "t_s": 0.1,
+      "temp_c": 65.0,
+      "throttled": "0x0"
+    }
+  ],
+  "host": {
+    "machine": "aarch64",
+    "system": "Linux",
+    "python": "3.13.5"
+  },
+  "provenance": {
+    "date": "2026-10-27",
+    "source_commit": "0707df1",
+    "wheel_sha256": {
+      "uav_core-0.1.0-py3-none-any.whl": "8746953a7cb0b8e73c4d89cb3395a3c6e65d6a547b003505572034e520dfe63a",
+      "uav_edge-0.1.0-py3-none-any.whl": "2f8000502bd5c9e4959a85a5ef980861437f9f15bd166a442228b96dea687ed3",
+      "uav_tools-0.1.0-py3-none-any.whl": "09269cd0d91681decda89231e72fcece36eca1bb827fa9e9bab197bc4aaa4435"
+    },
+    "command": [
+      "timeout",
+      "--signal=INT",
+      "--kill-after=30",
+      "180",
+      "/home/pi/uav-validation/2026-10-27/venv/bin/python",
+      "-m",
+      "uav_edge.bench",
+      "--weights",
+      "/home/pi/uav-validation/2026-10-26/uav-yolo11s-hailo10h-dfc5.4.hef",
+      "--source",
+      "/home/pi/uav-validation/2026-10-25/cpu-frames",
+      "--frames",
+      "100",
+      "--warmup",
+      "10",
+      "--out",
+      "/home/pi/uav-validation/2026-10-27/reviewed-npu-100frames.json"
+    ],
+    "environment": "/home/pi/uav-validation/2026-10-27/venv; own wheels installed locally, deps inherited from 25 October validation and system HailoRT5.1.1",
+    "scope": "100 measured frames after10warmup; same frozen TRAIN scene mix. Capture/ROS/actuation excluded. Unrelated traffic-flow process left running."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-26",
+  "hardware": "Raspberry Pi 5",
+  "backend": "ONNX Runtime CPU",
+  "model_sha256": "2f3c557ee1f2fb2a39e9f86bde7a0d9a9eebfb8e254334ed1e5addc2803b61ab",
+  "split_sha256": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395",
+  "dataset_archive_sha256": "cb14f99f59fe12b02b4167174de208a5e1f5fd54c849afde7a50e38e8ed14a4a",
+  "verified_all_frozen_image_label_hashes": true,
+  "subset": "val",
+  "accepted_ground_truth_instances_per_class": {
+    "circle": 69,
+    "H_landing": 34,
+    "semicircle": 3
+  },
+  "confidence": 0.25,
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 0,
+  "command": "timeout 600 /home/pi/uav-validation/2026-10-25/venv/bin/python -m uav_ml.evaluate --weights /home/pi/uav-validation/2026-10-26/yolo11n-seg_synth_2026-04-14.onnx --dataset /home/pi/uav-validation/2026-10-26/frozen-real/dataset --split /home/pi/uav-validation/2026-10-26/frozen-real/split.json --subset val --conf 0.25 --bootstrap 1000 --out /home/pi/uav-validation/2026-10-26/nano-val.json",
+  "limitations": [
+    "Legacy synthetic-only model; not a completed real-domain or multi-seed training study.",
+    "30 validation frames from one recording; three accepted semicircle instances.",
+    "No NPU accuracy, inference latency, camera or flight-control claim.",
+    "Macro AP includes three present classes here; earlier test-split reports include two. Do not interpret cross-split score differences as a hardware effect.",
+    "Legacy Nano and S weights come from different historical training runs; this is not a controlled architecture/seed study."
+  ],
+  "source_pt_sha256": "902d9beffae0b5b804f13eda40f2610e3d4df21075a7fd12a0b8dfc406c62585",
+  "export_record": "nano-export-20261026.json"
+}

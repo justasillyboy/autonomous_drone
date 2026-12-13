@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-04",
+  "created_utc": "2026-11-03T18:58:36.690138+00:00",
+  "original_protocol_sha256": "5696dcba2d561751ceb4162f1c666a645bba827ea061e58728e76c1f82cd0f0b",
+  "source_commit": "8ffd9064bc5f335b63930a6eae07a1f16ef1ef34",
+  "reason": "Natural timeout killed first v1 attempt100; fix verified RED/GREEN, real ROS and separate deliberately stalled-service mission200/200.",
+  "failed_initial_attempt": "hil/qualifier-00100; retained as failed, final referee missing; not replaced by successful development revalidation",
+  "hil_override": {
+    "image": "uav-sim:remote-recovery-20261104",
+    "image_id": "sha256:8a4c547c9b899bbf8de7097ed61984dfc6f9c87a7a674a5f8711e3b617198966",
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "fixed_version_cohort_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ]
+  },
+  "added_seed": 110,
+  "why_added": "Provides 10 prespecified attempts on the corrected version; previous failed v1 attempt remains in overall denominator of11. No adding seeds to replace future failures.",
+  "unchanged": [
+    "HEF/source model",
+    "PNG codec",
+    "2 s socket timeout",
+    "randomized layout generation",
+    "remaining original seeds101-109",
+    "4800 s wall cap",
+    "MC seeds100-149 and original MC image",
+    "no automatic mission retries"
+  ],
+  "reporting": "Overall HIL accounting11 attempts plus separate development validation. Fixed-version inference only on 10 v2 seeds101-110; do not infer one fixed-system rate from mixed-version pooled attempts."
+}

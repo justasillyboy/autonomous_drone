@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-07",
+  "scope": "Operational orchestration verification before any fresh main attempt; no production control/plant/model change",
+  "review": {
+    "critical": 0,
+    "important": 5,
+    "minor": 3,
+    "fixes": [
+      "Master pins all per-seed protocols/generated local scripts and501 actual remote file identities plus serving process; local report implementation pinned. Runtime fields checked against master.",
+      "Critical-node early clean/nonzero exits checked in both launch logs; normal shutdown SIGINT distinguished. Available referee files retained even on infrastructure failure.",
+      "Every coordinator Docker/SSH/SCP subprocess bounded. Parent grants330s essential-cleanup grace then independently checks exact containers and identity-checked Pi namespace. Unresolved cleanup halts pending attempts.",
+      "Pi state records outer process start ticks, exact run token and init namespace/start ticks; every signal revalidates identity.",
+      "Exact declared seed/scenario membership validated; completed group reports immutable and hash-verified on resume; report must exit0 before group/cohort complete.",
+      "Partial preparation uses hash-verified staging and atomic finalization; five nonempty holds/positive inference coverage required; declared/attempted/completed/infra-failed/pending counts separated."
+    ]
+  },
+  "regressions": {
+    "initial": "test helper missing,collection RED",
+    "final": "17passed",
+    "log": "output/main-robustness-20261107/review-regressions-final.log"
+  },
+  "actual_pi_namespace_preflight": {
+    "passed": true,
+    "results": [
+      {
+        "wrong_identity": "start_ticks",
+        "returncode": 1,
+        "owned_process_alive": true
+      },
+      {
+        "wrong_identity": "token",
+        "returncode": 1,
+        "owned_process_alive": true
+      },
+      {
+        "wrong_identity": "namespace_init_start_ticks",
+        "returncode": 1,
+        "owned_process_alive": true
+      },
+      {
+        "correct_shutdown_returncode": 0,
+        "output": "{\"state\": {\"pid\": 9874, \"state\": \"complete\", \"ownership\": {\"start_ticks\": \"21404318\", \"token\": \"release-hold-cleanup-preflight-20261107-attempt1\", \"namespace\": \"pid:[4026532622]\", \"namespace_init_pid\": 9875, \"namespace_init_start_ticks\": \"21404319\"}, \"returncode\": -2}, \"remaining_namespace_pids\": []}\n"
+      }
+    ]
+  },
+  "freeze": {
+    "local_files": 53,
+    "remote_files": 501,
+    "protocol_sha256": "7083404d5f3b4059c7206a2caeb0cc87963fb4fae7686c0932301d3fc5412cd4"
+  },
+  "docker_reference_diagnostic": {
+    "preparation_attempt1": "Tag lookup returns No such image while image list still shows tag. No main attempt created.",
+    "workaround": "Use exact immutable sha256 image ID. Inspect and container imports pass; no rebuild or Docker setting change.",
+    "log": "output/main-robustness-20261107/preparation.log",
+    "final_preparation_log": "output/main-robustness-20261107/preparation-attempt2.log"
+  },
+  "open_minor_from_control_review": "Dedicated hold-reset/geofence regression remains deferred; existing guards and independent probes passed. Not an orchestration blocker.",
+  "no_second_review_dispatch": true,
+  "main_missions_started": 0
+}

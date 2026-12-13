@@ -1,0 +1,104 @@
+{
+  "date": "2026-10-27",
+  "source_commit": "c275d14",
+  "image_sha256": "d370a65fd5caa544997bc6a435df33095796682aaa913d9b32109f690cfb7aa7",
+  "referee": {
+    "scenario": "qualifier-00000",
+    "round": "qualifier",
+    "score": 90,
+    "elapsed_s": 146.3,
+    "finished": true,
+    "takeoff": true,
+    "targets_hit": [
+      "F1",
+      "F2"
+    ],
+    "targets_missed": [
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "balls_dropped": 4,
+    "landed_on_helipad": true,
+    "penalties": 0,
+    "failures": [
+      "targets_missed",
+      "missed_drop"
+    ],
+    "events": [
+      {
+        "t_s": 6.084,
+        "kind": "takeoff",
+        "points": 20,
+        "detail": ""
+      },
+      {
+        "t_s": 27.474,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F1"
+      },
+      {
+        "t_s": 37.365,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F2"
+      },
+      {
+        "t_s": 45.765,
+        "kind": "ball_missed",
+        "points": 0,
+        "detail": "(10.95, 3.87)"
+      },
+      {
+        "t_s": 72.285,
+        "kind": "ball_missed",
+        "points": 0,
+        "detail": "(11.42, 3.71)"
+      },
+      {
+        "t_s": 146.3,
+        "kind": "landing",
+        "points": 30,
+        "detail": ""
+      }
+    ],
+    "self_reported_score": 170
+  },
+  "complete_mission_success": false,
+  "physical_release_count_from_servo_spawn_logs": 5,
+  "referee_balls_at_rest_before_finish": 4,
+  "recorded_streams": {
+    "raw": {
+      "frames": 634,
+      "first_capture_s": 0.033,
+      "last_capture_s": 170.875,
+      "nominal_playback_fps": 5,
+      "final_frame_decodes": true
+    },
+    "debug": {
+      "frames": 280,
+      "first_capture_s": 0.43000000000000005,
+      "last_capture_s": 170.149,
+      "nominal_playback_fps": 5,
+      "final_frame_decodes": true
+    }
+  },
+  "artifacts_directory": "results/association-reviewed-20261027",
+  "files_sha256": {
+    "detections.csv": "baa8b9de9891924c822524c3e061e6d27cce138f22a5208158bf6b0fa630216f",
+    "commands.csv": "d4da959d87269e66b9ee487cc56d508f2afb4282208f4467805df1834c26dfc6",
+    "frames.csv": "e946b0f752f88dd631a7492a04753ccbaf3dcb34f1f5996bbeeae6903455240a",
+    "raw.mp4": "871b32ec7b8e5776a3c1ff6644673f9857b463858edbd89f9ede6ade42c20048",
+    "fc-pose.csv": "8b90104e93eee9f43eb52409d18c33f37970233a2a83dfdb952a1992c2e8f803",
+    "debug.mp4": "994435085424fa1a3fed3ce38907dc9b96d2f9c533285fcdf02fdbd7bf982786",
+    "qualifier-00000.json": "98b41794d7020096ba61e33153b0430d21e0bc6863792bb0dd403c14f46a9e5c"
+  },
+  "scope": "Single development-seed SITL run; not Monte Carlo/HIL. Videos have nonuniform capture timestamps in frames.csv. No physical actuation.",
+  "findings": [
+    "Five accepted servo pulses and five spawned balls: no lost release shown.",
+    "F1/F2 hits; yellow releases outside or near boundary. Fixed25px tolerance is larger than small targets.",
+    "The last ball was not scored at rest before the mission finished.",
+    "Landing at home succeeds without penalties. No all-five success."
+  ]
+}

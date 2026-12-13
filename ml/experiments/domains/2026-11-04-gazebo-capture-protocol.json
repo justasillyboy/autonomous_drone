@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-04",
+  "declared_utc": "2026-11-04T01:58:46.067902+00:00",
+  "status": "predeclared before main capture",
+  "purpose": "Native Gazebo TRAIN domain only; no model training or reliability estimate",
+  "source_head": "242700abacb3117811602031e009f6014a0b7db4",
+  "source_sha256": {
+    "ros2_ws/src/uav_sim/uav_sim/capture_dataset.py": "7d6f5baffd5c45609a976cf2970c195f908e955dbe2255a75c741d46ae0c692d",
+    "ros2_ws/src/uav_sim/uav_sim/dataset.py": "507b84ad66f922980fa78bb1ba41d0484feffa587773c358dba6cc3f3500f222",
+    "ros2_ws/src/uav_sim/uav_sim/dataset_world.py": "0e7fd9a0e1a9372f5f4a834ce89485e8d85269b20fe0ad44ef266caf86708b91",
+    "ros2_ws/src/uav_sim/uav_sim/world.py": "6f1ff9a2feebeb894b932f5267382160f5ffd5299cbb2898ca69ff4acb31515b",
+    "ros2_ws/src/uav_sim/uav_sim/scenario.py": "56b4e1ad7e01ce5051a8e75bf3bb2dbe5ad7cf9fa125d819e8f643786f56cc8e",
+    "ros2_ws/src/uav_sim/uav_sim/field.py": "121dc571fbbe0e991098bb2b4dd41116388dc8f406b53296e8c3fe78ae19de6e"
+  },
+  "image_tag": "uav-sim:dataset-producer-fixed-20261104",
+  "image_id": "sha256:10c9c410337f9d820624013dfdab503df5819713f3c893116f46c1581911239a",
+  "output_directory": "data/gazebo-128-20261104",
+  "requested_accepted_samples": 128,
+  "first_seed": 1000,
+  "candidate_seed_range_inclusive": [
+    1000,
+    1255
+  ],
+  "max_attempts": 256,
+  "wall_timeout_s_per_renderer": 60,
+  "concurrency": 1,
+  "selection": "First128 successfully captured/representable native samples; retain all rejects, no selection from model accuracy",
+  "acceptance": {
+    "python_suite": "579 passed,7 skipped;95.33% coverage",
+    "fixed_image_native_and_unit_tests": "38 passed in15.95s",
+    "native_audit": "output/gazebo-domain-20261104/final-native-alignment.json",
+    "visual_audit": "Inspected RGB/native masks/YOLO contours for1000,1005,1006;6 native instances decode to exact masks; red semicircle verified",
+    "independent_review": "No Critical/Important finding. Minor inline-provenance improvement deferred; external artifact manifest will hash generated scene inputs and scenario/field dependencies before declaring capture immutable."
+  },
+  "holdouts": {
+    "path": "ml/configs/splits/real-286.json",
+    "sha256": "e16b7eb09e6f46354d6c49ed75c2a11a783ea7499ad1aea722d225b926c31395",
+    "validation_real": 30,
+    "test_real": 54,
+    "generated_data_use": "TRAIN only; M5 evaluation seeds100-149 never used"
+  },
+  "prior_failed_attempts": "ml/experiments/domains/2026-11-04-native-smoke-attempt1.json",
+  "pending": "Capture exact128, verify every sample hash and polygon mask, generated input provenance/class coverage, then build against frozen real holdouts. All actual model training on Kaggle."
+}

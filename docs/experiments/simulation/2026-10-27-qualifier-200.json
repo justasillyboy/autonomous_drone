@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-27",
+  "source_commit": "1d2e194",
+  "image_sha256": "7d9a9afdd58f9d3a44b9fd47625be65bf1f294e02ec75be8d0f1cde1309e3d83",
+  "referee": {
+    "scenario": "qualifier-00000",
+    "round": "qualifier",
+    "score": 200,
+    "elapsed_s": 166.4,
+    "finished": true,
+    "takeoff": true,
+    "targets_hit": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "targets_missed": [],
+    "balls_dropped": 5,
+    "landed_on_helipad": true,
+    "penalties": 0,
+    "failures": [],
+    "events": [
+      {
+        "t_s": 6.087,
+        "kind": "takeoff",
+        "points": 20,
+        "detail": ""
+      },
+      {
+        "t_s": 28.969,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F1"
+      },
+      {
+        "t_s": 39.976,
+        "kind": "ball_hit",
+        "points": 20,
+        "detail": "F2"
+      },
+      {
+        "t_s": 54.772,
+        "kind": "ball_hit",
+        "points": 30,
+        "detail": "F3"
+      },
+      {
+        "t_s": 114.993,
+        "kind": "ball_hit",
+        "points": 30,
+        "detail": "F4"
+      },
+      {
+        "t_s": 129.19,
+        "kind": "ball_hit",
+        "points": 50,
+        "detail": "F5"
+      },
+      {
+        "t_s": 166.397,
+        "kind": "landing",
+        "points": 30,
+        "detail": ""
+      }
+    ],
+    "self_reported_score": 170
+  },
+  "complete_mission_success": true,
+  "recorded_streams": {
+    "raw": {
+      "frames": 722,
+      "first_capture_s": 0.002,
+      "last_capture_s": 190.84,
+      "nominal_playback_fps": 5,
+      "final_frame_decodes": true
+    },
+    "debug": {
+      "frames": 311,
+      "first_capture_s": 0.265,
+      "last_capture_s": 190.708,
+      "nominal_playback_fps": 5,
+      "final_frame_decodes": true
+    }
+  },
+  "artifacts_directory": "results/scaled-drop-20261027",
+  "files_sha256": {
+    "fc-altitude.csv": "fc08a97eecd002a4635236a1901379351bfb516236662b24baca72228a9f2041",
+    "detections.csv": "40748f0bd98dc7031faa33d29a6e87b3547ac027aa3ca303dc55a0c1283a10da",
+    "status.csv": "710424ad7b8320af885603bda8c697267c685004ddfbdf2e6e2adec05fefe058",
+    "commands.csv": "79612ad329c3a696d896fea2b89f646f0375c85f814df7412fb5b785062ee7bc",
+    "frames.csv": "1e7b139cc456c80c1b872950b75042af835bc5d1e9a311ac44f302b6870f14b4",
+    "servo.csv": "a7598f8d927c24ef921de5a15699ac06b5d5e0cf9598b80635284e871355efc1",
+    "imu.csv": "c185f81fda85158be1a5eb885993b234e1dc472d793cee888c95551d118d328a",
+    "raw.mp4": "208ec0804846b749ebd77ae905fb3c044768523aaf155abfa575c48ef874a800",
+    "fc-pose.csv": "5816c200e058dbb707cfb81864997e9e465d2eefce0ebb023fd278896129d576",
+    "body-velocity.csv": "2630a08497b1cb5b63cfb4e5a202a832b7a29b732ac0da3af4fbddd670815dd1",
+    "debug.mp4": "df72fbd3a59f25dbe93f948968c5d0f0bba981f34506b6c82271171146408dad",
+    "qualifier-00000.json": "8ddae1f0a4d2d4d5e2b5e8f2d4024899e4eb74d5d7081185da58524c76491c32"
+  },
+  "scope": "One fixed-layout qualifier development seed0. Independent referee200; last self-report170 is retained. No Monte Carlo success rate, HIL or physical-flight claim. Video nominal5FPS; use frames.csv for simulation-time duration."
+}
