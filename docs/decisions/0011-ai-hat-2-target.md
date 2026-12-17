@@ -1,6 +1,6 @@
 # ADR-0011: Target the supplied Raspberry Pi AI HAT+ 2 (Hailo-10H)
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0012](0012-pi5-8gb-hailo-8l-target.md) (the board was borrowed)
 - **Date:** 2026-10-25
 - **Authority:** The owner identified the connected board as AI HAT+ 2; live Pi PCIe
   enumeration reports Hailo-10H, vendor/device `1e60:45c4`.

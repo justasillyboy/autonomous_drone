@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Autonomous fire-fighting UAV (Pi 5 + AI HAT+ 2 (Hailo-10H), ArduCopter via MAVROS, ROS 2 Jazzy). The
+Autonomous fire-fighting UAV (Raspberry Pi 5 8 GB + Hailo-8L 13 TOPS, ArduCopter via MAVROS, ROS 2 Jazzy). The
 README has the overview; `docs/architecture.md` the structure; `docs/decisions/` the ADRs.
 
 ## Commands
@@ -63,5 +63,6 @@ uv run python -m uav_core.config_doc       # after any change to uav_core/config
 - Camera troubleshooting is deferred. Recorded-video deployment and live Gazebo-to-Pi
   HIL can proceed without a physical camera. Distinguish open-loop replay from a measured
   complete simulation/Pi control loop; do not claim HIL from video display alone.
-- Use the supplied AI HAT+ 2 / Hailo-10H target. Leave the unrelated Pi traffic-flow
+- Target the team's own Pi 5 8 GB + Hailo-8L (ADR-0012). The AI HAT+ 2 / Hailo-10H was borrowed;
+  its results are historical and must not be quoted as Hailo-8L figures. Leave the unrelated Pi traffic-flow
   workload unchanged. Do not store credentials in documentation or artifacts.

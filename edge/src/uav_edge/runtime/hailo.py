@@ -1,4 +1,5 @@
-"""Hailo-10H backend (HailoRT InferModel API). Runs only on a host with the device and the
+"""Hailo backend (HailoRT InferModel API); target Hailo-8L per ADR-0012, earlier runs used
+Hailo-10H. Runs only on a host with the device and the
 `hailo_platform` wheel matching the PCIe driver; everything after inference is the shared,
 tested numpy path (heads.decode_heads -> yolo_seg.decode).
 

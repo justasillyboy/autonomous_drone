@@ -1,7 +1,7 @@
 # Hardware-in-the-loop (M5)
 
 The planned full-HIL split puts the world and autopilot on the Mac and the real flight
-stack, including Hailo-10H perception, on the Pi 5. This matches the real-flight split,
+stack, including Hailo perception, on the Pi 5 (target Hailo-8L per ADR-0012; the runs below used a borrowed Hailo-10H). This matches the real-flight split,
 where the Pi talks MAVLink to the FC. The exact custom UAV HEF already executes on the Pi/Hailo-10H host stack with
 measured NPU timing and recorded-video replay. **Stage 1 is now verified on the actual
 Mac/Pi link:** the 4 November fixed-layout seed0 gate scored **200/200**, with five hits

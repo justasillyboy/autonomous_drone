@@ -1,4 +1,11 @@
-# AI HAT+ 2 setup and verification
+# AI HAT+ 2 setup and verification (historical)
+
+> **Superseded by [ADR-0012](../../docs/decisions/0012-pi5-8gb-hailo-8l-target.md).** The AI HAT+ 2 was
+> borrowed; the target is now the team's own Pi 5 8 GB + Hailo-8L. Install the Raspberry Pi OS
+> Hailo-8/8L stack (`sudo apt install hailo-all`, reboot, then `hailortcli fw-control identify`)
+> and compile for `hailo8l` with a matching Dataflow Compiler. This page records what was done on
+> the borrowed board.
+
 
 The supplied hardware is Raspberry Pi 5 Model B Rev 1.1 with **AI HAT+ 2 / Hailo-10H**.
 This supersedes the old Hailo-8L assumption (ADR-0011). The following was executed over SSH

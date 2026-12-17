@@ -91,16 +91,16 @@ def compilation_boundary(tmp_path, monkeypatch):
     return path, np.zeros((1, 64, 64, 3), np.uint8), tmp_path / "model.hef"
 
 
-def test_compiler_defaults_to_the_supplied_ai_hat_2(compilation_boundary):
+def test_compiler_defaults_to_the_owned_hailo_8l(compilation_boundary):
     from uav_edge.hailo_compile import compile_hef
 
     source, calib, out = compilation_boundary
     assert compile_hef(source, calib, out) == out
-    assert out.read_bytes() == b"compiled for hailo10h"
+    assert out.read_bytes() == b"compiled for hailo8l"
 
 
-@pytest.mark.parametrize("arch", ["hailo8l", "hailo8"])
-def test_compiler_can_explicitly_target_earlier_hardware(compilation_boundary, arch):
+@pytest.mark.parametrize("arch", ["hailo8", "hailo10h"])
+def test_compiler_can_explicitly_target_other_hardware(compilation_boundary, arch):
     from uav_edge.hailo_compile import compile_hef
 
     source, calib, out = compilation_boundary

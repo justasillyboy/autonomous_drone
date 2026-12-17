@@ -1,5 +1,5 @@
 # Shared training settings (Ultralytics YOLO-seg). Experiment files override keys.
-model: yolo11n-seg.pt   # Hailo-10H candidate; E3 compares n / s / YOLOv8n
+model: yolo11n-seg.pt   # Hailo-8L candidate (ADR-0012); E3 compares n / s / YOLOv8n
 imgsz: 640
 epochs: 150
 batch: 16

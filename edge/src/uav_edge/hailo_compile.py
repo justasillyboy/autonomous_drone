@@ -61,10 +61,10 @@ def calibration_set(images: Sequence[Path], in_hw: tuple[int, int], n: int = 256
 
 
 MODEL_SCRIPT = "normalization1 = normalization([0.0, 0.0, 0.0], [255.0, 255.0, 255.0])\n"
-HW_ARCHITECTURES = ("hailo10h", "hailo8l", "hailo8")
+HW_ARCHITECTURES = ("hailo8l", "hailo8", "hailo10h")  # ADR-0012: hailo8l is the target
 
 
-def compile_hef(onnx_path: Path, calib: np.ndarray, out: Path, hw_arch: str = "hailo10h") -> Path:
+def compile_hef(onnx_path: Path, calib: np.ndarray, out: Path, hw_arch: str = "hailo8l") -> Path:
     if hw_arch not in HW_ARCHITECTURES:
         raise ValueError(f"unsupported Hailo architecture {hw_arch!r}; use {HW_ARCHITECTURES}")
     import onnx
@@ -94,7 +94,7 @@ def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover
     parser.add_argument("--calib-dir", type=Path, required=True, help="real training frames")
     parser.add_argument("--calib-frames", type=int, default=256)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--hw-arch", choices=HW_ARCHITECTURES, default="hailo10h")
+    parser.add_argument("--hw-arch", choices=HW_ARCHITECTURES, default="hailo8l")
     args = parser.parse_args(argv)
     model = onnx.load(str(args.onnx))
     _, _, h, w = (d.dim_value for d in model.graph.input[0].type.tensor_type.shape.dim)

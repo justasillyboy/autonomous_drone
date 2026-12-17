@@ -1,6 +1,6 @@
 """ONNX Runtime backend: runs an Ultralytics YOLO-seg export (no built-in NMS) on the CPU.
 
-Used on the Mac for offline videos and as the Pi 5 CPU baseline against the Hailo-10H.
+Used on the Mac for offline videos and as the Pi 5 CPU baseline against the Hailo accelerator.
 """
 
 from __future__ import annotations

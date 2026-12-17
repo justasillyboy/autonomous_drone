@@ -61,7 +61,7 @@ flowchart LR
 |---|---|---|
 | Capture | `perception_node` | v4l2 on the Pi, bridged Gazebo image in simulation |
 | Undistort | `uav_core.perception.camera.Undistorter` | maps computed once; `f_px` of the undistorted image |
-| Inference | `uav_edge` backend | Hailo-10H INT8 on the Pi, ONNX on a CPU |
+| Inference | `uav_edge` backend | Hailo-8L INT8 on the Pi (ADR-0012), ONNX on a CPU |
 | Decode | `uav_edge.runtime.heads` / `yolo_seg` | numpy: DFL, NMS, prototype masks at 1/4 scale, letterbox crop |
 | Geometry, colour, filters | `uav_core.perception` | contours on the small mask (ADR-0005), HSV ranges from `config/hsv_calib.json` |
 | Mission step | `uav_core.mission.MissionStateMachine.step` | altitude priority FC > ToF > vision (ADR-0004), timers in seconds (ADR-0001) |
@@ -74,7 +74,7 @@ Target: at least 20 Hz end to end (50 ms per frame).
 | Stage | Measured so far | Where it runs on the drone |
 |---|---|---|
 | Preprocess, decode, geometry, colour, mission step | 1.6-2.5 ms on a Mac CPU (`edge/benchmarks`) | Pi 5 CPU |
-| Inference | 70 ms (YOLO11s @ 416) on a Mac CPU | Hailo-10H NPU: to be measured in M4 |
+| Inference | 70 ms (YOLO11s @ 416) on a Mac CPU | Hailo-8L NPU: to be measured (earlier Hailo-10H runs were on borrowed hardware) |
 | Camera latency compensation | `estimation.camera_latency_s` = 70 ms default | only when a frame has no stamp |
 
 The Pi CPU baseline is now measured separately: the legacy ONNX benchmark completed

@@ -1,3 +1,3 @@
-# E3: accuracy vs Hailo-10H latency, larger model
+# E3: accuracy vs Hailo latency, larger model (target Hailo-8L, ADR-0012)
 inherit: base.yaml
 model: yolo11s-seg.pt

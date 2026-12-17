@@ -17,7 +17,8 @@ it (for example `ADR-0001` in `mission/timers.py`).
 | [0009](0009-ros2-jazzy-mavros-setpoint-raw.md) | ROS 2 Jazzy, Gazebo Harmonic, MAVROS with body-frame setpoints | Accepted |
 | [0010](0010-legacy-quirks-fixed.md) | Legacy mission quirks fixed after the port | Accepted |
 
-| [0011](0011-ai-hat-2-target.md) | Supplied AI HAT+ 2 / Hailo-10H replaces the original Hailo-8L target | Accepted |
+| [0011](0011-ai-hat-2-target.md) | Supplied AI HAT+ 2 / Hailo-10H replaces the original Hailo-8L target | Superseded by 0012 |
+| [0012](0012-pi5-8gb-hailo-8l-target.md) | Own Raspberry Pi 5 8 GB + Hailo-8L (13 TOPS) is the target; Hailo-10H results stay historical | Accepted |
 
 ## Still to record
 
