@@ -1,0 +1,62 @@
+/* Fire-AI page; base variables, header, buttons and cards come from ../uav-monitor/styles.css */
+.page-tabs { display: flex; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 10px; }
+.page-tabs button { border: 0; background: none; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+  font-size: 13px; color: var(--muted); }
+.page-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+
+.page { display: none; flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 420px; }
+.page.on { display: grid; }
+.stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 8px 0 8px 8px; gap: 6px; }
+.side .pad { padding: 9px 12px; }
+.side .grow { flex: 1; min-height: 0; overflow-y: auto; }
+.note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin: 6px 0 0; }
+.note code, .kv1 code { background: #f1f5f9; padding: 0 4px; border-radius: 4px; font-size: 11px; }
+
+/* ① viewer */
+.viewer { position: relative; flex: 1; min-height: 0; background: #0b1220; border-radius: 12px; overflow: hidden;
+  display: grid; place-items: center; }
+#img-canvas { max-width: 100%; max-height: 100%; display: block; }
+.viewer-msg { position: absolute; inset: auto 12px 12px auto; background: rgba(15,23,42,.75); color: #fff; font-size: 12px;
+  padding: 5px 10px; border-radius: 999px; }
+.viewer-msg:empty { display: none; }
+.strip-bar { display: flex; gap: 6px; align-items: center; }
+.strip-bar select { border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; background: #fff; }
+.frame-name { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 150px; text-align: center; }
+.strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; flex: none; }
+.strip img { height: 58px; border-radius: 6px; cursor: pointer; opacity: .7; border: 2px solid transparent; flex: none; }
+.strip img.on { opacity: 1; border-color: var(--accent); }
+.strip img:hover { opacity: 1; }
+
+.kv1 { display: grid; gap: 0; font-size: 12.5px; }
+.kv1 div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.kv1 span { color: var(--muted); }
+.kv1 b { font-weight: 600; text-align: right; }
+.row2 { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin: 4px 0; }
+.row2 input[type=range] { flex: 1; accent-color: var(--accent); }
+.row2 select { flex: 1; border: 1px solid var(--line); border-radius: 7px; padding: 4px 5px; background: #fff; color: var(--ink); }
+.row2 b { color: var(--ink); min-width: 32px; text-align: right; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 12.5px; margin-top: 4px; }
+.checks label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+.dets { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.dets th { text-align: left; color: var(--muted); font-weight: 500; font-size: 11px; padding: 0 4px 4px; }
+.dets td { padding: 4px; border-top: 1px solid var(--line); }
+.dets i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
+.ok { color: #166534; font-weight: 600; }
+.bad { color: #b91c1c; font-weight: 600; }
+.warn { color: #92400e; font-weight: 600; }
+
+/* ② checkpoint */
+.field-wrap { position: relative; flex: 1; min-height: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#field { width: 100%; height: 100%; display: block; }
+.field-legend { left: 10px; bottom: 10px; padding: 7px 10px; font-size: 11.5px; display: grid; gap: 2px; color: var(--muted); }
+.field-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
+  border-radius: 50%; background: var(--c); border: var(--b, 0); }
+.timeline { border-radius: 12px; border: 1px solid var(--line); }
+.cp-events { list-style: none; margin: 4px 0 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; font-size: 11.5px; }
+.cp-events li { white-space: nowrap; padding: 3px 8px; border-radius: 999px; background: #f1f5f9; cursor: pointer; color: #94a3b8; }
+.cp-events li.past { color: var(--ink); }
+.cp-events li.mark { background: #dcfce7; }
+.cp-events li.mark:not(.past) { background: #f1f5f9; }
+#cp-cam { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cp-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }

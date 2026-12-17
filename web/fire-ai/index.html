@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI dò đám cháy &amp; đánh dấu checkpoint</title>
+  <link rel="stylesheet" href="../uav-monitor/styles.css">
+  <link rel="stylesheet" href="fire.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true" style="background:#dc2626">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>AI dò đám cháy</h1>
+        <p>UAV Cứu Hỏa 2026 · vòng lửa đỏ / vàng / xanh và bãi đáp H</p>
+      </div>
+    </div>
+    <nav class="page-tabs" role="tablist">
+      <button class="on" data-page="detect">① Nhận diện trên ảnh thật</button>
+      <button data-page="checkpoint">② Khoanh vùng &amp; đánh dấu checkpoint</button>
+    </nav>
+  </header>
+
+  <!-- ① Detection on real images -->
+  <main class="page on" id="page-detect">
+    <section class="stage">
+      <div class="viewer" id="viewer">
+        <canvas id="img-canvas"></canvas>
+        <div class="viewer-msg" id="viewer-msg">Đang tải mô hình…</div>
+      </div>
+      <div class="strip-bar">
+        <select id="subset" title="Tập ảnh">
+          <option value="test">54 ảnh kiểm tra (mô hình chưa thấy)</option>
+          <option value="val">30 ảnh validation (dùng chọn mô hình)</option>
+          <option value="train">178 ảnh huấn luyện (mô hình đã học)</option>
+        </select>
+        <button class="btn icon" id="prev" title="Ảnh trước (←)">‹</button>
+        <span id="frame-name" class="frame-name"></span>
+        <button class="btn icon" id="next" title="Ảnh sau (→)">›</button>
+        <label class="btn">Ảnh của bạn<input type="file" id="upload" accept="image/*" hidden></label>
+      </div>
+      <div class="strip" id="strip"></div>
+    </section>
+    <aside class="side">
+      <div class="card pad">
+        <div class="card-h">Mô hình <span class="badge real">ĐO THẬT</span></div>
+        <div class="kv1">
+          <div><span>Mạng</span><b>YOLO11n-seg · e4_mask_ratio2 seed 2</b></div>
+          <div><span>Huấn luyện</span><b>Kaggle, 178 ảnh thật</b></div>
+          <div><span>Mask AP50 (54 ảnh test)</span><b>0.834 · vòng 0.930 · H 0.737</b></div>
+          <div><span>Sai lệch tâm trung bình</span><b>1.82 px (n = 103)</b></div>
+          <div><span>Chạy trong trình duyệt</span><b id="infer-ms">-</b></div>
+        </div>
+        <p class="note">Số liệu từ <code>ml/experiments/domains/2026-11-06-study-results.json</code>. Thời gian trên là
+          ONNX Runtime Web (CPU/WASM) trên máy đang xem, không phải tốc độ trên Pi.</p>
+      </div>
+      <div class="card pad">
+        <div class="card-h">Tùy chọn hiển thị</div>
+        <label class="row2">Ngưỡng tin cậy <input type="range" id="conf" min="0.1" max="0.9" step="0.05" value="0.25"><b id="conf-v">0.25</b></label>
+        <div class="checks">
+          <label><input type="checkbox" id="show-mask" checked>Mặt nạ AI</label>
+          <label><input type="checkbox" id="show-circle" checked>Vòng tròn khớp</label>
+          <label><input type="checkbox" id="show-gt">Nhãn người gán (đối chiếu)</label>
+          <label><input type="checkbox" id="show-hsv">Điểm ảnh khớp màu HSV</label>
+        </div>
+      </div>
+      <div class="card pad grow">
+        <div class="card-h">Kết quả trên ảnh này <small id="det-sum"></small></div>
+        <table class="dets"><thead><tr><th>#</th><th>Lớp</th><th>Tin cậy</th><th>Màu (HSV)</th><th>Độ đầy</th><th>Kết luận</th></tr></thead>
+          <tbody id="det-body"></tbody></table>
+        <p class="note">Quy trình như trên UAV (<code>uav_core.perception</code>): mặt nạ → vòng tròn bao nhỏ nhất → loại nếu
+          độ đầy &lt; 0.40 (vòng rỗng/cung) → màu = dải HSV chiếm ≥ 25% điểm ảnh trong mặt nạ, dải HSV đã fit trên ảnh thật
+          (<code>config/hsv_calib.json</code>, đúng màu 95.1% trên 85 ảnh giữ lại).</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ② Checkpoint localisation (simulation) -->
+  <main class="page" id="page-checkpoint">
+    <section class="stage">
+      <div class="field-wrap">
+        <canvas id="field"></canvas>
+        <div class="field-legend card-float" id="field-legend"></div>
+      </div>
+      <div class="timeline">
+        <div class="controls">
+          <button class="btn icon" id="cp-start" title="Về đầu">⏮</button>
+          <button class="btn icon play" id="cp-play" title="Phát / tạm dừng (Space)">▶</button>
+          <select id="cp-speed"><option value="1">1×</option><option value="3" selected>3×</option><option value="8">8×</option></select>
+          <span class="clock" id="cp-clock">00:00 / 00:00</span>
+          <span class="phase" id="cp-phase"></span>
+          <input type="range" id="cp-scrub" min="0" max="1000" value="0">
+        </div>
+        <ol class="cp-events" id="cp-events"></ol>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="card cam">
+        <div class="cam-h"><b>Camera UAV</b><span id="cp-cam-meta"></span></div>
+        <div class="camview"><canvas id="cp-cam"></canvas></div>
+      </div>
+      <div class="card pad">
+        <div class="card-h">Thiết lập <span class="badge sim">MÔ PHỎNG</span></div>
+        <label class="row2">Sai số GPS (95%)
+          <select id="gps">
+            <option value="0.02">±2 cm (RTK)</option>
+            <option value="0.5" selected>±50 cm (GPS của nhóm)</option>
+            <option value="2.5">±2.5 m (GPS thường)</option>
+          </select></label>
+        <label class="row2">Cách tìm
+          <select id="strategy">
+            <option value="sweep" selected>Gimbal quét lên/xuống, hạ thẳng để đánh dấu</option>
+            <option value="nadir">Chỉ nhìn thẳng xuống, bay 3 làn</option>
+          </select></label>
+        <label class="row2">Bố cục sân
+          <select id="layout">
+            <option value="q">Vòng loại (cố định theo luật)</option>
+            <option value="r1">Ngẫu nhiên #1</option>
+            <option value="r2">Ngẫu nhiên #2</option>
+          </select></label>
+      </div>
+      <div class="card pad grow">
+        <div class="card-h">Checkpoint đã đánh dấu <small>sai số 95%</small></div>
+        <table class="dets"><thead><tr><th>Vòng</th><th>Vị trí (m)</th><th>±95%</th><th>Lệch thật</th><th>Đủ để</th></tr></thead>
+          <tbody id="cp-body"></tbody></table>
+        <div class="cp-actions">
+          <button class="btn" id="cp-csv">Xuất CSV</button>
+          <button class="btn" id="cp-wpl" title="Tệp waypoint QGroundControl / Mission Planner">Xuất waypoint (.waypoints)</button>
+        </div>
+        <p class="note" id="cp-note"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="../nav.js"></script>
+  <script src="detect.js"></script>
+  <script src="checkpoint.js"></script>
+  <script>
+    document.querySelectorAll('.page-tabs button').forEach((b) => (b.onclick = () => {
+      document.querySelectorAll('.page-tabs button').forEach((x) => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.page').forEach((p) => p.classList.toggle('on', p.id === 'page-' + b.dataset.page));
+      history.replaceState(null, '', '#' + b.dataset.page);
+      window.dispatchEvent(new Event('resize'));
+    }));
+    if (location.hash === '#checkpoint') document.querySelector('[data-page="checkpoint"]').click();
+  </script>
+</body>
+</html>

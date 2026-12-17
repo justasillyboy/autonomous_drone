@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAV - Các chức năng</title>
+  <style>
+    :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #2563eb;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+    body { margin: 0; background: #eef1f5; }
+    header { background: #fff; border-bottom: 1px solid var(--line); padding: 18px 28px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+    main { max-width: 1180px; margin: 22px auto; padding: 0 20px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 24px 4px 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    a.card { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
+    a.card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(15,23,42,.10); border-color: #cbd5e1; }
+    .card .top { display: flex; align-items: center; gap: 10px; }
+    .ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 19px; flex: none; }
+    .card b { font-size: 15px; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.sim { background: #fef3c7; color: #92400e; }
+    .tag.soon { background: #e2e8f0; color: #475569; }
+    a.card.soon { opacity: .7; }
+    footer { color: var(--muted); font-size: 12px; text-align: center; margin: 30px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UAV tự hành - Các chức năng</h1>
+    <p>Mỗi chức năng một trang riêng. Nhãn “mô phỏng” nghĩa là số liệu do máy sinh ra để minh họa; nhãn “đo thật” lấy từ kết quả đã đo trong repo.</p>
+  </header>
+  <main>
+    <h2>Đề tài NCKH 2027 - UAV giám sát ô nhiễm</h2>
+    <div class="grid">
+      <a class="card" href="uav-monitor/index.html">
+        <div class="top"><div class="ico" style="background:#dbeafe">🗺️</div><b>Bản đồ bay 3D &amp; ô nhiễm</b></div>
+        <p>Xem lại hoặc theo dõi trực tiếp chuyến bay trên bản đồ 3D: camera UAV, lưới mật độ khói, cảm biến khí so với trạm nền, khoanh vùng nguồn phát thải và vùng cảnh báo.</p>
+        <div class="tags"><span class="tag ok">Có chế độ trực tiếp</span><span class="tag sim">Log mẫu: mô phỏng</span></div>
+        <p style="margin-top:4px"><span class="tag ok" onclick="event.preventDefault();location.href='uav-monitor/index.html?log=logs/nckh-sim.json'" style="cursor:pointer">▶ Xem log chạy bằng logic thật (nckh_core)</span></p>
+      </a>
+    </div>
+
+    <h2>UAV cứu hỏa (cuộc thi UAV Cứu Hỏa &amp; Cứu Hộ 2026)</h2>
+    <div class="grid">
+      <a class="card" href="fire-ai/index.html">
+        <div class="top"><div class="ico" style="background:#fee2e2">🔥</div><b>AI dò đám cháy &amp; đánh dấu checkpoint</b></div>
+        <p>Mô hình phân đoạn chạy ngay trong trình duyệt trên 54 ảnh thật chưa từng huấn luyện, nhận màu bằng HSV; định vị và đánh dấu từng vòng lửa với GPS ±50 cm, camera nghiêng lên xuống để tìm.</p>
+        <div class="tags"><span class="tag ok">Ảnh thật + mô hình thật</span><span class="tag sim">Checkpoint: mô phỏng</span></div>
+      </a>
+      <a class="card soon" href="mission/index.html">
+        <div class="top"><div class="ico" style="background:#dcfce7">🎯</div><b>Nhiệm vụ tự động</b></div>
+        <p>Các bước cất cánh → tìm vòng lửa → thả bóng → hạ cánh bãi đáp, luật thi và bảng điểm 200.</p>
+        <div class="tags"><span class="tag soon">Đang làm</span></div>
+      </a>
+      <a class="card soon" href="simulation/index.html">
+        <div class="top"><div class="ico" style="background:#ede9fe">🧪</div><b>Mô phỏng Gazebo</b></div>
+        <p>Video và kết quả các lượt mô phỏng đạt 200/200, kèm giới hạn của từng lượt.</p>
+        <div class="tags"><span class="tag soon">Đang làm</span></div>
+      </a>
+      <a class="card soon" href="edge/index.html">
+        <div class="top"><div class="ico" style="background:#fef3c7">⚡</div><b>AI trên Pi 5 8 GB + Hailo-8L</b></div>
+        <p>Phần cứng chính thức của nhóm. Chưa đo trên Hailo-8L; số cũ đo trên Hailo-10H mượn sẽ ghi rõ là tham khảo.</p>
+        <div class="tags"><span class="tag soon">Đang làm</span></div>
+      </a>
+    </div>
+    <footer>Chạy cục bộ: <code>python3 -m http.server 8765</code> tại thư mục gốc repo, mở <code>http://localhost:8765/web/</code></footer>
+  </main>
+</body>
+</html>

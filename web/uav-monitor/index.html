@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAV Giám sát Ô nhiễm - Bản đồ bay 3D</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="2.5"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/>
+          <circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>UAV Giám sát Ô nhiễm</h1>
+        <p id="log-name">Đang tải…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="src-badge"></span>
+      <label class="btn">Mở log<input type="file" id="file" accept=".json,.jsonl,.csv" hidden></label>
+      <details class="menu">
+        <summary class="btn" title="Nạp log mô phỏng">Log mẫu ▾</summary>
+        <div class="menu-pop">
+          <button id="btn-sil">Mô phỏng SIL (logic thật nckh_core)</button>
+          <button id="btn-demo">Mô phỏng minh họa (JS trong trình duyệt)</button>
+        </div>
+      </details>
+      <button class="btn live-btn" id="btn-live" title="Nhận telemetry trực tiếp từ trạm mặt đất">● Trực tiếp</button>
+      <details class="menu">
+        <summary class="btn" title="Tải log đang xem">Xuất log ▾</summary>
+        <div class="menu-pop"><button data-export="csv">CSV (bảng tính)</button><button data-export="json">JSON (đủ meta + sự kiện)</button></div>
+      </details>
+      <button class="btn icon" id="btn-settings" title="Cài đặt bản đồ (Google API key)">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="mapwrap">
+      <div id="map"></div>
+
+      <div class="map-tools card-float">
+        <div class="seg" id="base-seg">
+          <button data-base="flat">Vệ tinh 2D</button>
+          <button data-base="sat3d">Vệ tinh 3D</button>
+          <button data-base="map">Bản đồ</button>
+        </div>
+        <button class="btn home-btn" id="btn-home" title="Đưa bản đồ về góc nhìn ban đầu (phím H)">⌂ Về vị trí ban đầu</button>
+        <select id="metric" title="Tô màu đường bay và lưới ô nhiễm theo"></select>
+        <details class="layers">
+          <summary>Lớp hiển thị</summary>
+          <div class="toggles" id="toggles"></div>
+          <label class="row">Kích thước UAV <input type="range" id="drone-scale" min="4" max="30" step="1" value="16"></label>
+        </details>
+      </div>
+
+      <div class="wind card-float" id="wind" title="Hướng gió ước lượng"></div>
+      <div class="legend card-float" id="legend"></div>
+      <div class="passes card-float" id="passes" hidden></div>
+      <div class="hint" id="hint">Bấm đường bay hoặc bất kỳ điểm nào trên bản đồ để xem log UAV tại vị trí đó</div>
+
+      <div class="timeline">
+        <div class="controls">
+          <button class="btn icon" id="btn-start" title="Về đầu">⏮</button>
+          <button class="btn icon play" id="btn-play" title="Phát / tạm dừng (Space)">▶</button>
+          <select id="speed" title="Tốc độ phát">
+            <option value="1">1×</option><option value="4" selected>4×</option>
+            <option value="10">10×</option><option value="30">30×</option>
+          </select>
+          <span class="clock" id="clock">00:00 / 00:00</span>
+          <button class="btn live-edge" id="btn-live-edge" hidden title="Nhảy về thời điểm mới nhất">● Về trực tiếp</button>
+          <span class="phase" id="phase"></span>
+          <input type="range" id="scrub" min="0" max="1000" value="0" step="1">
+        </div>
+        <canvas id="charts"></canvas>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card cam">
+        <div class="cam-h">
+          <b>Camera UAV</b><span id="cam-meta"></span>
+        </div>
+        <div class="camview">
+          <div id="cammap"></div>
+          <canvas id="camover"></canvas>
+          <canvas id="thermal" width="160" height="120" title="Ảnh nhiệt MLX90640 32×24"></canvas>
+        </div>
+        <div class="grid-legend" id="grid-legend"></div>
+      </div>
+
+      <div class="card status">
+        <div class="status-h"><span class="mode" id="mode"></span><span class="phase-s" id="phase-s"></span></div>
+        <div class="stats">
+          <div class="stat"><span class="k">Độ cao</span><span class="v" id="s-alt">-</span><div class="bar"><i id="b-alt"></i><b class="ceil"></b></div><span class="sub" id="s-alt-sub"></span></div>
+          <div class="stat"><span class="k">Pin</span><span class="v" id="s-bat">-</span><div class="bar"><i id="b-bat"></i></div><span class="sub" id="s-bat-sub"></span></div>
+          <div class="stat"><span class="k">Tốc độ</span><span class="v" id="s-spd">-</span><span class="sub" id="s-spd-sub"></span></div>
+          <div class="stat"><span class="k">Cách H</span><span class="v" id="s-home">-</span><span class="sub" id="s-home-sub"></span></div>
+        </div>
+        <div class="kv" id="kv-sys"></div>
+      </div>
+
+      <div class="card tabs">
+        <div class="tab-bar" role="tablist">
+          <button class="on" data-tab="aq">Không khí <span class="dot" id="aq-dot" hidden></span></button>
+          <button data-tab="events">Sự kiện <span class="count" id="ev-count"></span></button>
+          <button data-tab="cp">Checkpoint <span class="count ok-count" id="cp-count"></span></button>
+          <button data-tab="raw">Bản ghi log</button>
+        </div>
+        <div class="tab-pane on" data-pane="aq">
+          <div class="alert-line" id="aq-alert" hidden></div>
+          <table class="aq"><thead><tr><th></th><th>UAV</th><th>Nền</th><th>Chênh</th></tr></thead>
+            <tbody id="aq-body"></tbody></table>
+        </div>
+        <div class="tab-pane" data-pane="events"><ol class="events" id="events"></ol></div>
+        <div class="tab-pane" data-pane="cp">
+          <table class="aq cp"><thead><tr><th>Điểm</th><th>Vị trí</th><th>±95%</th><th>Lúc</th></tr></thead><tbody id="cp-body"></tbody></table>
+          <div class="cp-actions"><button class="btn" id="cp-csv">Xuất CSV</button><button class="btn" id="cp-wpl" title="Tệp waypoint cho QGroundControl / Mission Planner">Xuất waypoint</button></div>
+          <p class="cp-note">Bình thường UAV bay theo tuyến. Thấy khói (camera) hoặc khí vượt nền (cảm biến) thì rời tuyến: với khói, lên cao bay nửa vòng rồi hạ camera gần thẳng đứng để đánh dấu (chính xác, ~±1 m); với khí không nhìn thấy, dí theo vệt khí ngược gió và zigzag khi mất vệt (thô, ~±11 m). Vùng ảnh hưởng là bao lồi các điểm đo vượt nền. Bán kính 95% đã gồm sai số GPS ±50 cm.</p>
+        </div>
+        <div class="tab-pane" data-pane="raw"><table class="raw" id="raw"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Bản đồ nền</h2>
+      <p>Mặc định: ảnh vệ tinh Esri + khối nhà OpenStreetMap, không cần khóa. Dán <b>Google Maps API key</b>
+        để dùng bản đồ Google. Key chỉ lưu trong trình duyệt này.</p>
+      <label>Google Maps API key<input id="gm-key" autocomplete="off" placeholder="AIza…"></label>
+      <label>Map ID (tùy chọn, cho bản đồ vector nghiêng 3D)<input id="gm-mapid" autocomplete="off" placeholder="DEMO_MAP_ID"></label>
+      <div class="dlg-actions">
+        <button value="clear" class="btn">Xóa key</button>
+        <button value="cancel" class="btn">Hủy</button>
+        <button value="save" class="btn primary">Lưu và tải lại</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="live-dlg">
+    <form method="dialog">
+      <h2>Kết nối trực tiếp</h2>
+      <p>Địa chỉ luồng telemetry từ trạm mặt đất: <code>http(s)://…</code> (Server-Sent Events) hoặc
+        <code>ws(s)://…</code> (WebSocket). Mỗi tin nhắn là một mẫu JSON theo định dạng log trong README.
+        Thử ngay bằng <code>python3 live_sender.py uav-log.json</code>.</p>
+      <label>Địa chỉ luồng<input id="live-url" autocomplete="off" placeholder="http://localhost:8766/stream"></label>
+      <div class="dlg-actions">
+        <button value="stop" class="btn" id="live-stop">Ngắt và giữ phiên đã ghi</button>
+        <button value="cancel" class="btn">Hủy</button>
+        <button value="connect" class="btn primary">Kết nối</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/deck.gl@9/dist.min.js"></script>
+  <script src="../nav.js"></script>
+  <script src="sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
